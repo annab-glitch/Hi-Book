@@ -1,0 +1,1003 @@
+/* ==========================================================================
+   Hi-Book · Home REDESIGN. Loads after home.css and home-proposal.css.
+
+   Spacing rhythm (4px grid):
+     20  page side margin           40  between sections
+     16  section title → content    16  card padding
+     12  gap between cards          8   gap inside small groups
+   Colour budget:
+     neutrals carry the page (linen canvas, white cards, 1px hairlines);
+     violet = main actions + ONE feature panel (Bloop's pick);
+     yellow = a single decorative accent (starburst, highlighter, progress).
+   ========================================================================== */
+
+.redesign {
+  --hair: var(--border-secondary-alt);
+  --accent: var(--yellow-300);          /* decorative accent; Bloop has no decorative token yet */
+  --accent-soft: var(--yellow-100);
+}
+
+/* --------------------------------------------------------------------------
+   Page rhythm
+   -------------------------------------------------------------------------- */
+.redesign .content { gap: var(--spacing-5xl); padding-top: var(--spacing-md); }
+.redesign .section { gap: var(--spacing-xl); padding: 0 var(--spacing-2xl); box-shadow: none; }
+.redesign .section-title { align-items: flex-end; }
+.redesign .section-title__title { letter-spacing: -0.01em; }
+.redesign .section-title__subtitle { margin-top: 2px; color: var(--text-tertiary); }
+.redesign .section-title .btn--icon-only { margin-right: calc(-1 * var(--spacing-md)); }
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.redesign .stage { display: none; }
+.redesign .glass-btn { background: var(--bg-primary); box-shadow: inset 0 0 0 1px var(--hair); }
+.redesign .glass-btn:hover { background: var(--bg-primary-hover); }
+.redesign .greeting {
+  height: auto; font-size: var(--font-size-display-lg); line-height: var(--line-height-display-lg);
+  letter-spacing: -0.03em;
+}
+.redesign .tagline { color: var(--text-tertiary); }
+
+/* Overview: book card + one quiet stats strip */
+.redesign .overview { gap: var(--spacing-lg); padding: 0 var(--spacing-2xl); }
+.redesign .continue-reading { outline-color: var(--hair); box-shadow: none; }
+.redesign .stat { outline-color: var(--hair); border-radius: var(--radius-xl); }
+.redesign .continue-reading .tag { color: var(--text-brand-tertiary); font-size: var(--font-size-xs); }
+
+.stat-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  padding: var(--spacing-lg) 0; border-radius: var(--radius-xl);
+}
+.stat-strip li { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.stat-strip li + li { box-shadow: inset 1px 0 0 var(--hair); }
+.stat-strip__value {
+  display: inline-flex; align-items: center; gap: var(--spacing-sm);
+  font-size: var(--font-size-md); line-height: var(--line-height-md); font-weight: var(--font-weight-semibold);
+  color: var(--text-primary); font-variant-numeric: tabular-nums;
+}
+.stat-strip__of { margin-left: calc(-1 * var(--spacing-sm)); color: var(--text-quaternary); font-weight: var(--font-weight-medium); }
+.stat-strip__label { font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--text-tertiary); }
+
+/* --------------------------------------------------------------------------
+   Shared card surface: white, 1px hairline, 12px radius, no shadow
+   -------------------------------------------------------------------------- */
+.redesign .inbox-card,
+.redesign .borrowed-book,
+.redesign .story,
+.redesign .quote-card,
+.redesign .shelf-nudge {
+  background: var(--bg-primary); border-radius: var(--radius-xl);
+  outline: 1px solid var(--hair); outline-offset: -1px; box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .redesign .story:hover,
+  .redesign .quote-card:hover,
+  .redesign .mini-book:hover .mini-book__tile { box-shadow: 0 4px 12px rgb(var(--shadow-color) / 0.05); }
+}
+.redesign .story:active { box-shadow: none; translate: none; scale: 0.99; }
+
+/* Small uppercase tags */
+.tag-pill {
+  display: inline-flex; align-self: flex-start; align-items: center;
+  padding: 2px var(--spacing-sm); border-radius: var(--radius-full);
+  background: var(--bg-tertiary); color: var(--text-tertiary);
+  font-size: 10px; line-height: 14px; font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.tag-pill--lilac  { background: var(--bg-brand-primary); color: var(--text-brand-secondary); }
+.tag-pill--yellow { background: var(--bg-warning-primary); color: var(--text-warning-primary); }
+
+/* --------------------------------------------------------------------------
+   Needs you
+   -------------------------------------------------------------------------- */
+.redesign .inbox { gap: var(--spacing-lg); }
+.redesign .inbox-card { gap: var(--spacing-lg); padding: var(--spacing-xl); }
+.redesign .inbox-card__avatar { box-shadow: none; }
+.redesign .inbox-card__actions { margin-top: 0; }
+.redesign .inbox-btn {
+  --btn-h: 36px; border-radius: var(--radius-md);
+  background: var(--bg-primary); color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--border-primary);
+}
+.redesign .inbox-btn--accept { background: var(--bg-brand-solid); color: var(--text-white); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .redesign .inbox-btn:hover { background: var(--bg-primary-hover); }
+  .redesign .inbox-btn--accept:hover { background: var(--bg-brand-solid-hover); }
+}
+
+/* --------------------------------------------------------------------------
+   Bloop's pick: the single colour moment
+   -------------------------------------------------------------------------- */
+.pick {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: center; gap: var(--spacing-2xl);
+  padding: var(--spacing-2xl); border-radius: var(--radius-3xl);
+  background: var(--bg-brand-section); color: var(--text-white);
+}
+.pick__burst { position: absolute; z-index: -1; left: -34px; top: -30px; width: 150px; height: 150px; fill: var(--accent); rotate: 8deg; }
+.pick__circle {
+  position: absolute; z-index: -1; right: -70px; bottom: -90px; width: 220px; height: 220px;
+  border-radius: var(--radius-full); background: color-mix(in srgb, var(--bg-primary) 6%, transparent);
+}
+.pick__art { flex: none; display: grid; place-items: center; width: 92px; }
+.pick__cover { width: 84px; height: 120px; rotate: -6deg; box-shadow: 0 10px 20px rgb(0 0 0 / 0.25); border-radius: 0 var(--radius-xs) var(--radius-xs) 0; }
+.pick__body { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.pick__eyebrow {
+  font-size: 10px; line-height: 14px; font-weight: var(--font-weight-semibold); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent-soft);
+}
+.pick__title {
+  margin-top: var(--spacing-xs);
+  font-family: var(--font-display); font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-display-xs); line-height: 26px; letter-spacing: -0.01em;
+}
+.pick__meta { margin-top: 2px; font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: color-mix(in srgb, var(--text-white) 72%, transparent); }
+.pick__reason { margin-top: var(--spacing-sm); font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: color-mix(in srgb, var(--text-white) 72%, transparent); }
+.pick__reason b { font-weight: var(--font-weight-semibold); color: var(--accent-soft); }
+.pick__owner {
+  display: flex; align-items: center; gap: var(--spacing-sm); margin-top: var(--spacing-md);
+  font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: color-mix(in srgb, var(--text-white) 86%, transparent);
+}
+.pick__owner img { width: 20px; height: 20px; border-radius: var(--radius-full); object-fit: cover; background: var(--bg-tertiary); }
+.pick__cta {
+  margin-top: var(--spacing-lg); --btn-h: 36px; border: 0; border-radius: var(--radius-md);
+  background: var(--bg-primary); color: var(--text-brand-secondary); font-weight: var(--font-weight-semibold);
+  transition: background-color 150ms ease, scale 160ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .pick__cta:hover { background: var(--bg-brand-primary); } }
+.pick__cta:active { scale: 0.97; }
+.pick__cta:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+
+/* --------------------------------------------------------------------------
+   Borrow nearby: small vertical cards, cover on a linen tile
+   -------------------------------------------------------------------------- */
+.mini-row { gap: var(--spacing-lg); }
+.mini-book { width: 128px; display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.mini-book__tile {
+  display: grid; place-items: center; height: 156px; border-radius: var(--radius-xl);
+  background: var(--bg-secondary); transition: box-shadow 200ms ease;
+}
+.mini-book__tile .book-cover { width: 70px; height: 100px; rotate: -4deg; }
+.mini-book__title {
+  margin-top: var(--spacing-md);
+  font-size: var(--font-size-sm); line-height: var(--line-height-sm); font-weight: var(--font-weight-semibold);
+  color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mini-book__author { font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-book__owner {
+  display: flex; align-items: center; gap: var(--spacing-xs); margin-top: var(--spacing-sm);
+  font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--text-quaternary); white-space: nowrap;
+}
+.mini-book__owner img { width: 16px; height: 16px; border-radius: var(--radius-full); object-fit: cover; background: var(--avatar-bg, var(--bg-tertiary)); }
+.mini-book:active .mini-book__tile { scale: 0.98; }
+.mini-book:focus-visible { outline: none; }
+.mini-book:focus-visible .mini-book__tile { outline: 2px solid var(--border-brand); outline-offset: 2px; }
+
+/* --------------------------------------------------------------------------
+   Your books
+   -------------------------------------------------------------------------- */
+.redesign .borrowed-book { gap: var(--spacing-xl); padding: var(--spacing-xl); }
+.illo-tile {
+  position: relative; flex: none; width: 72px; height: 96px; overflow: hidden;
+  display: grid; place-items: center; border-radius: var(--radius-lg); background: var(--bg-secondary);
+}
+.illo-tile .book-cover { rotate: -4deg; }
+.illo-tile__shape { display: none; }
+.redesign .borrowed-book__owner { padding-top: var(--spacing-lg); box-shadow: inset 0 1px 0 var(--hair); }
+.redesign .segmented { box-shadow: inset 0 -1px 0 var(--hair); }
+
+/* Circle Activity */
+.redesign .story-list { gap: var(--spacing-md); }
+.redesign .story { padding: var(--spacing-lg) var(--spacing-xl); }
+.redesign .story__book-back { left: -5px; top: -2px; width: 46px; height: 52px; border-radius: var(--radius-md); rotate: 0deg; background: var(--bg-secondary); }
+
+/* Quotes */
+.redesign .quote-card { background: var(--bg-primary); }
+
+/* End tiles */
+.redesign .nearby-more { outline: 1px dashed var(--border-primary); background: transparent; }
+
+/* Shelf prompt: ink-line books in front of a soft yellow circle */
+.redesign .shelf-nudge { padding: var(--spacing-xl); }
+.shelf-illo { position: relative; flex: none; width: 56px; height: 48px; }
+.shelf-illo__burst { display: none; }
+.shelf-illo::before {
+  content: ""; position: absolute; left: 14px; top: 2px; width: 40px; height: 40px;
+  border-radius: var(--radius-full); background: var(--accent-soft);
+}
+.shelf-illo__book { position: absolute; bottom: 2px; width: 12px; border-radius: 2px; background: var(--bg-primary); box-shadow: inset 0 0 0 1.5px var(--fg-secondary); }
+.shelf-illo__book--a { left: 10px; height: 30px; }
+.shelf-illo__book--b { left: 23px; height: 36px; }
+.shelf-illo__book--c { left: 36px; height: 26px; rotate: 14deg; transform-origin: bottom left; }
+
+/* Scroll entry: fade up 12px once (JS adds .reveal / .is-in) */
+.reveal { opacity: 0; translate: 0 12px; transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), translate 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.is-in { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; translate: none; transition: none; }
+  .pick__cta, .mini-book__tile { transition: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Lighter palette, after the Godcast reference: warm cream canvas, a soft
+   periwinkle-violet instead of deep violet, and a small coral accent.
+   (The previous deep-violet palette is saved in home-redesign-deep.css.)
+   -------------------------------------------------------------------------- */
+.redesign {
+  --cream: color-mix(in srgb, var(--yellow-100) 10%, var(--linen-50));
+  --violet: var(--brand-400);        /* white text on it: ~5:1 */
+  --violet-hover: var(--brand-500);
+  --coral: var(--error-400);
+}
+.redesign.home-page, .redesign .app, .redesign .heading { background: var(--cream); }
+
+/* Bloop's pick: periwinkle panel, yellow starburst, coral dot */
+.redesign .pick { background: var(--violet); }
+.redesign .pick__circle { background: color-mix(in srgb, var(--bg-primary) 10%, transparent); }
+.pick__dot { position: absolute; z-index: -1; right: 22px; top: 18px; width: 14px; height: 14px; border-radius: var(--radius-full); background: var(--coral); }
+.redesign .pick__meta,
+.redesign .pick__reason { color: color-mix(in srgb, var(--text-white) 90%, transparent); }
+.redesign .pick__owner { color: var(--text-white); }
+.redesign .pick__cta { color: var(--brand-600); }
+
+/* Main buttons: the same lighter violet */
+.redesign .inbox-btn--accept { background: var(--violet); }
+@media (hover: hover) and (pointer: fine) { .redesign .inbox-btn--accept:hover { background: var(--violet-hover); } }
+
+/* Coral as a tiny accent only */
+.redesign .glass-btn__badge { background: var(--coral); }
+.redesign .tag-pill--lilac { background: var(--brand-50); color: var(--brand-500); }
+
+/* Linen tiles warm up to sit on cream */
+.redesign .mini-book__tile,
+.redesign .illo-tile,
+.redesign .story__book-back { background: color-mix(in srgb, var(--yellow-100) 12%, var(--linen-200)); }
+
+/* Needs you, roomier: the book leads (on a tile), more padding and space before the buttons */
+.redesign .inbox-card { gap: var(--spacing-2xl); padding: var(--spacing-2xl); }
+.redesign .inbox-card__row { align-items: center; gap: var(--spacing-xl); }
+.redesign .inbox-card__tile { width: 76px; height: 100px; }
+.redesign .inbox-card__tile .book-cover { rotate: -4deg; margin: 0; }
+.redesign .inbox-card__text { gap: var(--spacing-xs); }
+.redesign .inbox-card__text .tag-pill { margin-bottom: var(--spacing-xs); }
+.redesign .inbox-card__line { font-size: var(--font-size-md); line-height: var(--line-height-md); }
+.redesign .inbox-card__meta { gap: var(--spacing-sm); margin-top: 2px; }
+.inbox-card__avatar--xs { width: 20px !important; height: 20px !important; }
+
+/* Needs you v3: clear order — what (eyebrow) → the book (title) → the ask → who.
+   Book tile matches the text block height; 20px before full-width 40px buttons. */
+.redesign .inbox-card { gap: var(--spacing-2xl); padding: var(--spacing-2xl); }
+.redesign .inbox-card__row { align-items: stretch; gap: var(--spacing-xl); }
+.redesign .inbox-card__tile { width: 72px; height: auto; min-height: 100px; align-self: stretch; }
+.redesign .inbox-card__text { gap: 0; justify-content: center; }
+.inbox-card__kind {
+  font-size: 10px; line-height: 14px; font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--kind);
+}
+.redesign .inbox-card--request { --kind: var(--brand-400); }
+.redesign .inbox-card--return  { --kind: var(--text-warning-primary); }
+.inbox-card__title {
+  margin-top: var(--spacing-xs);
+  font-size: var(--font-size-md); line-height: var(--line-height-md); font-weight: var(--font-weight-semibold);
+  color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.inbox-card__sub { font-size: var(--font-size-sm); line-height: var(--line-height-sm); color: var(--text-tertiary); }
+.inbox-card__who {
+  display: flex; align-items: center; gap: var(--spacing-xs); margin-top: var(--spacing-md);
+  font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--text-tertiary); white-space: nowrap;
+}
+.inbox-card__who > img:first-child {
+  width: 20px; height: 20px; margin-right: 2px; border-radius: var(--radius-full); object-fit: cover;
+  background: var(--avatar-bg, var(--bg-tertiary));
+}
+.inbox-card__name { font-weight: var(--font-weight-medium); color: var(--text-secondary); }
+.inbox-card__who .person__rating { font-weight: var(--font-weight-regular); color: var(--text-tertiary); margin-left: 2px; }
+.inbox-card__dot { color: var(--text-quaternary); margin: 0 2px; }
+
+/* Buttons: 40px, soft linen Decline (no border), violet Accept */
+.redesign .inbox-btn { --btn-h: 40px; border-radius: var(--radius-md); box-shadow: none; background: var(--bg-tertiary); color: var(--text-secondary); }
+@media (hover: hover) and (pointer: fine) { .redesign .inbox-btn:hover { background: var(--bg-secondary); } }
+.redesign .inbox-btn--accept { background: var(--violet); color: var(--text-white); }
+@media (hover: hover) and (pointer: fine) { .redesign .inbox-btn--accept:hover { background: var(--violet-hover); } }
+
+/* Decline: white with a thin edge, so it no longer matches the beige book tile */
+.redesign .inbox-btn:not(.inbox-btn--accept) { background: var(--bg-primary); box-shadow: inset 0 0 0 1px var(--border-primary); }
+@media (hover: hover) and (pointer: fine) { .redesign .inbox-btn:not(.inbox-btn--accept):hover { background: var(--bg-primary-hover); } }
+
+/* Main buttons: one step deeper than the pick panel (between brand-400 and brand-500) */
+.redesign { --violet-btn: color-mix(in srgb, var(--brand-500) 55%, var(--brand-400)); }
+.redesign .inbox-btn--accept { background: var(--violet-btn); }
+@media (hover: hover) and (pointer: fine) { .redesign .inbox-btn--accept:hover { background: var(--brand-500); } }
+
+/* Stat tiles, roomier: 20px inside, icon in a soft circle, clear gaps between icon, number and label */
+.redesign .stats { gap: var(--spacing-lg); }
+.redesign .stat { height: auto; padding: var(--spacing-2xl) var(--spacing-lg); gap: 0; }
+.redesign .stat__icon {
+  display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: var(--spacing-lg);
+  border-radius: var(--radius-full); background: var(--bg-tertiary);
+}
+.redesign .stat__value { font-size: var(--font-size-display-xs); line-height: var(--line-height-display-xs); }
+.redesign .stat__label { margin-top: var(--spacing-xs); }
+
+/* Stat tiles v2: left-aligned, tinted icon chip, big number, quiet label; Books read gets a goal bar */
+.redesign .stats--v2 { gap: var(--spacing-md); }
+.redesign .stats--v2 .stat {
+  position: relative; height: auto; align-items: flex-start; text-align: left; gap: 0;
+  padding: var(--spacing-xl);
+}
+.redesign .stats--v2 .stat__icon {
+  display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: var(--spacing-xl);
+  border-radius: var(--radius-lg); background: var(--chip);
+}
+.redesign .stat--streak { --chip: var(--error-50); }
+.redesign .stat--read   { --chip: var(--brand-50); }
+.redesign .stat--shared { --chip: var(--yellow-100); }
+.redesign .stats--v2 .stat__value {
+  font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm);
+  font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-primary);
+}
+.redesign .stats--v2 .stat__of { font-size: var(--font-size-md); font-weight: var(--font-weight-medium); color: var(--text-quaternary); letter-spacing: 0; }
+.redesign .stats--v2 .stat__label { margin-top: 2px; font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--text-tertiary); }
+.stat__bar { display: block; width: 100%; height: 4px; margin-top: var(--spacing-md); border-radius: var(--radius-full); background: var(--bg-tertiary); overflow: hidden; }
+.stat__bar > span { display: block; height: 100%; border-radius: inherit; background: var(--brand-400); }
+/* keep the three tiles the same height */
+.redesign .stats--v2 { align-items: stretch; }
+
+/* Stat tiles v3: compact. Number and icon share the top row (no empty corners), label underneath.
+   Lighter than v2 (88px vs 136px) so the stats stay secondary to Needs you. */
+.redesign .stats--v2 .stat {
+  display: grid; grid-template-columns: 1fr auto; grid-template-areas: "value icon" "label label";
+  align-items: center; row-gap: var(--spacing-sm);
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-xl) var(--spacing-xl);
+}
+.redesign .stats--v2 .stat__icon { grid-area: icon; width: 28px; height: 28px; margin: 0; border-radius: var(--radius-full); }
+.redesign .stats--v2 .stat__icon img { width: 16px; height: 16px; }
+.redesign .stats--v2 .stat__value { grid-area: value; }
+.redesign .stats--v2 .stat__label { grid-area: label; margin: 0; white-space: nowrap; }
+
+/* Icon sits right next to the number, no chip */
+.redesign .stats--v2 .stat {
+  grid-template-columns: auto 1fr; grid-template-areas: "icon value" "label label";
+  column-gap: var(--spacing-sm); padding: var(--spacing-xl);
+}
+.redesign .stats--v2 .stat__icon { width: auto; height: auto; background: none; border-radius: 0; }
+.redesign .stats--v2 .stat__icon img { width: 20px; height: 20px; }
+.inbox-card__own { font-weight: var(--font-weight-regular); font-size: var(--font-size-sm); color: var(--text-tertiary); }
+
+/* --------------------------------------------------------------------------
+   Banners, from Figma Design 925:27199 (Daily book, blue) and 949:18619 (Community, green).
+   148px, radius 12, padding 20; a soft radial circle behind a big tilted book or Bloop
+   that bleeds off the right edge. The blue and green are the Figma banner fills
+   (Bloop has no blue/green tokens yet), defined once here.
+   -------------------------------------------------------------------------- */
+.redesign { --banner-blue: #4168f6; --banner-blue-tag: #2e49ac; --banner-green: #63cfb3; --banner-green-logo: #42b597; }
+.banners {
+  display: flex; gap: var(--spacing-lg); margin: 0 calc(-1 * var(--spacing-2xl));
+  padding: 0 var(--spacing-2xl); overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--spacing-2xl); scrollbar-width: none;
+}
+.banners::-webkit-scrollbar { display: none; }
+.banners > li { flex: 0 0 calc(100% - 24px); scroll-snap-align: start; }
+.banner {
+  position: relative; isolation: isolate; display: flex; align-items: stretch;
+  height: 148px; padding: var(--spacing-2xl); overflow: hidden;
+  border-radius: var(--radius-xl); text-decoration: none;
+  transition: scale 160ms var(--ease-out);
+}
+.banner:active { scale: 0.98; }
+.banner:focus-visible { outline: none; box-shadow: var(--ring); }
+.banner--blue  { background: var(--banner-blue);  color: var(--text-white); }
+.banner--green { background: var(--banner-green); color: var(--text-primary); }
+.banner__text { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; max-width: 62%; }
+.banner__tag {
+  padding: var(--spacing-xs) var(--spacing-md); border-radius: var(--radius-sm);
+  background: var(--banner-blue-tag); color: var(--text-white);
+  font-size: var(--font-size-sm); line-height: var(--line-height-sm);
+}
+.banner__titles { display: flex; flex-direction: column; }
+.banner__title { font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 500; white-space: nowrap; }
+.banner__sub { font-size: var(--font-size-sm); line-height: var(--line-height-sm); font-weight: 300; white-space: nowrap; }
+.banner__sub--ink { font-weight: 400; }
+.banner__brand { display: flex; align-items: center; gap: var(--spacing-md); font-size: var(--font-size-sm); line-height: var(--line-height-sm); font-weight: var(--font-weight-medium); color: var(--text-primary); }
+.banner__logo { display: grid; place-items: center; width: 28px; height: 28px; padding: 4.667px; border-radius: 5.6px; background: var(--banner-green-logo); }
+.banner__hand { position: relative; width: 100%; height: 100%; }
+.banner__hand img { position: absolute; display: block; }
+.banner__hand { inset: 0.02% 9.79% -0.04% 9.48%; width: auto; }
+/* art */
+.banner__glow { position: absolute; z-index: 0; left: 128px; top: 0; width: 311px; height: 311px; max-width: none; pointer-events: none; }
+.banner__glow--br { left: auto; top: auto; right: -47px; bottom: -73px; }
+.banner__book { position: absolute; z-index: 1; left: auto; right: 22px; top: 26px; width: 109px; height: 160px; rotate: -10deg; box-shadow: -6px 8px 18px rgb(0 0 0 / 0.25); border-radius: 2px 4px 4px 2px; overflow: hidden; }
+.banner__book img { width: 100%; height: 100%; object-fit: cover; }
+.banner__bloop { position: absolute; z-index: 1; right: -66px; top: 13px; width: 174px; height: 297px; max-width: none; rotate: -9.46deg; transform-origin: center; }
+.banner__hand-ok { position: absolute; z-index: 1; right: 109px; top: 71px; width: 72px; height: 84px; max-width: none; transform: scaleY(-1) rotate(179.9deg); }
+@media (prefers-reduced-motion: reduce) { .banner { transition: none; } .banner:active { scale: none; } }
+
+/* Stat tiles, polish: coloured icon (one hue each, used only on the icon), icon centred on the
+   number, tighter number/label rhythm, a touch more breathing room. */
+.redesign .stats--v2 .stat { padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-lg); row-gap: 2px; column-gap: var(--spacing-sm); align-items: center; }
+.redesign .stats--v2 .stat__icon {
+  width: 20px; height: 20px; align-self: center; background: var(--ic);
+  -webkit-mask: var(--ic-img) center / 20px 20px no-repeat; mask: var(--ic-img) center / 20px 20px no-repeat;
+}
+.redesign .stats--v2 .stat__icon img { visibility: hidden; }
+.redesign .stat--streak { --ic: var(--error-500);   --ic-img: url(assets/home/fire.svg); }
+.redesign .stat--read   { --ic: var(--brand-500);   --ic-img: url(assets/home/book-open-02.svg); }
+.redesign .stat--shared { --ic: var(--warning-500); --ic-img: url(assets/home/books-02.svg); }
+.redesign .stats--v2 .stat__value { font-size: 22px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.redesign .stats--v2 .stat__label { font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--text-tertiary); }
+
+/* --------------------------------------------------------------------------
+   Stats v4 — each tile answers "how am I doing?" with a number AND a tiny proof:
+   streak → this week's 7 days, year goal → progress bar, shared → who has your books.
+   Label on top (what), number (how much), micro-visual (so what). Tiles are links.
+   One hue per tile, used only on its icon and visual.
+   -------------------------------------------------------------------------- */
+.stats--v4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-md); }
+.stat4 {
+  display: flex; flex-direction: column; gap: var(--spacing-md); height: 100%;
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-lg) 14px;
+  border-radius: var(--radius-xl); background: var(--bg-primary); outline: 1px solid var(--hair); box-shadow: none;
+  color: var(--text-primary); text-decoration: none;
+  transition: box-shadow 160ms var(--ease-out), scale 160ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .stat4:hover { box-shadow: 0 4px 12px rgb(42 37 32 / 0.05); } }
+.stat4:active { scale: 0.98; }
+.stat4:focus-visible { outline: 2px solid var(--border-brand); }
+.stat4--streak { --ic: var(--error-500);   --ic-soft: var(--error-100);   --ic-img: url(assets/home/fire.svg); }
+.stat4--read   { --ic: var(--brand-500);   --ic-soft: var(--brand-100);   --ic-img: url(assets/home/book-open-02.svg); }
+.stat4--shared { --ic: var(--warning-500); --ic-soft: var(--warning-100); --ic-img: url(assets/home/books-02.svg); }
+
+.stat4__label { display: flex; align-items: center; gap: var(--spacing-xs); font-size: var(--font-size-xs); line-height: 16px; font-weight: var(--font-weight-medium); color: var(--text-tertiary); }
+.stat4__icon { width: 14px; height: 14px; flex: none; background: var(--ic); -webkit-mask: var(--ic-img) center / 14px no-repeat; mask: var(--ic-img) center / 14px no-repeat; }
+.stat4__value { display: flex; align-items: baseline; gap: 3px; font-size: 24px; line-height: 28px; font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat4__unit { font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); letter-spacing: 0; color: var(--text-quaternary); }
+.stat4__viz { margin-top: auto; height: 14px; display: flex; align-items: center; }
+
+/* streak: this week */
+.streak-week { gap: 3px; }
+.streak-dot { flex: 1; height: 6px; border-radius: var(--radius-full); background: var(--bg-tertiary); }
+.streak-dot.is-on { background: color-mix(in srgb, var(--ic) 45%, var(--bg-primary)); }
+.streak-dot.is-today { background: var(--ic); }
+/* year goal */
+.goal-bar { height: 6px; margin-block: 4px; border-radius: var(--radius-full); background: var(--bg-tertiary); overflow: hidden; }
+.goal-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--ic); }
+/* who has your books */
+.face-stack img, .face-stack span {
+  width: 18px; height: 18px; border-radius: var(--radius-full); object-fit: cover;
+  background: var(--avatar-bg, var(--bg-tertiary)); box-shadow: 0 0 0 1.5px var(--bg-primary);
+}
+.face-stack > * + * { margin-left: -5px; }
+.face-stack span { display: grid; place-items: center; font-size: 9px; font-weight: var(--font-weight-semibold); color: var(--text-tertiary); background: var(--bg-tertiary); }
+@media (prefers-reduced-motion: reduce) { .stat4 { transition: none; } .stat4:active { scale: none; } }
+
+/* Stats v4, softer: muted hues, past days barely tinted */
+.stat4--streak { --ic: color-mix(in srgb, var(--error-400) 75%, var(--linen-200)); }
+.stat4--read   { --ic: color-mix(in srgb, var(--brand-400) 70%, var(--linen-200)); }
+.stat4--shared { --ic: color-mix(in srgb, var(--warning-400) 75%, var(--linen-200)); }
+.streak-dot.is-on { background: color-mix(in srgb, var(--ic) 22%, var(--bg-tertiary)); }
+.streak-dot.is-on.is-today { background: var(--ic); }
+/* icon beside the number */
+.stat4__value { align-items: center; }
+.stat4__value .stat4__icon { width: 18px; height: 18px; margin-right: 3px; -webkit-mask-size: 18px; mask-size: 18px; }
+.stat4__value .stat4__unit { align-self: flex-end; padding-bottom: 3px; }
+.stat4__value .stat4__unit { line-height: 16px; padding-bottom: 3px; }
+.stat4--shared { --ic-img: url(assets/home/book-share.svg); }
+/* icons one shade deeper than the soft visuals */
+.stat4--read   .stat4__value .stat4__icon { background: var(--brand-400); }
+.stat4--shared .stat4__value .stat4__icon { background: var(--warning-500); }
+.redesign .inbox-btn { border-radius: var(--radius-full); }
+
+/* Status: a soft sentence-case pill instead of the uppercase dot label */
+.inbox-card__kind {
+  align-self: flex-start; display: inline-flex; align-items: center;
+  height: 22px; padding: 0 var(--spacing-md); border-radius: var(--radius-full);
+  font-size: var(--font-size-xs); line-height: 16px; font-weight: var(--font-weight-medium);
+  letter-spacing: 0; text-transform: none;
+  background: var(--kind-bg); color: var(--kind-fg);
+}
+.inbox-card__kind::before { content: none; display: none; }
+.redesign .inbox-card--request { --kind-bg: var(--brand-50);   --kind-fg: var(--brand-600); }
+.redesign .inbox-card--return  { --kind-bg: var(--warning-50); --kind-fg: var(--warning-700); }
+.redesign .inbox-card__title { margin-top: var(--spacing-md); }
+
+/* Status moved to the card's top-right corner; the book title now leads the text */
+.redesign .inbox-card { position: relative; }
+.redesign .inbox-card__kind { position: absolute; top: var(--spacing-2xl); right: var(--spacing-2xl); }
+.redesign .inbox-card__title { margin-top: 0; padding-right: 104px; }
+.redesign .inbox-card__text { justify-content: flex-start; padding-top: 2px; } .redesign .inbox-card__kind { top: 23px; }
+/* status back above the title (soft pill kept) */
+.redesign .inbox-card__kind { position: static; }
+.redesign .inbox-card__title { margin-top: var(--spacing-md); padding-right: 0; }
+.redesign .inbox-card__text { justify-content: center; padding-top: 0; }
+
+/* Status pill, delicate: smaller, whisper-pale fill, hairline edge in its own hue */
+.redesign .inbox-card__kind {
+  height: 20px; padding: 0 var(--spacing-md);
+  font-size: 11px; line-height: 14px; font-weight: var(--font-weight-medium); letter-spacing: 0.01em;
+  background: color-mix(in srgb, var(--kind-bg) 55%, var(--bg-primary));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kind-fg) 14%, transparent);
+}
+.redesign .inbox-card--request { --kind-bg: var(--brand-50);   --kind-fg: var(--brand-500); }
+.redesign .inbox-card--return  { --kind-bg: var(--warning-50); --kind-fg: var(--warning-600); }
+.redesign .inbox-card--return { --kind-fg: var(--warning-700); }
+
+/* --------------------------------------------------------------------------
+   Ideas from Figma Design "Discover" (916:14663)
+   -------------------------------------------------------------------------- */
+/* Section header: "Show all" text link on the right, aligned to the title */
+.section-title__more {
+  flex: none; align-self: flex-start; padding: 4px 0;
+  font-size: var(--font-size-sm); line-height: var(--line-height-sm); font-weight: var(--font-weight-medium);
+  color: var(--text-brand-secondary); text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) { .section-title__more:hover { color: var(--text-brand-secondary-hover, var(--brand-700)); } }
+.section-title__more:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--radius-xs); }
+
+/* Book card: full-bleed cover (12px corners) with a bookmark ribbon, then #genre, title, author, rating */
+.nb-row { gap: var(--spacing-lg); }
+.nb-book { display: flex; flex-direction: column; width: 132px; text-decoration: none; color: var(--text-primary); }
+.nb-book__cover {
+  position: relative; display: block; width: 132px; height: 190px; margin-bottom: var(--spacing-sm);
+  border-radius: var(--radius-xl); overflow: hidden; background: var(--bg-secondary);
+  box-shadow: 0 1px 2px rgb(42 37 32 / 0.06);
+}
+.nb-book__cover > img { width: 100%; height: 100%; object-fit: cover; }
+.nb-book__mark {
+  position: absolute; top: 0; right: 8px; width: 20px; height: 27px;
+  background: url(assets/home/bookmark-ribbon.svg) center / 100% 100% no-repeat;
+}
+.nb-book__mark::after {
+  content: ""; position: absolute; left: 50%; top: 4px; translate: -50% 0; width: 15px; height: 18px;
+  background: url(assets/home/bookmark-02.svg) center / contain no-repeat;
+}
+.nb-book__genre, .nb-book__title, .nb-book__author { padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nb-book__genre { font-size: var(--font-size-xs); line-height: 16px; font-weight: var(--font-weight-medium); color: var(--brand-500); margin-bottom: 2px; }
+.nb-book__title { font-size: var(--font-size-sm); line-height: 20px; font-weight: var(--font-weight-semibold); }
+.nb-book__author { font-size: var(--font-size-xs); line-height: 16px; font-weight: 300; color: var(--text-secondary); }
+.nb-book__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-xs); margin-top: var(--spacing-sm); padding: 0 4px; }
+.nb-book__rating { display: inline-flex; align-items: center; gap: 3px; font-size: var(--font-size-xs); line-height: 16px; font-weight: var(--font-weight-semibold); color: var(--warning-600); }
+.nb-book__owner { display: inline-flex; align-items: center; gap: 4px; min-width: 0; font-size: 11px; line-height: 16px; color: var(--text-tertiary); white-space: nowrap; }
+.nb-book__owner img { width: 16px; height: 16px; border-radius: var(--radius-full); object-fit: cover; background: var(--avatar-bg); }
+.nb-book:focus-visible { outline: none; }
+.nb-book:focus-visible .nb-book__cover { box-shadow: var(--ring); }
+.nb-book__meta { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 6px; margin-top: 6px; } .nb-book__cover { box-shadow: inset 0 0 0 1px rgb(42 37 32 / 0.06), 0 1px 2px rgb(42 37 32 / 0.06); } .nb-book__cover > img { position: relative; z-index: -1; }
+.nb-book__cover > img { position: static; z-index: auto; } .nb-book__cover { isolation: isolate; box-shadow: 0 1px 2px rgb(42 37 32 / 0.06); } .nb-book__cover::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(42 37 32 / 0.07); pointer-events: none; }
+
+/* --------------------------------------------------------------------------
+   Needs you v5, after Figma Design "book" (916:14721): the book on top, the person
+   in their own bordered strip underneath with the actions on its right.
+   -------------------------------------------------------------------------- */
+.inbox-card--v5 { gap: var(--spacing-lg); padding: var(--spacing-xl); }
+.inbox-card--v5 .inbox-card__row { align-items: flex-start; gap: var(--spacing-xl); }
+.inbox-card__cover {
+  position: relative; flex: none; width: 80px; height: 108px; border-radius: var(--radius-md); overflow: hidden;
+  box-shadow: 0 2px 6px rgb(42 37 32 / 0.10);
+}
+.inbox-card__cover img { width: 100%; height: 100%; object-fit: cover; }
+.inbox-card__cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(42 37 32 / 0.08); }
+.inbox-card--v5 .inbox-card__text { justify-content: flex-start; gap: 0; padding-top: 0; }
+.inbox-card--v5 .inbox-card__title { margin-top: var(--spacing-md); font-size: var(--font-size-md); line-height: 24px; }
+.inbox-card__author { font-size: var(--font-size-sm); line-height: 20px; font-weight: 300; color: var(--text-secondary); }
+.inbox-card__detail { margin-top: var(--spacing-sm); font-size: var(--font-size-sm); line-height: 20px; color: var(--text-primary); }
+
+.inbox-card__person {
+  display: flex; align-items: center; gap: var(--spacing-lg);
+  padding: var(--spacing-lg); border-radius: var(--radius-xl); box-shadow: inset 0 0 0 1px var(--hair);
+}
+.inbox-card__face { flex: none; width: 32px; height: 32px; border-radius: var(--radius-sm); object-fit: cover; background: var(--avatar-bg); }
+.inbox-card__pwho { flex: 1; min-width: 0; }
+.inbox-card__pname { display: flex; align-items: center; gap: var(--spacing-sm); font-size: var(--font-size-sm); line-height: 20px; font-weight: var(--font-weight-medium); white-space: nowrap; }
+.inbox-card__pline { font-size: var(--font-size-xs); line-height: 16px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inbox-card--v5 .inbox-btn { --btn-h: 36px; height: 36px; flex: none; }
+.inbox-card--v5 .inbox-btn--accept { padding: 0 var(--spacing-xl); }
+.inbox-btn--icon { width: 36px; padding: 0; display: grid; place-items: center; color: var(--text-secondary); }
+
+/* Needs you v5.1 — calmer: no box-in-a-box (person strip is a soft linen panel, no border),
+   slightly smaller cover, detail line gets a small clock, tighter vertical rhythm. */
+.inbox-card--v5 { gap: var(--spacing-lg); padding: var(--spacing-xl); }
+.inbox-card--v5 .inbox-card__row { align-items: center; }
+.inbox-card__cover { width: 72px; height: 100px; }
+.inbox-card--v5 .inbox-card__title { margin-top: var(--spacing-sm); }
+.inbox-card__detail { display: flex; align-items: center; gap: var(--spacing-xs); margin-top: var(--spacing-sm); font-size: var(--font-size-xs); line-height: 16px; color: var(--text-secondary); }
+.inbox-card__detail svg { flex: none; color: var(--text-quaternary); }
+.inbox-card__person {
+  gap: var(--spacing-md); padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) var(--spacing-md);
+  border-radius: var(--radius-xl); box-shadow: none;
+  background: color-mix(in srgb, var(--bg-tertiary) 70%, var(--bg-primary));
+}
+.inbox-card__face { border-radius: var(--radius-full); }
+.inbox-btn--icon { background: var(--bg-primary); box-shadow: inset 0 0 0 1px var(--hair); }
+@media (hover: hover) and (pointer: fine) { .inbox-btn--icon:hover { background: var(--bg-primary-hover); } }
+/* person strip: no fill — just a hairline above it */
+.inbox-card__person { background: none; border-radius: 0; padding: var(--spacing-lg) 0 0; box-shadow: inset 0 1px 0 var(--hair); }
+/* status = corner tag: flush to the card's top-right corner, open on the right */
+.redesign .inbox-card--v5 .inbox-card__kind {
+  position: absolute; top: 0; right: 0; height: 24px; padding: 0 12px;
+  border-radius: 0 var(--radius-xl) 0 var(--radius-xl);
+  box-shadow: none; background: var(--kind-bg);
+}
+.inbox-card--v5 .inbox-card__title { margin-top: 0; padding-right: 92px; }
+.inbox-card--v5 .inbox-card__row { align-items: flex-start; }
+.inbox-card--v5 .inbox-card__text { padding-top: var(--spacing-xs); }
+/* corner tag polish: readable size, a status dot, a touch more tint, aligned with the title's first line */
+.redesign .inbox-card--v5 .inbox-card__kind {
+  height: 28px; gap: 6px; padding: 0 14px 0 12px;
+  font-size: var(--font-size-xs); line-height: 16px; font-weight: var(--font-weight-medium); letter-spacing: 0;
+  background: color-mix(in srgb, var(--kind-fg) 9%, var(--bg-primary));
+}
+.redesign .inbox-card--v5 .inbox-card__kind::before {
+  content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: currentColor; flex: none;
+}
+.inbox-card--v5 .inbox-card__title { padding-right: 112px; }
+.redesign .inbox-card--v5 .inbox-card__kind::before { display: block; }
+/* delicate corner tag: smaller, airier, barely-there tint, tiny dot */
+.redesign .inbox-card--v5 .inbox-card__kind {
+  height: 24px; gap: 5px; padding: 0 12px 0 10px;
+  font-size: 11px; line-height: 14px; font-weight: var(--font-weight-regular, 400); letter-spacing: .01em;
+  background: color-mix(in srgb, var(--kind-fg) 5%, var(--bg-primary));
+  border-radius: 0 var(--radius-xl) 0 var(--radius-lg);
+}
+.redesign .inbox-card--v5 .inbox-card__kind::before { width: 4px; height: 4px; opacity: .8; }
+.inbox-card--v5 .inbox-card__row { align-items: stretch; } .inbox-card--v5 .inbox-card__tile { min-height: 96px; }
+.redesign .inbox-card--v5 .inbox-card__tile { background: none; }
+/* Needs you book = Figma "Book" (Design 224:12997): upright, square spine, 4px fore-edge corners,
+   shadow-md on the cover plus the two soft drop shadows underneath */
+.redesign .inbox-card--v5 .inbox-card__tile .book-cover {
+  rotate: none; width: 64px; height: 92px;
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  box-shadow: 0 4px 6px -1px rgb(10 13 18 / 0.10), 0 2px 4px -2px rgb(10 13 18 / 0.06);
+  filter: drop-shadow(0 4px 3px rgb(10 13 18 / 0.10)) drop-shadow(0 2px 2px rgb(10 13 18 / 0.06));
+}
+.redesign .inbox-card--v5 .inbox-card__tile { place-items: center start; }
+
+/* Needs you book = Figma "Book Cover" (Hi-Book Components 234:5909, Default variant):
+   cover art + paper texture (multiply) + Lights: spine gradient (overlay), soft top-light,
+   and the 4 inset edge shadows. Percentages keep the spine right at any size. */
+.redesign .book-cover {
+  isolation: isolate;
+  box-shadow:
+    inset -0.5px -0.5px 1.5px rgb(0 0 0 / 0.35), inset 0.5px 0.5px 1.5px rgb(255 255 255 / 0.35),
+    inset 3px -3px 6px -3px rgb(0 0 0 / 0.08), inset 6px -6px 6px -6px rgb(0 0 0 / 0.25),
+    0 4px 6px -1px rgb(10 13 18 / 0.10), 0 2px 4px -2px rgb(10 13 18 / 0.06);
+}
+.redesign .book-cover > img { z-index: -1; }
+.redesign .book-cover::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url(assets/home/book-texture.jpg) center / cover; mix-blend-mode: multiply;
+}
+.redesign .book-cover::after {
+  z-index: 1; box-shadow: none; mix-blend-mode: overlay;
+  background:
+    linear-gradient(90deg, #fff 0.8%, rgb(255 255 255 / 0) 2.2%, rgb(255 255 255 / 0) 3.1%,
+      rgb(0 0 0 / 0) 3.6%, rgb(0 0 0 / 0.32) 4.2%, rgb(0 0 0 / 0.74) 4.75%, #000 6.05%,
+      rgb(255 255 255 / 0.87) 6.4%, rgb(255 255 255 / 0.47) 6.45%, rgb(255 255 255 / 0) 6.85%),
+    radial-gradient(60% 45% at 46% 0%, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0));
+}
+/* small books: same cover, shadows scaled down */
+.redesign .book-cover--sm {
+  box-shadow:
+    inset -0.3px -0.3px 1px rgb(0 0 0 / 0.35), inset 0.3px 0.3px 1px rgb(255 255 255 / 0.35),
+    inset 2px -2px 4px -2px rgb(0 0 0 / 0.08), inset 4px -4px 4px -4px rgb(0 0 0 / 0.25),
+    0 2.66px 4px -0.66px rgb(10 13 18 / 0.10), 0 1.33px 2.66px -1.33px rgb(10 13 18 / 0.06);
+}
+.redesign .inbox-card--v5 .inbox-card__tile .book-cover { rotate: -4deg; } .redesign .inbox-card--v5 .inbox-card__tile { place-items: center; overflow: visible; }
+.inbox-card--v5 .inbox-card__detail { margin-top: var(--spacing-lg); }
+
+/* Bloop's pick v2 — informative: author, why it was picked, rating/genre/length, who lends it + a direct action */
+.banner--pick { height: auto; min-height: 216px; padding: var(--spacing-2xl); }
+.banner--pick .banner__text { max-width: 64%; justify-content: flex-start; gap: 0; }
+.banner--pick .banner__tag { margin-bottom: var(--spacing-lg); }
+.banner--pick .banner__title { margin: 0; white-space: normal; }
+.banner--pick .banner__sub { margin: 0; font-weight: 400; opacity: .85; }
+.banner__why { margin-top: var(--spacing-md); font-size: var(--font-size-xs); line-height: 16px; color: rgb(255 255 255 / .92); }
+.banner__why em { font-style: italic; font-weight: var(--font-weight-medium); }
+.banner__meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: var(--font-size-xs); line-height: 16px; color: rgb(255 255 255 / .85); white-space: nowrap; }
+.banner__rating { display: inline-flex; align-items: center; gap: 3px; font-weight: var(--font-weight-semibold); color: var(--text-white); }
+.banner__rating img { filter: brightness(1.15); }
+.banner__lend { display: flex; align-items: center; gap: var(--spacing-md); margin-top: var(--spacing-xl); font-size: var(--font-size-xs); line-height: 16px; white-space: nowrap; }
+.banner__face { width: 24px; height: 24px; border-radius: var(--radius-full); object-fit: cover; background: #bcd3dc; box-shadow: 0 0 0 2px rgb(255 255 255 / .9); }
+.banner__cta {
+  height: 32px; padding: 0 var(--spacing-lg); margin-left: var(--spacing-xs);
+  background: var(--bg-primary); color: var(--banner-blue-tag); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-full); box-shadow: 0 2px 6px rgb(10 13 18 / .15);
+}
+@media (hover: hover) and (pointer: fine) { .banner__cta:hover { background: color-mix(in srgb, var(--banner-blue) 8%, white); } }
+.banner--pick:active { scale: none; }
+.banner--pick .banner__book { top: 30px; right: -6px; width: 118px; height: 174px; }
+/* full white on the blue keeps 4.5:1 */ .banner--pick .banner__sub, .banner__why, .banner__meta { color: var(--text-white); opacity: 1; }
+
+/* Bloop's pick v3 — Figma "book" logic (Design 916:14721): book info on top, the owner in
+   their own strip underneath with the Borrow action on the right. */
+.banner--pick { flex-direction: column; gap: var(--spacing-xl); min-height: 0; padding: var(--spacing-xl); }
+.pick__book-row { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-xl); }
+.banner--pick .banner__text { max-width: none; flex: 1; min-width: 0; }
+.banner--pick .banner__tag { margin-bottom: var(--spacing-md); }
+.pick__genre { font-size: var(--font-size-xs); line-height: 16px; font-weight: var(--font-weight-medium); color: var(--text-white); }
+.banner--pick .banner__title { margin-top: 2px; }
+.banner--pick .banner__sub { font-weight: 300; }
+.banner--pick .banner__meta { margin-top: var(--spacing-md); gap: var(--spacing-md); font-size: var(--font-size-sm); line-height: 20px; }
+.banner--pick .banner__rating { font-size: var(--font-size-sm); color: var(--yellow-300, #ffd666); }
+.pick__sep { width: 3px; height: 3px; border-radius: var(--radius-full); background: currentColor; }
+.banner--pick .banner__book { position: relative; inset: auto; flex: none; width: 92px; height: 136px; margin: 4px 6px 0 0; rotate: -6deg; }
+
+.pick__owner {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: var(--spacing-lg);
+  padding: var(--spacing-lg); border-radius: var(--radius-xl);
+  background: rgb(255 255 255 / 0.12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+.pick__face { flex: none; width: 32px; height: 32px; border-radius: var(--radius-sm); object-fit: cover; background: #bcd3dc; }
+.pick__who { flex: 1; min-width: 0; }
+.pick__name { font-size: var(--font-size-sm); line-height: 20px; font-weight: var(--font-weight-medium); }
+.pick__where { font-size: var(--font-size-xs); line-height: 16px; }
+.pick__borrow {
+  flex: none; height: 32px; padding: 0 var(--spacing-xl); border-radius: var(--radius-full);
+  background: var(--secondary); color: var(--text-primary);
+  font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);
+}
+@media (hover: hover) and (pointer: fine) { .pick__borrow:hover { background: var(--yellow-300); } }
+.pick__borrow:active { scale: .97; }
+.banner--pick .banner__rating { color: var(--text-white); }
+/* Bloop's pick v3.1 — tighter: genre folds into the meta line, the "why" fills the gap,
+   softer owner strip with a round avatar */
+.banner--pick { gap: var(--spacing-lg); }
+.banner--pick .banner__tag { margin-bottom: var(--spacing-lg); }
+.banner--pick .banner__title { margin-top: 0; font-size: 22px; line-height: 28px; }
+.banner--pick .banner__meta { margin-top: var(--spacing-md); font-size: var(--font-size-xs); line-height: 16px; gap: 6px; }
+.banner--pick .banner__rating { font-size: var(--font-size-xs); }
+.banner--pick .banner__rating img { width: 12px; height: 12px; }
+.pick__why {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: var(--spacing-lg);
+  padding: 4px 10px 4px 8px; border-radius: var(--radius-full);
+  background: rgb(255 255 255 / 0.14); font-size: var(--font-size-xs); line-height: 16px; color: var(--text-white);
+}
+.pick__why svg { flex: none; color: var(--yellow-300, #ffd666); }
+.pick__why em { font-style: italic; font-weight: var(--font-weight-medium); }
+.banner--pick .banner__book { width: 96px; height: 142px; margin: 0 4px 0 0; }
+.pick__owner { padding: 10px 10px 10px 12px; background: rgb(255 255 255 / 0.14); box-shadow: none; border-radius: var(--radius-2xl); }
+.pick__face { border-radius: var(--radius-full); box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85); }
+.pick__where { color: var(--text-white); }
+.pick__borrow { height: 36px; box-shadow: 0 2px 6px rgb(10 13 18 / 0.15); }
+/* darker (not lighter) tints on the blue, so white text keeps 4.5:1 */
+.pick__why { white-space: nowrap; background: rgb(18 28 110 / 0.24); }
+.pick__owner { background: rgb(18 28 110 / 0.22); }
+
+/* Bloop's pick in the Behance palette: soft lavender card (brand-100 into cream), ink text,
+   periwinkle accents, white owner strip, violet Borrow like Accept/Confirm. No bright blue. */
+.banner--pick {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 60%),
+    color-mix(in srgb, var(--brand-100) 80%, var(--cream));
+  color: var(--text-primary);
+}
+.banner--pick .banner__glow { display: none; }
+.banner--pick .banner__tag { background: var(--bg-primary); color: var(--brand-500); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-400) 18%, transparent); font-weight: var(--font-weight-medium); }
+.banner--pick .banner__title { color: var(--text-primary); }
+.banner--pick .banner__sub, .banner--pick .banner__meta { color: var(--text-secondary); }
+.banner--pick .banner__rating { color: var(--text-primary); }
+.pick__why { background: rgb(255 255 255 / 0.7); color: var(--text-secondary); }
+.pick__why svg { color: var(--brand-400); }
+.pick__why em { color: var(--text-primary); }
+.pick__owner { background: var(--bg-primary); box-shadow: 0 1px 2px rgb(42 37 32 / 0.05); }
+.pick__name { color: var(--text-primary); }
+.pick__where { color: var(--text-tertiary); }
+.pick__face { box-shadow: none; }
+.pick__borrow { background: var(--violet-btn); color: var(--text-white); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) { .pick__borrow:hover { background: var(--brand-500); } }
+.banner--pick .banner__book { box-shadow: -6px 10px 20px rgb(58 40 120 / 0.22); }
+
+/* Bloop's pick in the Godcast palette (Behance): indigo #575FCC card, the book on a warm
+   yellow #FABF48 art tile, white owner strip, violet Borrow. */
+.redesign { --pick-indigo: #575fcc; --pick-yellow: #fabf48; }
+.banner--pick {
+  background:
+    radial-gradient(90% 80% at 0% 0%, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 60%),
+    var(--pick-indigo);
+  color: var(--text-white);
+}
+.banner--pick .banner__tag { background: var(--bg-primary); color: var(--pick-indigo); box-shadow: none; font-weight: var(--font-weight-semibold); }
+.banner--pick .banner__title, .banner--pick .banner__sub, .banner--pick .banner__meta, .banner--pick .banner__rating { color: var(--text-white); }
+.pick__why { background: rgb(20 22 90 / 0.28); color: var(--text-white); }
+.pick__why svg { color: var(--pick-yellow); }
+.pick__why em { color: var(--text-white); }
+.pick__book-row { align-items: stretch; }
+.pick__art {
+  position: relative; flex: none; width: 116px; border-radius: var(--radius-xl);
+  background: var(--pick-yellow); display: grid; place-items: center; overflow: hidden;
+}
+.pick__art::before { content: ""; position: absolute; width: 90px; height: 90px; right: -30px; bottom: -34px; border-radius: 50%; background: rgb(255 109 59 / 0.85); }
+.pick__art::after { content: ""; position: absolute; width: 26px; height: 26px; left: 10px; top: 12px; border-radius: 50%; background: rgb(143 216 181 / 0.95); }
+.banner--pick .pick__art .banner__book { position: relative; z-index: 1; margin: 0; width: 76px; height: 112px; rotate: -6deg; box-shadow: -4px 8px 14px rgb(30 25 70 / 0.30); }
+.pick__owner { background: var(--bg-primary); }
+/* lighter copy: tag, title, author, one reason; the rating moves onto the art as a chip */
+.banner--pick .banner__text { justify-content: center; }
+.pick__why { margin-top: var(--spacing-lg); }
+.pick__score {
+  position: absolute; z-index: 2; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 3px;
+  height: 20px; padding: 0 7px 0 6px; border-radius: var(--radius-full);
+  background: var(--bg-primary); color: var(--text-primary); font-size: 11px; line-height: 14px; font-weight: var(--font-weight-semibold);
+  box-shadow: 0 1px 3px rgb(30 25 70 / 0.18);
+}
+.pick__art::after { display: none; }
+/* Borrow in Godcast coral with ink text */
+.redesign { --pick-coral: #ff6d3b; }
+.pick__borrow { background: var(--pick-coral); color: var(--text-primary); }
+@media (hover: hover) and (pointer: fine) { .pick__borrow:hover { background: color-mix(in srgb, var(--pick-coral) 88%, black); } }
+/* Borrow: Godcast yellow with ink text (as in the Figma book card) */
+.pick__borrow { background: var(--pick-yellow); color: var(--text-primary); }
+@media (hover: hover) and (pointer: fine) { .pick__borrow:hover { background: color-mix(in srgb, var(--pick-yellow) 88%, black); } }
+/* Bloop's pick tag: dark oval, white text */
+.banner--pick .banner__tag { background: rgb(20 22 90 / 0.4); color: var(--text-white); border-radius: var(--radius-full); padding: 4px 12px; font-weight: var(--font-weight-medium); }
+/* taller art tile, bigger book */
+.pick__art { height: 156px; align-self: flex-start; }
+.banner--pick .pick__art .banner__book { width: 84px; height: 124px; }
+.banner--pick .banner__tag { background: none; padding: 0; }
+.banner--pick .banner__title { font-size: 20px; line-height: 26px; font-weight: 600; }
+.banner--pick .banner__text { padding-left: var(--spacing-md); }
+/* art tile in Godcast mint, so yellow stays only for the Borrow CTA */ .redesign { --pick-mint: #8fd8b5; } .pick__art { background: var(--pick-mint); }
+/* calmer: one colour family (indigo) + the yellow CTA only */
+.pick__art { background: rgb(255 255 255 / 0.12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); }
+.pick__art::before { display: none; }
+.pick__why svg { color: var(--text-white); opacity: .9; }
+/* no tile: the book sits on the indigo with its own shadow */ .pick__art { background: none; box-shadow: none; overflow: visible; }
+/* book positioning from Figma "Daily Book" (925:27199): big, tilted -10deg, pinned top-right,
+   tucking behind the owner strip */
+.banner--pick { overflow: hidden; }
+.pick__art { position: absolute; z-index: 1; right: 22px; top: 22px; width: 110px; height: 160px; display: block; }
+.banner--pick .pick__art .banner__book { position: absolute; inset: 0; width: 110px; height: 160px; rotate: -10deg; }
+.pick__score { top: -4px; left: -10px; rotate: -10deg; }
+.pick__owner { z-index: 2; }
+.banner--pick .banner__text { position: relative; z-index: 2; max-width: 230px; min-height: 140px; }
+/* rating next to the author */
+.banner--pick .banner__sub { display: flex; align-items: center; gap: 6px; }
+.pick__rate { display: inline-flex; align-items: center; gap: 3px; font-weight: var(--font-weight-medium); }
+/* banner book: far right (bleeds off the edge) + the Figma Book Cover finish */
+.pick__art { right: -18px; top: 18px; }
+.banner--pick .pick__art .banner__book { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.banner--pick .pick__art .banner__book.book-cover {
+  box-shadow:
+    inset -0.5px -0.5px 1.5px rgb(0 0 0 / 0.35), inset 0.5px 0.5px 1.5px rgb(255 255 255 / 0.35),
+    inset 4px -4px 8px -4px rgb(0 0 0 / 0.08), inset 8px -8px 8px -8px rgb(0 0 0 / 0.25),
+    -6px 10px 22px rgb(20 20 80 / 0.35);
+}
+/* book owns the right column and runs off the bottom-right corner (like Figma Daily Book);
+   the owner strip stops before it */
+.pick__owner { margin-right: 112px; }
+.pick__art { top: auto; right: -10px; bottom: -30px; width: 124px; height: 182px; }
+.banner--pick .pick__art .banner__book { width: 124px; height: 182px; }
+.pick__why { margin-top: var(--spacing-xl); padding: 6px 14px 6px 10px; gap: 8px; }
+/* owner strip fills the full width again; book tucks behind it */ .pick__owner { margin-right: 0; }
+.pick__why svg { color: var(--pick-yellow); opacity: 1; }
+
+/* Bloop's pick — synced with Figma Design 2015:2491 */
+.banner--pick .banner__title { font-size: 18px; line-height: 26px; }
+.pick__art { top: 18px; right: 9.5px; bottom: auto; width: 109px; height: 160px; }
+.banner--pick .pick__art .banner__book { width: 109px; height: 160px; rotate: 7deg; border-radius: 0 5.3px 5.3px 0; }
+.banner--pick .pick__art .banner__book.book-cover {
+  box-shadow:
+    inset -0.44px -0.44px 1.32px rgb(0 0 0 / 0.35), inset 0.44px 0.44px 1.32px rgb(255 255 255 / 0.35),
+    inset 3.5px -3.5px 7px -3.5px rgb(0 0 0 / 0.08), inset 7px -7px 7px -7px rgb(0 0 0 / 0.25),
+    -5.3px 8.8px 19.4px rgb(20 20 80 / 0.35);
+}
+.pick__owner { gap: var(--spacing-lg); filter: drop-shadow(0 1px 1px rgb(42 37 32 / 0.05)); }
+
+/* Bloop's pick: trust + control
+   availability on the owner line */
+.pick__avail { display: inline-flex; align-items: center; gap: 4px; color: var(--text-success-primary); font-weight: var(--font-weight-medium); }
+.pick__avail::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pick__owner .pick__face { width: 36px; height: 36px; flex: none; object-fit: cover; border-radius: var(--radius-full); background: #bcd3dc; }
+.pick__name .person__rating { margin-left: 2px; font-weight: var(--font-weight-regular); color: var(--text-tertiary); } .pick__owner .person__rating img { width: 10px; height: 10px; }
+
+/* Your books tabs — fresh: a soft pill track with a white thumb that slides to the selected tab.
+   Counts sit in small round badges; the selected badge turns violet. */
+.redesign .segmented {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  height: 44px; padding: 4px; border-radius: var(--radius-full);
+  background: var(--bg-secondary); box-shadow: none;
+}
+.redesign .segmented::before {
+  content: ""; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px);
+  border-radius: var(--radius-full); background: var(--bg-primary);
+  box-shadow: 0 1px 3px rgb(42 37 32 / 0.08), 0 1px 2px rgb(42 37 32 / 0.06);
+  transition: translate 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.redesign .segmented:has(.segmented__item:last-child[aria-selected="true"])::before { translate: 100% 0; }
+.redesign .segmented__item {
+  z-index: 1; height: 36px; justify-content: center; gap: var(--spacing-sm);
+  border-radius: var(--radius-full); color: var(--text-tertiary);
+}
+.redesign .segmented__item::after { display: none; }
+.redesign .segmented__item[aria-selected="true"] { color: var(--text-primary); font-weight: var(--font-weight-semibold); }
+@media (hover: hover) and (pointer: fine) { .redesign .segmented__item[aria-selected="false"]:hover { color: var(--text-secondary); } }
+.redesign .segmented__item:focus-visible { outline: 2px solid var(--border-brand); outline-offset: -2px; border-radius: var(--radius-full); }
+.redesign .segmented__count {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
+  border-radius: var(--radius-full); background: rgb(42 37 32 / 0.06);
+  font-size: var(--font-size-xs); line-height: 1; font-weight: var(--font-weight-medium); color: var(--text-tertiary);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.redesign .segmented__item[aria-selected="true"] .segmented__count { background: var(--bg-brand-secondary); color: var(--text-brand-secondary); }
+@media (prefers-reduced-motion: reduce) { .redesign .segmented::before { transition: none; } }
+
+/* Your books tabs v2: compact and crisp. Hugs its labels instead of spanning the row,
+   white track with a hairline so it reads on the cream page, soft violet thumb (selection). */
+.redesign .segmented {
+  display: inline-grid; grid-template-columns: repeat(2, auto); justify-self: start; width: max-content;
+  height: 40px; padding: 3px; background: var(--bg-primary);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+.redesign .segmented::before {
+  top: 3px; bottom: 3px; left: 3px; width: var(--thumb-w, 50%);
+  background: var(--bg-brand-primary); box-shadow: inset 0 0 0 1px var(--bg-brand-secondary);
+  transition: translate 240ms cubic-bezier(0.23, 1, 0.32, 1), width 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.redesign .segmented:has(.segmented__item:last-child[aria-selected="true"])::before { translate: var(--thumb-x, 100%) 0; }
+.redesign .segmented__item { height: 34px; padding: 0 var(--spacing-xl) 0 18px; gap: 6px; color: var(--text-tertiary); font-weight: var(--font-weight-medium); }
+.redesign .segmented__item[aria-selected="true"] { color: var(--text-brand-secondary); font-weight: var(--font-weight-semibold); }
+.redesign .segmented__count { min-width: 18px; height: 18px; padding: 0 5px; background: rgb(42 37 32 / 0.06); }
+.redesign .segmented__item[aria-selected="true"] .segmented__count { background: var(--bg-primary); color: var(--text-brand-secondary); }
+/* thumb position comes from --thumb-x for either tab */
+.redesign .segmented::before { translate: var(--thumb-x, 0) 0; }
+.redesign .segmented:has(.segmented__item:last-child[aria-selected="true"])::before { translate: var(--thumb-x, 0) 0; }
+@media (prefers-reduced-motion: reduce) { .redesign .segmented::before { transition: none; } }
+
+/* Your books tabs v3 — delicate: two small chips, no track, no thumb.
+   Unselected: hairline outline, grey. Selected: soft violet fill, no outline. Counts are plain light numbers. */
+.redesign .segmented {
+  display: flex; gap: var(--spacing-md); width: auto; height: auto; padding: 0;
+  background: none; box-shadow: none; border-radius: 0;
+}
+.redesign .segmented::before { display: none; }
+.redesign .segmented__item {
+  height: 32px; padding: 0 14px; gap: 5px; border-radius: var(--radius-full);
+  background: transparent; box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--text-tertiary); font-size: 13px; font-weight: var(--font-weight-regular);
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+.redesign .segmented__item[aria-selected="true"] {
+  background: var(--bg-brand-primary); box-shadow: inset 0 0 0 1px transparent;
+  color: var(--text-brand-secondary); font-weight: var(--font-weight-medium);
+}
+@media (hover: hover) and (pointer: fine) { .redesign .segmented__item[aria-selected="false"]:hover { color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--border-primary); } }
+.redesign .segmented__count,
+.redesign .segmented__item[aria-selected="true"] .segmented__count {
+  min-width: 0; height: auto; padding: 0; background: none;
+  font-size: 12px; font-weight: var(--font-weight-regular); color: inherit; opacity: .7;
+}
+@media (prefers-reduced-motion: reduce) { .redesign .segmented__item { transition: none; } }
+
+/* Your books tabs v4 — real tabs, neutral: text labels on a hairline, the selected one in ink
+   with a 2px ink underline that grows in. No fills, no violet. */
+.redesign .segmented {
+  display: flex; gap: var(--spacing-3xl); width: auto; height: auto; padding: 0; border-radius: 0;
+  background: none; box-shadow: inset 0 -1px 0 var(--hair);
+}
+.redesign .segmented::before { display: none; }
+.redesign .segmented__item {
+  position: relative; height: 36px; padding: 0; gap: 6px; border-radius: 0;
+  background: none; box-shadow: none;
+  color: var(--text-tertiary); font-size: var(--font-size-sm); font-weight: var(--font-weight-regular);
+  transition: color 160ms ease;
+}
+.redesign .segmented__item::after {
+  display: block; content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  border-radius: 2px 2px 0 0; background: var(--fg-primary);
+  scale: 0 1; transition: scale 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.redesign .segmented__item[aria-selected="true"] { background: none; box-shadow: none; color: var(--text-primary); font-weight: var(--font-weight-medium); }
+.redesign .segmented__item[aria-selected="true"]::after { scale: 1 1; }
+@media (hover: hover) and (pointer: fine) { .redesign .segmented__item[aria-selected="false"]:hover { color: var(--text-secondary); box-shadow: none; } }
+.redesign .segmented__item:focus-visible { outline: 2px solid var(--border-brand); outline-offset: 2px; border-radius: var(--radius-xs); }
+.redesign .segmented__count,
+.redesign .segmented__item[aria-selected="true"] .segmented__count {
+  font-size: var(--font-size-xs); font-weight: var(--font-weight-regular); color: var(--text-quaternary); opacity: 1;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) { .redesign .segmented__item, .redesign .segmented__item::after { transition: none; } }
+.redesign .segmented__item::after { background: var(--bg-brand-solid); }
+
+/* Brighter violet CTA: brand-400 (white text 5.0:1); hover steps down to the old, deeper mix */
+.redesign { --violet-btn: var(--brand-400); }
+@media (hover: hover) and (pointer: fine) {
+  .redesign .inbox-btn--accept:hover { background: color-mix(in srgb, var(--brand-500) 55%, var(--brand-400)); }
+}
+.redesign .segmented__item::after { background: var(--violet-btn); } /* same brighter brand-400 as the CTAs */

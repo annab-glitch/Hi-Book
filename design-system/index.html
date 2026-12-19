@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bloop Design System · Hi-Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="components.css" />
+  <style>
+    body { margin: 0; background: var(--bg-secondary); }
+    .page { max-width: var(--container-max-width-desktop); margin: 0 auto; padding: var(--spacing-6xl) var(--container-padding-desktop) var(--spacing-9xl); }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--spacing-3xl); margin-bottom: var(--spacing-6xl); }
+    h1 { margin: 0; font-family: var(--font-display); font-weight: var(--font-weight-semibold); font-size: var(--font-size-display-2xl); line-height: var(--line-height-display-2xl); letter-spacing: var(--tracking-display-2xl); color: var(--text-primary); }
+    .lede { margin: var(--spacing-md) 0 0; max-width: var(--paragraph-max-width); font-size: var(--font-size-lg); line-height: var(--line-height-lg); color: var(--text-tertiary); }
+    section { background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); padding: var(--spacing-4xl); margin-bottom: var(--spacing-3xl); }
+    h2 { margin: 0 0 var(--spacing-xs); font-family: var(--font-display); font-weight: var(--font-weight-semibold); font-size: var(--font-size-display-xs); line-height: var(--line-height-display-xs); color: var(--text-primary); }
+    .sub { margin: 0 0 var(--spacing-3xl); font-size: var(--font-size-sm); line-height: var(--line-height-sm); color: var(--text-tertiary); }
+    h3 { margin: var(--spacing-3xl) 0 var(--spacing-lg); font-size: var(--font-size-xs); line-height: var(--line-height-xs); font-weight: var(--font-weight-semibold); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-quaternary); }
+    h3:first-of-type { margin-top: 0; }
+    code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: var(--text-tertiary); }
+
+    .scale { display: grid; grid-template-columns: repeat(12, 1fr); border-radius: var(--radius-lg); overflow: hidden; }
+    .scale div { height: 56px; display: flex; align-items: flex-end; padding: var(--spacing-xs) var(--spacing-sm); font-size: 11px; line-height: 14px; font-weight: var(--font-weight-medium); }
+    .scale-row { display: grid; grid-template-columns: 96px 1fr; gap: var(--spacing-xl); align-items: center; margin-bottom: var(--spacing-md); }
+    .scale-row > span { font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); color: var(--text-secondary); }
+
+    .tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--spacing-lg); }
+    .token { display: flex; gap: var(--spacing-lg); align-items: center; }
+    .token i { width: 36px; height: 36px; border-radius: var(--radius-md); border: 1px solid var(--border-secondary); flex: none; }
+    .token b { display: block; font-size: var(--font-size-sm); line-height: var(--line-height-sm); font-weight: var(--font-weight-medium); color: var(--text-primary); }
+
+    .type-row { display: grid; grid-template-columns: 180px 1fr; gap: var(--spacing-xl); align-items: baseline; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--border-secondary); }
+    .type-row:last-child { border-bottom: 0; }
+
+    .grid { display: grid; gap: var(--spacing-xl); align-items: center; }
+    .btn-grid { grid-template-columns: 110px repeat(4, max-content) max-content; column-gap: var(--spacing-3xl); overflow-x: auto; padding: var(--spacing-xs); margin: calc(var(--spacing-xs) * -1); }
+    .label { font-size: var(--font-size-xs); line-height: var(--line-height-xs); font-weight: var(--font-weight-medium); color: var(--text-quaternary); }
+    .forms { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--spacing-3xl) var(--spacing-4xl); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-4xl); }
+    @media (max-width: 720px) { .split { grid-template-columns: 1fr; } .page { padding: var(--spacing-4xl) var(--container-padding-mobile); } .btn-grid { overflow-x: auto; } }
+  </style>
+</head>
+<body class="bloop">
+  <div class="page">
+    <header class="top">
+      <div>
+        <h1>Bloop Design System</h1>
+        <p class="lede">The tokens and core components for Hi-Book, built from the Figma file. Warm Linen surfaces, Charcoal ink and one violet for action.</p>
+      </div>
+      <button class="btn btn--secondary btn--md" id="theme" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <span class="btn__label">Dark mode</span>
+      </button>
+    </header>
+
+    <!-- Colour -->
+    <section>
+      <h2>Colour</h2>
+      <p class="sub">Primitive scales. Use the semantic tokens below in UI, never these directly.</p>
+      <div id="scales"></div>
+
+      <h3>Semantic tokens</h3>
+      <div class="tokens" id="semantic"></div>
+    </section>
+
+    <!-- Type -->
+    <section>
+      <h2>Typography</h2>
+      <p class="sub">Lora for display headings, Inter for everything else. 14/20 is the main UI size.</p>
+      <div id="type"></div>
+    </section>
+
+    <!-- Buttons -->
+    <section>
+      <h2>Button</h2>
+      <p class="sub"><code>.btn .btn--{primary|secondary|tertiary|link|link-gray} .btn--{sm|md|lg|xl}</code></p>
+      <h3>Hierarchy × size</h3>
+      <div class="grid btn-grid" id="btn-sizes"></div>
+      <h3>States (md)</h3>
+      <div class="grid btn-grid" id="btn-states"></div>
+      <h3>Rounded · <code>.btn--rounded</code></h3>
+      <div class="grid btn-grid" id="btn-rounded"></div>
+    </section>
+
+    <!-- Inputs -->
+    <section>
+      <h2>Input field</h2>
+      <p class="sub"><code>.field &gt; .field__label + .input.input--{sm|md} + .field__hint</code>, with <code>.field--error</code> for errors</p>
+      <div class="forms">
+        <div class="field">
+          <label class="field__label" for="i1">Email <span class="field__required">*</span></label>
+          <div class="input input--md">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <input id="i1" type="email" placeholder="olivia@hibook.app" />
+          </div>
+          <p class="field__hint">We'll send lending updates here.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="i2">Book title</label>
+          <div class="input input--md"><input id="i2" value="The Left Hand of Darkness" /></div>
+          <p class="field__hint">Filled</p>
+        </div>
+        <div class="field field--error">
+          <label class="field__label" for="i3">Return by</label>
+          <div class="input input--md">
+            <input id="i3" value="31/02/2027" aria-invalid="true" aria-describedby="i3h" />
+            <svg class="input__error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          </div>
+          <p class="field__hint" id="i3h">That date doesn't exist.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="i4">Lender</label>
+          <div class="input input--md"><input id="i4" placeholder="Picked automatically" disabled /></div>
+          <p class="field__hint">Disabled</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="i5">Search your shelf</label>
+          <div class="input input--sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="i5" placeholder="Title or author" />
+          </div>
+          <p class="field__hint">Small (40px)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Radio -->
+    <section>
+      <h2>Radio</h2>
+      <p class="sub"><code>label.radio.radio--{sm|md} &gt; input[type=radio] + .radio__text</code></p>
+      <div class="split">
+        <fieldset class="radio-group">
+          <legend>What do you want to do with this book? (sm)</legend>
+          <label class="radio radio--sm"><input type="radio" name="r1" checked /><span class="radio__text"><span class="radio__label">Lend it</span><span class="radio__hint">Friends can ask to borrow it.</span></span></label>
+          <label class="radio radio--sm"><input type="radio" name="r1" /><span class="radio__text"><span class="radio__label">Keep it private</span><span class="radio__hint">Only you see it on your shelf.</span></span></label>
+          <label class="radio radio--sm"><input type="radio" name="r1" disabled /><span class="radio__text"><span class="radio__label">Give it away</span><span class="radio__hint">Coming soon.</span></span></label>
+        </fieldset>
+        <fieldset class="radio-group">
+          <legend>Reading status (md)</legend>
+          <label class="radio radio--md"><input type="radio" name="r2" /><span class="radio__text"><span class="radio__label">Want to read</span></span></label>
+          <label class="radio radio--md"><input type="radio" name="r2" checked /><span class="radio__text"><span class="radio__label">Reading now</span></span></label>
+          <label class="radio radio--md"><input type="radio" name="r3" checked disabled /><span class="radio__text"><span class="radio__label">Finished (disabled, checked)</span></span></label>
+        </fieldset>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById('theme');
+    themeBtn.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      themeBtn.setAttribute('aria-pressed', String(dark));
+      themeBtn.querySelector('.btn__label').textContent = dark ? 'Light mode' : 'Dark mode';
+    });
+
+    // Primitive scales
+    const steps = [25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+    const scales = ['brand', 'charcoal', 'linen', 'yellow', 'error', 'warning', 'success'];
+    document.getElementById('scales').innerHTML = scales.map(s => `
+      <div class="scale-row"><span>${s[0].toUpperCase() + s.slice(1)}</span>
+        <div class="scale">${steps.map(n => `<div data-var="--${s}-${n}" style="background:var(--${s}-${n})">${n}</div>`).join('')}</div>
+      </div>`).join('');
+    // Label each swatch in ink or white, whichever reads better
+    const rootStyle = getComputedStyle(document.documentElement);
+    document.querySelectorAll('[data-var]').forEach(el => {
+      const hex = rootStyle.getPropertyValue(el.dataset.var).trim().slice(1);
+      const [r, g, b] = [0, 2, 4].map(i => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+      el.style.color = (0.2126 * r + 0.7152 * g + 0.0722 * b) > 0.22 ? 'var(--charcoal-800)' : '#fff';
+    });
+
+    // Semantic tokens
+    const sem = ['bg-primary','bg-secondary','bg-tertiary','bg-primary-hover','bg-brand-solid','bg-brand-primary','text-primary','text-secondary','text-tertiary','text-quaternary','text-placeholder','text-brand-secondary','border-primary','border-secondary','border-brand','fg-brand-primary','text-error-primary','text-success-primary'];
+    document.getElementById('semantic').innerHTML = sem.map(t => `<div class="token"><i style="background:var(--${t})"></i><span><b>${t}</b><code>var(--${t})</code></span></div>`).join('');
+
+    // Type
+    const display = ['2xl','xl','lg','md','sm','xs'].map(s => [`Display ${s}`, `font-family:var(--font-display);font-weight:600;font-size:var(--font-size-display-${s});line-height:var(--line-height-display-${s});letter-spacing:var(--tracking-display-${s})`, 'A book is a dream you hold in your hand']);
+    const text = ['xl','lg','md','sm','xs'].map(s => [`Text ${s}`, `font-size:var(--font-size-${s});line-height:var(--line-height-${s})`, 'Lend your books, share what you read, meet Bloop.']);
+    document.getElementById('type').innerHTML = [...display, ...text].map(([n, st, t]) => {
+      const px = getComputedStyle(document.documentElement).getPropertyValue(st.match(/--font-size[\w-]+/)[0]).trim();
+      return `<div class="type-row"><span class="label">${n} · ${px}</span><span style="${st};color:var(--text-primary)">${t}</span></div>`;
+    }).join('');
+
+    // Buttons
+    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+    const hier = [['primary','Primary'],['secondary','Secondary'],['tertiary','Tertiary'],['link','Link'],['link-gray','Link gray']];
+    const sizes = ['sm','md','lg','xl'];
+    let html = '<span></span>' + sizes.map(s => `<span class="label">${s}</span>`).join('') + '<span class="label">icon only</span>';
+    for (const [h, n] of hier) {
+      html += `<span class="label">${n}</span>` + sizes.map(s => `<span><button class="btn btn--${h} btn--${s}" type="button"><span class="btn__label">Borrow book</span>${arrow}</button></span>`).join('');
+      html += h.startsWith('link') ? '<span></span>' : `<span><button class="btn btn--${h} btn--md btn--icon-only" type="button" aria-label="Add book">${plus}</button></span>`;
+    }
+    document.getElementById('btn-sizes').innerHTML = html;
+
+    const states = ['Default', 'Disabled', 'Loading'];
+    let sh = '<span></span>' + states.map(s => `<span class="label">${s}</span>`).join('') + '<span></span><span></span>';
+    for (const [h, n] of hier) {
+      sh += `<span class="label">${n}</span>`;
+      sh += `<span><button class="btn btn--${h} btn--md" type="button"><span class="btn__label">Borrow book</span></button></span>`;
+      sh += `<span><button class="btn btn--${h} btn--md" type="button" disabled><span class="btn__label">Borrow book</span></button></span>`;
+      sh += `<span><button class="btn btn--${h} btn--md is-loading" type="button" aria-busy="true"><span class="btn__spinner" aria-hidden="true"></span><span class="btn__label">Sending…</span></button></span>`;
+      sh += '<span></span><span></span>';
+    }
+    document.getElementById('btn-states').innerHTML = sh;
+
+    let rh = '<span></span>' + sizes.map(s => `<span class="label">${s}</span>`).join('') + '<span class="label">icon only</span>';
+    for (const [h, n] of hier.filter(([h]) => !h.startsWith('link'))) {
+      rh += `<span class="label">${n}</span>` + sizes.map(s => `<span><button class="btn btn--${h} btn--${s} btn--rounded" type="button"><span class="btn__label">Borrow book</span>${arrow}</button></span>`).join('');
+      rh += `<span><button class="btn btn--${h} btn--md btn--rounded btn--icon-only" type="button" aria-label="Add book">${plus}</button></span>`;
+    }
+    rh += `<span class="label">States</span>`
+      + `<span><button class="btn btn--primary btn--md btn--rounded" type="button" disabled><span class="btn__label">Borrow book</span></button></span>`
+      + `<span><button class="btn btn--secondary btn--md btn--rounded" type="button" disabled><span class="btn__label">Borrow book</span></button></span>`
+      + `<span><button class="btn btn--primary btn--md btn--rounded is-loading" type="button" aria-busy="true"><span class="btn__spinner" aria-hidden="true"></span><span class="btn__label">Sending…</span></button></span>`
+      + `<span><button class="btn btn--secondary btn--md btn--rounded is-loading" type="button" aria-busy="true"><span class="btn__spinner" aria-hidden="true"></span><span class="btn__label">Sending…</span></button></span><span></span>`;
+    document.getElementById('btn-rounded').innerHTML = rh;
+  </script>
+</body>
+</html>

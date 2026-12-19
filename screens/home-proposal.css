@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Hi-Book · Home PROPOSAL (lending-first). Loads after home.css and only adds
+   the new parts: Needs you, Borrow nearby, the Borrowed / Lent out switch and
+   the shelf nudge. The current Home (home.html) is unchanged.
+   ========================================================================== */
+
+/* Reading Activity moved off Home, so the stat tiles close the overview */
+.overview .stats { margin-bottom: 0; }
+
+/* --------------------------------------------------------------------------
+   Needs you: requests and hand-overs that wait on Anne
+   -------------------------------------------------------------------------- */
+/* Fresh, colour-coded cards: a soft tint says what each item is (lilac = someone
+   wants your book, warm yellow = a hand-over), a small label names it, and the
+   buttons sit on the tint as white chips with one solid main action. */
+.inbox { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+.inbox-card {
+  --tint: var(--bg-secondary-subtle); --tint-edge: var(--border-secondary-alt); --kind: var(--text-tertiary);
+  display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-xl);
+  background: var(--tint); border-radius: var(--radius-2xl);
+  box-shadow: inset 0 0 0 1px var(--tint-edge);
+}
+.inbox-card--request { --tint: var(--bg-brand-primary); --tint-edge: color-mix(in srgb, var(--bg-brand-secondary) 70%, transparent); --kind: var(--text-brand-tertiary); }
+.inbox-card--return  { --tint: color-mix(in srgb, var(--secondary-subtle) 32%, var(--bg-primary)); --tint-edge: color-mix(in srgb, var(--secondary-subtle) 70%, transparent); --kind: var(--text-warning-primary); }
+.inbox-card__kind {
+  display: inline-flex; align-items: center; gap: var(--spacing-xs);
+  font-size: var(--font-size-xs); line-height: var(--line-height-xs); font-weight: var(--font-weight-medium); color: var(--kind);
+}
+.inbox-card__kind::before { content: ""; width: 5px; height: 5px; border-radius: var(--radius-full); background: currentColor; }
+.inbox-card__row { display: flex; align-items: center; gap: var(--spacing-lg); }
+.inbox-card__avatar {
+  flex: none; width: 36px; height: 36px; border-radius: var(--radius-full); object-fit: cover;
+  background: var(--avatar-bg, var(--bg-tertiary)); box-shadow: 0 0 0 2px var(--bg-primary);
+}
+.inbox-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.inbox-card__line { font-size: var(--font-size-sm); line-height: var(--line-height-sm); color: var(--text-tertiary); }
+.inbox-card__line b { font-weight: var(--font-weight-medium); color: var(--text-primary); }
+.inbox-card__meta {
+  display: flex; align-items: center; gap: var(--spacing-xs); flex-wrap: wrap;
+  font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--text-tertiary);
+}
+.inbox-card__meta .person__rating { font-weight: var(--font-weight-regular); color: var(--text-tertiary); }
+.inbox-card .book-cover--sm { rotate: 6deg; margin-right: var(--spacing-xs); }
+.inbox-card__actions { display: flex; gap: var(--spacing-md); margin-top: var(--spacing-xs); }
+.inbox-btn {
+  --btn-h: 34px; flex: 1; border: 0;
+  background: var(--bg-primary); color: var(--text-secondary); font-weight: var(--font-weight-medium);
+  box-shadow: 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  transition: background-color 150ms ease, scale 160ms var(--ease-out);
+}
+.inbox-btn--accept { background: var(--bg-brand-solid); color: var(--text-white); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .inbox-btn:hover { background: var(--bg-primary-hover); }
+  .inbox-btn--accept:hover { background: var(--bg-brand-solid-hover); }
+}
+.inbox-btn:active { scale: 0.97; }
+.inbox-btn:focus-visible { outline: 2px solid var(--border-brand); outline-offset: 2px; }
+
+/* --------------------------------------------------------------------------
+   Borrow nearby: same card as Your books, with a tag and a reason line
+   -------------------------------------------------------------------------- */
+/* Tags read as quiet labels: a small dot + text, no filled pill */
+.nearby-book__tag {
+  display: inline-flex; align-items: center; gap: var(--spacing-xs); margin-bottom: 2px;
+  font-size: var(--font-size-xs); line-height: var(--line-height-xs); font-weight: var(--font-weight-medium);
+  color: var(--text-brand-tertiary);
+}
+.nearby-book__tag::before { content: ""; width: 5px; height: 5px; border-radius: var(--radius-full); background: currentColor; }
+.nearby-book__tag--plain { color: var(--text-quaternary); }
+.nearby-book__reason { font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--text-quaternary); }
+.nearby-book__reason b { font-weight: var(--font-weight-medium); color: var(--text-tertiary); }
+.nearby-book .btn--link { --btn-h: 36px; }
+
+/* End-of-row tile: "+12 more nearby" / "Lend another book" */
+.nearby-more {
+  width: 112px; height: 100%; min-height: 180px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-xs);
+  border-radius: var(--radius-xl); background: transparent;
+  outline: 1px dashed var(--border-secondary); outline-offset: -1px;
+  font-size: var(--font-size-xs); line-height: var(--line-height-xs);
+  color: var(--text-tertiary); text-align: center; text-decoration: none;
+}
+.nearby-more img { opacity: 0.7; }
+.nearby-more__count { font-family: var(--font-display); font-size: var(--font-size-lg); line-height: var(--line-height-lg); color: var(--text-secondary); }
+.h-scroll > li:has(> .nearby-more) { display: flex; }
+
+/* --------------------------------------------------------------------------
+   Your books: Borrowed / Lent out switch (screen-local; no Tabs in Bloop yet)
+   -------------------------------------------------------------------------- */
+/* Light text tabs with a hairline track and a thin indicator */
+.segmented { display: flex; gap: var(--spacing-xl); box-shadow: inset 0 -1px 0 var(--border-secondary); }
+.segmented__item {
+  position: relative; height: 32px; padding: 0; border: 0; cursor: pointer; background: none;
+  display: inline-flex; align-items: center; gap: var(--spacing-xs);
+  color: var(--text-quaternary);
+  font-size: var(--font-size-sm); line-height: var(--line-height-sm); font-weight: var(--font-weight-medium);
+  transition: color 150ms ease;
+}
+.segmented__item::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; border-radius: 1px;
+  background: var(--fg-primary); scale: 0 1; transition: scale 200ms var(--ease-out);
+}
+.segmented__item[aria-selected="true"] { color: var(--text-primary); }
+.segmented__item[aria-selected="true"]::after { scale: 1 1; }
+.segmented__item:focus-visible { outline: 2px solid var(--border-brand); outline-offset: 2px; border-radius: var(--radius-xs); }
+.segmented__count { font-size: var(--font-size-xs); font-weight: var(--font-weight-regular); color: var(--text-quaternary); font-variant-numeric: tabular-nums; }
+[role="tabpanel"][hidden] { display: none; }
+
+/* --------------------------------------------------------------------------
+   Grow the shelf: a quiet prompt at the end of Home
+   -------------------------------------------------------------------------- */
+.shelf-nudge {
+  display: flex; align-items: center; gap: var(--spacing-lg); padding: var(--spacing-xl);
+  border-radius: var(--radius-xl); background: var(--bg-primary); text-decoration: none;
+  box-shadow: var(--shadow-xs), 0 0 0 1px var(--border-secondary-alt);
+}
+.shelf-nudge__icon {
+  flex: none; width: 36px; height: 36px; border-radius: var(--radius-full);
+  display: grid; place-items: center; background: var(--bg-brand-primary);
+}
+.shelf-nudge__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.shelf-nudge__title { font-size: var(--font-size-sm); line-height: var(--line-height-sm); font-weight: var(--font-weight-medium); color: var(--text-primary); }
+.shelf-nudge__sub { font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--text-tertiary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented__item, .segmented__item::after, .inbox-btn { transition: none; }
+}

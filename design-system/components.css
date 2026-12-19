@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Bloop Design System: components (Button, Input, Radio)
+   Needs tokens.css loaded first. Specs come from the Figma main components:
+   Buttons/Button (3287:427074), Input field (85:1269 page),
+   _Checkbox base Type=Radio and Radio group item (1097:63638, 122:3484).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+.bloop {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Button
+   <button class="btn btn--primary btn--md"><span class="btn__label">Label</span></button>
+   Hierarchy: --primary | --secondary | --tertiary | --link | --link-gray
+   Size:      --sm 36 | --md 40 | --lg 44 | --xl 48
+   Shape:     default (8px radius) | --rounded (pill)
+   Extras:    --icon-only, .is-loading (pair with aria-busy="true")
+   -------------------------------------------------------------------------- */
+.btn {
+  --btn-h: 40px;
+  --btn-px: 14px;
+  --btn-gap: var(--spacing-xs);
+  --btn-font: var(--font-size-sm);
+  --btn-leading: var(--line-height-sm);
+  --btn-icon: 20px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  min-height: var(--btn-h);
+  padding: 0 var(--btn-px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--btn-font);
+  line-height: var(--btn-leading);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.btn svg { width: var(--btn-icon); height: var(--btn-icon); flex: none; }
+/* Figma's "Text padding" frame: 2px each side of the label, so icon-to-text = 6px */
+.btn__label { padding: 0 var(--spacing-xxs); }
+.btn:focus-visible { outline: none; }
+
+/* Sizes */
+.btn--sm { --btn-h: 36px; --btn-px: 12px; }
+.btn--md { --btn-h: 40px; --btn-px: 14px; }
+.btn--lg { --btn-h: 44px; --btn-px: 16px; --btn-gap: var(--spacing-sm); --btn-font: var(--font-size-md); --btn-leading: var(--line-height-md); }
+.btn--xl { --btn-h: 48px; --btn-px: 18px; --btn-gap: var(--spacing-sm); --btn-font: var(--font-size-md); --btn-leading: var(--line-height-md); }
+.btn--icon-only { width: var(--btn-h); padding: 0; }
+
+/* Shape: rounded (pill). Same heights, padding and states, fully round ends.
+   Icon-only rounded buttons become circles. Link buttons ignore it. */
+.btn--rounded { border-radius: var(--radius-full); }
+
+/* Primary */
+.btn--primary {
+  background: var(--bg-brand-solid);
+  color: var(--text-white);
+  box-shadow: var(--shadow-xs-skeuomorphic);
+}
+.btn--primary svg { color: var(--button-primary-icon); }
+.btn--primary:hover { background: var(--bg-brand-solid-hover); }
+.btn--primary:hover svg { color: var(--button-primary-icon-hover); }
+.btn--primary:focus-visible { box-shadow: var(--shadow-xs-skeuomorphic), var(--ring); }
+
+/* Secondary */
+.btn--secondary {
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  border-color: var(--button-secondary-border);
+  box-shadow: var(--shadow-xs-skeuomorphic-bordered);
+}
+.btn--secondary svg { color: var(--fg-quaternary); }
+.btn--secondary:hover { background: var(--bg-primary-hover); color: var(--text-secondary-hover); }
+.btn--secondary:hover svg { color: var(--fg-quaternary-hover); }
+.btn--secondary:focus-visible { box-shadow: var(--shadow-xs-skeuomorphic-bordered), var(--ring); }
+
+/* Tertiary */
+.btn--tertiary { background: transparent; color: var(--text-tertiary); }
+.btn--tertiary svg { color: var(--fg-quaternary); }
+.btn--tertiary:hover { background: var(--bg-primary-hover); color: var(--text-tertiary-hover); }
+.btn--tertiary:focus-visible { box-shadow: var(--ring); }
+
+/* Link (colour and gray): no box, underline on hover */
+.btn--link,
+.btn--link-gray {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-xs);
+}
+.btn--link { color: var(--text-brand-secondary); }
+.btn--link svg { color: var(--fg-brand-secondary); }
+.btn--link:hover { color: var(--text-brand-secondary-hover); text-decoration: underline; text-underline-offset: 3px; }
+.btn--link-gray { color: var(--text-tertiary); }
+.btn--link-gray svg { color: var(--fg-quaternary); }
+.btn--link-gray:hover { color: var(--text-tertiary-hover); text-decoration: underline; text-underline-offset: 3px; }
+.btn--link:focus-visible,
+.btn--link-gray:focus-visible { box-shadow: var(--ring); }
+
+/* Disabled (all hierarchies) */
+.btn:disabled,
+.btn[aria-disabled="true"] { cursor: not-allowed; color: var(--fg-disabled); text-decoration: none; }
+.btn:disabled svg,
+.btn[aria-disabled="true"] svg { color: var(--fg-disabled-subtle); }
+.btn--primary:disabled,
+.btn--primary[aria-disabled="true"] {
+  background: var(--bg-disabled);
+  border-color: var(--border-disabled-subtle);
+  box-shadow: var(--shadow-xs);
+}
+.btn--secondary:disabled,
+.btn--secondary[aria-disabled="true"] {
+  background: var(--bg-primary);
+  border-color: var(--border-disabled-subtle);
+  box-shadow: var(--shadow-xs);
+}
+.btn--tertiary:disabled,
+.btn--tertiary[aria-disabled="true"],
+.btn--link:disabled,
+.btn--link-gray:disabled { background: transparent; }
+
+/* Loading: keeps its colours, swaps leading icon for a spinner */
+.btn.is-loading { cursor: progress; }
+.btn .btn__spinner {
+  width: var(--btn-icon);
+  height: var(--btn-icon);
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  opacity: 0.7;
+  animation: bloop-spin 0.8s linear infinite;
+  flex: none;
+}
+.btn--primary .btn__spinner { border-color: var(--button-primary-icon); border-right-color: transparent; }
+@keyframes bloop-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn .btn__spinner { animation-duration: 2.4s; } }
+
+/* --------------------------------------------------------------------------
+   Input field
+   <div class="field">
+     <label class="field__label" for="email">Email <span class="field__required">*</span></label>
+     <div class="input input--md">
+       <svg …/> <input id="email" placeholder="olivia@hibook.app" />
+     </div>
+     <p class="field__hint">We'll never share it.</p>
+   </div>
+   Size: --sm 40 | --md 44 · Error: .field--error · Disabled: disable the <input>
+   -------------------------------------------------------------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  font-family: var(--font-body);
+}
+.field__label {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+}
+.field__required { color: var(--text-brand-tertiary); margin-left: var(--spacing-xxs); }
+.field__hint {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  color: var(--text-tertiary);
+}
+
+.input {
+  --input-h: 44px;
+  --input-py: 10px;
+  --input-px: 14px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-height: var(--input-h);
+  padding: 0 var(--input-px);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.input--sm { --input-h: 40px; --input-px: 12px; }
+.input--md { --input-h: 44px; --input-px: 14px; }
+
+.input input,
+.input textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+  color: var(--text-primary);
+}
+.input input::placeholder,
+.input textarea::placeholder { color: var(--text-placeholder); opacity: 1; }
+.input svg { width: 20px; height: 20px; flex: none; color: var(--fg-quaternary); }
+
+/* Focused: 2px brand border (1px border + 1px inset so nothing shifts) */
+.input:focus-within {
+  border-color: var(--border-brand);
+  box-shadow: var(--shadow-xs), inset 0 0 0 1px var(--border-brand);
+}
+
+/* Error */
+.field--error .input { border-color: var(--border-error-subtle); }
+.field--error .input:focus-within {
+  border-color: var(--border-error);
+  box-shadow: var(--shadow-xs), inset 0 0 0 1px var(--border-error);
+}
+.field--error .field__hint { color: var(--text-error-primary); }
+.field--error .input .input__error-icon { color: var(--fg-error-secondary); }
+
+/* Disabled */
+.input:has(input:disabled),
+.input:has(textarea:disabled) {
+  background: var(--bg-disabled-subtle);
+  border-color: var(--border-disabled);
+  cursor: not-allowed;
+}
+.input input:disabled,
+.input textarea:disabled { color: var(--text-disabled); cursor: not-allowed; }
+.input input:disabled::placeholder { color: var(--text-disabled); }
+.input:has(input:disabled) svg { color: var(--fg-disabled-subtle); }
+
+/* --------------------------------------------------------------------------
+   Radio
+   <label class="radio radio--sm">
+     <input type="radio" name="plan" value="lend" />
+     <span class="radio__text">
+       <span class="radio__label">Lend</span>
+       <span class="radio__hint">Let friends borrow this book.</span>
+     </span>
+   </label>
+   Size: --sm 16 | --md 20
+   -------------------------------------------------------------------------- */
+.radio {
+  --radio-size: 16px;
+  --radio-dot: 6px;
+  --radio-font: var(--font-size-sm);
+  --radio-leading: var(--line-height-sm);
+  --radio-gap: var(--spacing-md);
+
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--radio-gap);
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+.radio--sm { --radio-size: 16px; --radio-dot: 6px; --radio-gap: var(--spacing-md); }
+.radio--md { --radio-size: 20px; --radio-dot: 8px; --radio-font: var(--font-size-md); --radio-leading: var(--line-height-md); --radio-gap: var(--spacing-lg); }
+
+.radio input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: var(--radio-size);
+  height: var(--radio-size);
+  /* centre the control on the first line of text */
+  margin: calc((var(--radio-leading) - var(--radio-size)) / 2) 0 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-full);
+  cursor: inherit;
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.radio input::before {
+  content: "";
+  width: var(--radio-dot);
+  height: var(--radio-dot);
+  border-radius: var(--radius-full);
+  background: var(--fg-white);
+  transform: scale(0);
+  transition: transform 120ms ease;
+}
+.radio input:checked { background: var(--bg-brand-solid); border-color: var(--bg-brand-solid); }
+.radio input:checked::before { transform: scale(1); }
+.radio input:focus-visible { outline: none; box-shadow: var(--ring); }
+
+.radio input:disabled { background: var(--bg-disabled-subtle); border-color: var(--border-disabled); cursor: not-allowed; }
+.radio input:disabled::before { background: var(--fg-disabled-subtle); }
+.radio:has(input:disabled) { cursor: not-allowed; }
+.radio:has(input:disabled) .radio__label { color: var(--text-disabled); }
+
+.radio__text { display: flex; flex-direction: column; }
+.radio__label {
+  font-size: var(--radio-font);
+  line-height: var(--radio-leading);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+}
+.radio__hint {
+  font-size: var(--radio-font);
+  line-height: var(--radio-leading);
+  color: var(--text-tertiary);
+}
+
+.radio-group { display: flex; flex-direction: column; gap: var(--spacing-lg); border: 0; padding: 0; margin: 0; }
+.radio-group > legend {
+  margin-bottom: var(--spacing-lg);
+  padding: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+}

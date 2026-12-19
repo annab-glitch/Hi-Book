@@ -1,0 +1,501 @@
+/* ==========================================================================
+   Bloop Design System: tokens
+   Source of truth: Figma "⭐️Bloop: Design System" (file TQbjFP6x0l9bqOG2QFPGRB),
+   collections _Primitives, 1. Color modes, 2. Radius, 3. Spacing, 4. Widths,
+   5. Containers, 6. Typography, plus effect styles. Pulled 2026-12-19.
+
+   Use the semantic tokens (--text-*, --fg-*, --bg-*, --border-*) in UI code.
+   The primitives (--charcoal-*, --linen-*, --brand-*...) exist so the
+   semantic layer can point at them; don't reach for them directly.
+
+   Dark mode: put data-theme="dark" on <html> (or any container).
+   ========================================================================== */
+
+:root {
+  /* ---------- Primitives: Base ---------- */
+  --white: #ffffff;
+  --black: #000000;
+
+  /* ---------- Primitives: Charcoal (warm ink) ---------- */
+  --charcoal-25: #f5f4f2;
+  --charcoal-50: #eceae7;
+  --charcoal-100: #d4d0cb;
+  --charcoal-200: #b8b2aa;
+  --charcoal-300: #9a9288;
+  --charcoal-400: #6e6158;
+  --charcoal-500: #564e46;
+  --charcoal-600: #4a433c;
+  --charcoal-700: #3a342e;
+  --charcoal-800: #2a2520;
+  --charcoal-900: #1a1714;
+  --charcoal-950: #0e0c0a;
+
+  /* ---------- Primitives: Linen (warm paper surfaces) ---------- */
+  --linen-25: #fefefc;
+  --linen-50: #fdfcf8;
+  --linen-100: #faf7f2;
+  --linen-200: #f7f1ea;
+  --linen-300: #efe6d8;
+  --linen-400: #e8ddd0;
+  --linen-500: #d8c8b4;
+  --linen-600: #c0aa90;
+  --linen-700: #a08870;
+  --linen-800: #7a6455;
+  --linen-900: #50403a;
+  --linen-950: #2e2420;
+
+  /* ---------- Primitives: Brand (Bloop violet) ---------- */
+  /* 25/50/100 retinted to the scale's violet hue (≈249°) on 2026-12-19, in Figma
+     and here. Old cool-indigo values: #f5f4ff / #eef2ff / #e0e7ff (hue ≈226°). */
+  --brand-25: #f6f5fe;
+  --brand-50: #f0edfd;
+  --brand-100: #e3defb;
+  --brand-200: #c2baf8;
+  --brand-300: #9888e0;
+  --brand-400: #7060c8;
+  --brand-500: #5040a0;
+  --brand-600: #453690;
+  --brand-700: #3a2878;
+  --brand-800: #2c1e5e;
+  --brand-900: #1e1442;
+  --brand-950: #110c28;
+
+  /* ---------- Primitives: Yellow (secondary accent) ---------- */
+  --yellow-25: #fffcf5;
+  --yellow-50: #fffbeb;
+  --yellow-100: #fef0c7;
+  --yellow-200: #fedf89;
+  --yellow-300: #fec84b;
+  --yellow-400: #fbbf24;
+  --yellow-500: #fdb022;
+  --yellow-600: #f59e0b;
+  --yellow-700: #b45309;
+  --yellow-800: #92400e;
+  --yellow-900: #78350f;
+  --yellow-950: #451a03;
+
+  /* ---------- Primitives: Gray (light mode, cool) ---------- */
+  --gray-25: #fdfdfd;
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #e9eaeb;
+  --gray-300: #d5d7da;
+  --gray-400: #a4a7ae;
+  --gray-500: #717680;
+  --gray-600: #535862;
+  --gray-700: #414651;
+  --gray-800: #252b37;
+  --gray-900: #181d27;
+  --gray-950: #0a0d12;
+
+  /* ---------- Primitives: Gray (dark mode) ---------- */
+  --gray-dark-25: #fafafa;
+  --gray-dark-50: #f7f7f7;
+  --gray-dark-100: #f0f0f1;
+  --gray-dark-200: #ececed;
+  --gray-dark-300: #cecfd2;
+  --gray-dark-400: #94979c;
+  --gray-dark-500: #85888e;
+  --gray-dark-600: #61656c;
+  --gray-dark-700: #373a41;
+  --gray-dark-800: #22262f;
+  --gray-dark-900: #13161b;
+  --gray-dark-950: #0c0e12;
+
+  /* ---------- Primitives: Status ---------- */
+  --error-25: #fffbfa;
+  --error-50: #fef3f2;
+  --error-100: #fee4e2;
+  --error-200: #fecdca;
+  --error-300: #fda29b;
+  --error-400: #f97066;
+  --error-500: #f04438;
+  --error-600: #d92d20;
+  --error-700: #b42318;
+  --error-800: #912018;
+  --error-900: #7a271a;
+  --error-950: #55160c;
+
+  --warning-25: #fffcf5;
+  --warning-50: #fffaeb;
+  --warning-100: #fef0c7;
+  --warning-200: #fedf89;
+  --warning-300: #fec84b;
+  --warning-400: #fdb022;
+  --warning-500: #f79009;
+  --warning-600: #dc6803;
+  --warning-700: #b54708;
+  --warning-800: #93370d;
+  --warning-900: #7a2e0e;
+  --warning-950: #4e1d09;
+
+  --success-25: #f6fef9;
+  --success-50: #ecfdf3;
+  --success-100: #dcfae6;
+  --success-200: #abefc6;
+  --success-300: #75e0a7;
+  --success-400: #47cd89;
+  --success-500: #17b26a;
+  --success-600: #079455;
+  --success-700: #067647;
+  --success-800: #085d3a;
+  --success-900: #074d31;
+  --success-950: #053321;
+
+  /* ======================================================================
+     Semantic colours: light mode (Figma "1. Color modes" → Light mode)
+     ====================================================================== */
+
+  /* Brand */
+  --brand: var(--brand-600);
+  --brand-subtle: var(--brand-200);
+  --secondary: var(--yellow-400);
+  --secondary-subtle: var(--yellow-200);
+
+  /* Text */
+  --text-primary: var(--charcoal-800);
+  --text-primary-on-brand: var(--white);
+  --text-secondary: var(--charcoal-700);
+  --text-secondary-hover: var(--charcoal-800);
+  --text-secondary-on-brand: var(--brand-200);
+  --text-tertiary: var(--charcoal-500);
+  --text-tertiary-hover: var(--charcoal-600);
+  --text-tertiary-on-brand: var(--brand-200);
+  --text-quaternary: var(--charcoal-400);
+  --text-quaternary-on-brand: var(--brand-300);
+  --text-white: var(--white);
+  --text-disabled: var(--gray-500);
+  --text-placeholder: var(--gray-500);
+  --text-placeholder-subtle: var(--gray-300);
+  --text-brand-primary: var(--brand-900);
+  --text-brand-secondary: var(--brand-700);
+  --text-brand-secondary-hover: var(--brand-800);
+  --text-brand-tertiary: var(--brand-600);
+  --text-brand-tertiary-alt: var(--brand-600);
+  --text-error-primary: var(--error-600);
+  --text-error-primary-hover: var(--error-700);
+  --text-warning-primary: var(--warning-700);
+  --text-success-primary: var(--success-700);
+
+  /* Foreground (icons, non-text marks) */
+  --fg-primary: var(--charcoal-800);
+  --fg-secondary: var(--charcoal-700);
+  --fg-secondary-hover: var(--charcoal-800);
+  --fg-tertiary: var(--charcoal-500);
+  --fg-tertiary-hover: var(--charcoal-600);
+  --fg-quaternary: var(--charcoal-400);
+  --fg-quaternary-hover: var(--charcoal-500);
+  --fg-white: var(--white);
+  --fg-disabled: var(--charcoal-400);
+  --fg-disabled-subtle: var(--charcoal-300);
+  --fg-brand-primary: var(--brand-600);
+  --fg-brand-secondary: var(--brand-500);
+  --fg-brand-secondary-hover: var(--brand-600);
+  --fg-error-primary: var(--error-600);
+  --fg-error-secondary: var(--error-500);
+  --fg-warning-primary: var(--warning-600);
+  --fg-warning-secondary: var(--warning-500);
+  --fg-success-primary: var(--success-600);
+  --fg-success-secondary: var(--success-500);
+
+  /* Background */
+  --bg-primary: var(--white);
+  --bg-primary-alt: var(--white);
+  --bg-primary-hover: var(--linen-50);
+  --bg-primary-solid: var(--gray-950);
+  --bg-secondary: var(--linen-200);
+  --bg-secondary-alt: var(--gray-50);
+  --bg-secondary-hover: var(--linen-300);
+  --bg-secondary-subtle: var(--linen-100);
+  --bg-secondary-solid: var(--gray-600);
+  --bg-tertiary: var(--linen-100);
+  --bg-quaternary: var(--linen-50);
+  --bg-active: var(--linen-300);
+  --bg-disabled: var(--gray-100);
+  --bg-disabled-subtle: var(--gray-50);
+  --bg-overlay: var(--gray-950);
+  --bg-brand-primary: var(--brand-50);
+  --bg-brand-primary-alt: var(--brand-50);
+  --bg-brand-secondary: var(--brand-100);
+  --bg-brand-solid: var(--brand-600);
+  --bg-brand-solid-hover: var(--brand-700);
+  --bg-brand-section: var(--brand-800);
+  --bg-brand-section-subtle: var(--brand-700);
+  --bg-error-primary: var(--error-50);
+  --bg-error-secondary: var(--error-100);
+  --bg-error-solid: var(--error-600);
+  --bg-warning-primary: var(--warning-50);
+  --bg-warning-secondary: var(--warning-100);
+  --bg-warning-solid: var(--warning-600);
+  --bg-success-primary: var(--success-50);
+  --bg-success-secondary: var(--success-100);
+  --bg-success-solid: var(--success-600);
+
+  /* Border */
+  --border-primary: var(--charcoal-100);
+  --border-secondary: var(--charcoal-50);
+  --border-secondary-alt: rgb(42 37 32 / 0.07);
+  --border-tertiary: var(--linen-25);
+  --border-disabled: var(--charcoal-100);
+  --border-disabled-subtle: var(--charcoal-50);
+  --border-brand: var(--brand-500);
+  --border-brand-alt: var(--brand-600);
+  --border-error: var(--error-500);
+  --border-error-subtle: var(--error-300);
+
+  /* Focus rings */
+  --focus-ring: var(--brand-500);
+  --focus-ring-error: var(--error-500);
+
+  /* Component colours */
+  --button-primary-icon: var(--brand-300);
+  --button-primary-icon-hover: var(--brand-200);
+  /* Secondary button edge: halfway between charcoal-100 and charcoal-50 (≈ #e0ddd9),
+     a little lighter than --border-primary. Code-only for now, not yet in Figma. */
+  --button-secondary-border: color-mix(in srgb, var(--charcoal-100), var(--charcoal-50));
+
+  /* ======================================================================
+     Effects (Figma effect styles)
+     ====================================================================== */
+  --shadow-color: 10 13 18; /* #0a0d12 */
+  --shadow-xs: 0 1px 2px rgb(var(--shadow-color) / 0.05);
+  --shadow-xs-skeuomorphic:
+    0 1px 2px rgb(var(--shadow-color) / 0.05),
+    inset 0 -2px 0 rgb(var(--shadow-color) / 0.05),
+    inset 0 0 0 1px rgb(var(--shadow-color) / 0.18);
+  /* Same effect on a button that also has a 1px border (Secondary).
+     In Figma the inside stroke covers the 1px ring and the outer pixel of the
+     2px bottom shade, so only a 1px shade remains above the bottom border. */
+  --shadow-xs-skeuomorphic-bordered:
+    0 1px 2px rgb(var(--shadow-color) / 0.05),
+    inset 0 -1px 0 rgb(var(--shadow-color) / 0.05);
+  --shadow-sm: 0 1px 3px rgb(var(--shadow-color) / 0.1), 0 1px 2px -1px rgb(var(--shadow-color) / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(var(--shadow-color) / 0.1), 0 2px 4px -2px rgb(var(--shadow-color) / 0.06);
+  --shadow-lg:
+    0 12px 16px -4px rgb(var(--shadow-color) / 0.08),
+    0 4px 6px -2px rgb(var(--shadow-color) / 0.03),
+    0 2px 2px -1px rgb(var(--shadow-color) / 0.04);
+  --shadow-xl:
+    0 20px 24px -4px rgb(var(--shadow-color) / 0.08),
+    0 8px 8px -4px rgb(var(--shadow-color) / 0.03),
+    0 3px 3px -1.5px rgb(var(--shadow-color) / 0.04);
+  --shadow-2xl: 0 24px 48px -12px rgb(var(--shadow-color) / 0.18), 0 4px 4px -2px rgb(var(--shadow-color) / 0.04);
+  --shadow-3xl: 0 32px 64px -12px rgb(var(--shadow-color) / 0.14), 0 5px 5px -2.5px rgb(var(--shadow-color) / 0.04);
+
+  /* Focus ring = 2px page-coloured gap + 2px brand ring (4px total) */
+  --ring: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--focus-ring);
+  --ring-error: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--focus-ring-error);
+
+  --blur-sm: 8px;
+  --blur-md: 16px;
+  --blur-lg: 24px;
+  --blur-xl: 40px;
+
+  /* ======================================================================
+     Typography (Figma "6. Typography" + text styles)
+     ====================================================================== */
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Lora", ui-serif, Georgia, serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Text (Inter) */
+  --font-size-xxs: 10px;   --line-height-xxs: 14px;
+  --font-size-xs: 12px;    --line-height-xs: 18px;
+  --font-size-sm: 14px;    --line-height-sm: 20px;
+  --font-size-md: 16px;    --line-height-md: 24px;
+  --font-size-lg: 18px;    --line-height-lg: 28px;
+  --font-size-xl: 20px;    --line-height-xl: 30px;
+
+  /* Display (Lora) */
+  --font-size-display-xs: 20px;  --line-height-display-xs: 30px;  --tracking-display-xs: 0;
+  --font-size-display-sm: 24px;  --line-height-display-sm: 32px;  --tracking-display-sm: 0;
+  --font-size-display-md: 28px;  --line-height-display-md: 36px;  --tracking-display-md: -0.02em;
+  --font-size-display-lg: 32px;  --line-height-display-lg: 42px;  --tracking-display-lg: -0.02em;
+  --font-size-display-xl: 34px;  --line-height-display-xl: 46px;  --tracking-display-xl: -0.02em;
+  --font-size-display-2xl: 36px; --line-height-display-2xl: 50px; --tracking-display-2xl: -0.02em;
+
+  /* ======================================================================
+     Spacing (Figma "3. Spacing"), 4px base
+     ====================================================================== */
+  --spacing-none: 0;
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 6px;
+  --spacing-md: 8px;
+  --spacing-lg: 12px;
+  --spacing-xl: 16px;
+  --spacing-2xl: 20px;
+  --spacing-3xl: 24px;
+  --spacing-4xl: 32px;
+  --spacing-5xl: 40px;
+  --spacing-6xl: 48px;
+  --spacing-7xl: 64px;
+  --spacing-8xl: 80px;
+  --spacing-9xl: 96px;
+  --spacing-10xl: 128px;
+  --spacing-11xl: 160px;
+
+  /* ======================================================================
+     Radius (Figma "2. Radius")
+     ====================================================================== */
+  --radius-none: 0;
+  --radius-xxs: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;
+  --radius-full: 9999px;
+
+  /* ======================================================================
+     Widths & containers (Figma "4. Widths", "5. Containers")
+     ====================================================================== */
+  --width-xxs: 320px;
+  --width-xs: 384px;
+  --width-sm: 480px;
+  --width-md: 560px;
+  --width-lg: 640px;
+  --width-xl: 768px;
+  --width-2xl: 1024px;
+  --width-3xl: 1280px;
+  --width-4xl: 1440px;
+  --width-5xl: 1600px;
+  --width-6xl: 1920px;
+  --paragraph-max-width: 720px;
+
+  --container-padding-mobile: 16px;
+  --container-padding-desktop: 32px;
+  --container-max-width-desktop: 1280px;
+
+  /* ======================================================================
+     Motion (code-only; Figma has no motion variables)
+     ====================================================================== */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* entering, arriving, press feedback */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* moving something already on screen */
+}
+
+/* ==========================================================================
+   Dark mode (Figma "1. Color modes" → Dark mode)
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --brand: var(--brand-500);
+  --brand-subtle: var(--brand-200);
+  --secondary: var(--yellow-500);
+  --secondary-subtle: var(--yellow-200);
+
+  --text-primary: var(--gray-dark-50);
+  --text-primary-on-brand: var(--gray-dark-50);
+  --text-secondary: var(--gray-dark-300);
+  --text-secondary-hover: var(--gray-dark-200);
+  --text-secondary-on-brand: var(--gray-dark-300);
+  --text-tertiary: var(--gray-dark-400);
+  --text-tertiary-hover: var(--gray-dark-300);
+  --text-tertiary-on-brand: var(--gray-dark-400);
+  --text-quaternary: var(--gray-dark-400);
+  --text-quaternary-on-brand: var(--gray-dark-400);
+  --text-white: var(--white);
+  --text-disabled: var(--gray-dark-500);
+  --text-placeholder: var(--gray-dark-500);
+  --text-placeholder-subtle: var(--gray-dark-700);
+  --text-brand-primary: var(--gray-dark-50);
+  --text-brand-secondary: var(--gray-dark-300);
+  --text-brand-secondary-hover: var(--gray-dark-200);
+  --text-brand-tertiary: var(--gray-dark-400);
+  --text-brand-tertiary-alt: var(--gray-dark-50);
+  --text-error-primary: var(--error-400);
+  --text-error-primary-hover: var(--error-300);
+  --text-warning-primary: var(--warning-400);
+  --text-success-primary: var(--success-400);
+
+  --fg-primary: var(--white);
+  --fg-secondary: var(--gray-dark-300);
+  --fg-secondary-hover: var(--gray-dark-200);
+  --fg-tertiary: var(--gray-dark-400);
+  --fg-tertiary-hover: var(--gray-dark-300);
+  --fg-quaternary: var(--gray-dark-600);
+  --fg-quaternary-hover: var(--gray-dark-500);
+  --fg-white: var(--white);
+  --fg-disabled: var(--gray-dark-500);
+  --fg-disabled-subtle: var(--gray-dark-600);
+  --fg-brand-primary: var(--brand-500);
+  --fg-brand-secondary: var(--brand-500);
+  --fg-brand-secondary-hover: var(--gray-dark-500);
+  --fg-error-primary: var(--error-500);
+  --fg-error-secondary: var(--error-400);
+  --fg-warning-primary: var(--warning-500);
+  --fg-warning-secondary: var(--warning-400);
+  --fg-success-primary: var(--success-500);
+  --fg-success-secondary: var(--success-400);
+
+  --bg-primary: var(--gray-dark-950);
+  --bg-primary-alt: var(--gray-dark-900);
+  --bg-primary-hover: var(--gray-dark-800);
+  --bg-primary-solid: var(--gray-dark-900);
+  --bg-secondary: var(--gray-dark-900);
+  --bg-secondary-alt: var(--gray-dark-950);
+  --bg-secondary-hover: var(--gray-dark-800);
+  --bg-secondary-subtle: var(--gray-dark-900);
+  --bg-secondary-solid: var(--gray-dark-600);
+  --bg-tertiary: var(--gray-dark-800);
+  --bg-quaternary: var(--gray-dark-700);
+  --bg-active: var(--gray-dark-800);
+  --bg-disabled: var(--gray-dark-800);
+  --bg-disabled-subtle: var(--gray-dark-900);
+  --bg-overlay: var(--gray-dark-800);
+  --bg-brand-primary: var(--brand-500);
+  --bg-brand-primary-alt: var(--gray-dark-900);
+  --bg-brand-secondary: var(--brand-600);
+  --bg-brand-solid: var(--brand-600);
+  --bg-brand-solid-hover: var(--brand-500);
+  --bg-brand-section: var(--gray-dark-900);
+  --bg-brand-section-subtle: var(--gray-dark-950);
+  --bg-error-primary: var(--error-950);
+  --bg-error-secondary: var(--error-600);
+  --bg-error-solid: var(--error-600);
+  --bg-warning-primary: var(--warning-950);
+  --bg-warning-secondary: var(--warning-600);
+  --bg-warning-solid: var(--warning-600);
+  --bg-success-primary: var(--success-950);
+  --bg-success-secondary: var(--success-600);
+  --bg-success-solid: var(--success-600);
+
+  --border-primary: var(--gray-dark-700);
+  --border-secondary: var(--gray-dark-800);
+  --border-secondary-alt: var(--gray-dark-700);
+  --border-tertiary: var(--gray-dark-800);
+  --border-disabled: var(--gray-dark-700);
+  --border-disabled-subtle: var(--gray-dark-800);
+  --border-brand: var(--brand-400);
+  --border-brand-alt: var(--gray-dark-700);
+  --border-error: var(--error-400);
+  --border-error-subtle: var(--error-500);
+
+  --focus-ring: var(--brand-500);
+  --focus-ring-error: var(--error-500);
+
+  --button-primary-icon: var(--brand-300);
+  --button-primary-icon-hover: var(--brand-200);
+  --button-secondary-border: color-mix(in srgb, var(--gray-dark-700), var(--gray-dark-800));
+
+  /* Figma's dark mode sets drop shadows to transparent */
+  --shadow-xs: 0 0 0 transparent;
+  --shadow-xs-skeuomorphic:
+    inset 0 -2px 0 rgb(12 14 18 / 0.05),
+    inset 0 0 0 1px rgb(12 14 18 / 0.18);
+  --shadow-xs-skeuomorphic-bordered: inset 0 -1px 0 rgb(12 14 18 / 0.05);
+  --shadow-sm: 0 0 0 transparent;
+  --shadow-md: 0 0 0 transparent;
+  --shadow-lg: 0 0 0 transparent;
+  --shadow-xl: 0 0 0 transparent;
+  --shadow-2xl: 0 0 0 transparent;
+  --shadow-3xl: 0 0 0 transparent;
+}

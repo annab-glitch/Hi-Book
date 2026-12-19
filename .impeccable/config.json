@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-19T13:19:06.502Z",
+        "reason": "Project rule: Hi-Book CLAUDE.md and the Bloop Figma design system set Inter as the body font"
+      }
+    ]
+  }
+}
