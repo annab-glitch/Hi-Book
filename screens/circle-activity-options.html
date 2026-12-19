@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Hi-Book · Circle Activity options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../design-system/tokens.css" />
+  <link rel="stylesheet" href="../design-system/components.css" />
+  <link rel="stylesheet" href="home.css" />
+  <style>
+    /* Prototype page: separate-box rows, and ways other than an arrow to show a row is
+       tappable. Rows are cloned from home.html so they never drift. */
+    .option-label {
+      display: inline-flex; align-self: flex-start; padding: 2px var(--spacing-md); border-radius: var(--radius-full);
+      background: var(--bg-brand-primary); color: var(--text-brand-secondary);
+      font-size: var(--font-size-xs); line-height: var(--line-height-xs); font-weight: var(--font-weight-semibold);
+    }
+    .option-note { font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--text-tertiary); margin-top: calc(-1 * var(--spacing-md)); }
+
+    /* Separate boxes: every row is its own white card, with room to breathe.
+       16px padding all round, 12px between cards, a hairline edge. */
+    .story-list.is-boxes { padding: 0; background: none; outline: none; display: flex; flex-direction: column; gap: var(--spacing-lg); }
+    .story-list.is-boxes > li + li { box-shadow: none; }
+    .is-boxes .story {
+      margin: 0; gap: var(--spacing-xl); padding: var(--spacing-xl);
+      background: var(--bg-primary); border-radius: var(--radius-xl);
+      outline: 1px solid var(--border-secondary-alt); outline-offset: -1px;
+    }
+    .is-boxes .story__text { gap: var(--spacing-xs); }
+    /* E keeps a chevron, so its row is a little tighter on the right to fit the sentence */
+    .is-boxes:not(.is-action):not(.is-raised) .story { gap: var(--spacing-lg); padding-right: var(--spacing-lg); }
+    .is-boxes .story__chevron { margin-left: calc(-1 * var(--spacing-lg)); }
+    @media (hover: hover) and (pointer: fine) { .is-boxes .story:hover { background: var(--bg-primary); outline-color: var(--border-secondary); } }
+
+    /* F: a contextual action word instead of an arrow */
+    .story__action {
+      margin-left: auto; padding-left: var(--spacing-md);
+      font-size: var(--font-size-xs); line-height: var(--line-height-xs); font-weight: var(--font-weight-semibold);
+      color: var(--text-brand-tertiary);
+    }
+    .is-action .story__meta { width: 100%; }
+
+    /* G: no icon at all — a softly raised card that presses in */
+    .is-raised .story { outline: none; box-shadow: var(--shadow-xs), 0 0 0 1px var(--border-secondary-alt); transition: box-shadow 160ms var(--ease-out), translate 160ms var(--ease-out); }
+    .is-raised .story:active { box-shadow: 0 0 0 1px var(--border-secondary-alt); translate: 0 1px; scale: 1; }
+  </style>
+</head>
+<body class="bloop home-page">
+<div class="app">
+<main class="content" id="options"></main>
+</div>
+<script>
+  const OPTIONS = [
+    { id: 'd', label: 'D · current: one box, chevrons', note: 'What Home has now.', variant: 'current' },
+    { id: 'e', label: 'E · separate boxes + chevron', note: 'Each row is its own card; the chevron stays.', variant: 'boxes' },
+    { id: 'f', label: 'F · separate boxes + action word', note: 'No arrow: a violet word says what tapping does.', variant: 'action' },
+    { id: 'g', label: 'G · raised boxes, no icon', note: 'The lifted card itself reads as tappable and presses in.', variant: 'raised' },
+  ];
+  const ACTIONS = ['Read quote', 'See review', 'Borrow', 'Reply'];
+
+  fetch('home.html').then(r => r.text()).then(html => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const list = doc.querySelector('.story-list');
+    const symbols = list.previousElementSibling; // the icon <symbol>s
+    document.body.prepend(symbols.cloneNode(true));
+    const main = document.getElementById('options');
+
+    for (const o of OPTIONS) {
+      const sec = document.createElement('section');
+      sec.className = 'section';
+      sec.innerHTML = `<span class="option-label">Option ${o.label}</span><p class="option-note">${o.note}</p>
+        <div class="section-title"><div><h2 class="section-title__title">Circle Activity</h2>
+        <p class="section-title__subtitle">Check what your Circle is up to</p></div></div>`;
+      const l = list.cloneNode(true);
+      if (o.variant !== 'current') l.classList.add('is-boxes');
+      if (o.variant === 'action' || o.variant === 'raised') l.querySelectorAll('.story__chevron').forEach(c => c.remove());
+      if (o.variant === 'action') {
+        l.classList.add('is-action');
+        l.querySelectorAll('.story__meta').forEach((m, i) => {
+          const a = document.createElement('span'); a.className = 'story__action'; a.textContent = ACTIONS[i]; m.append(a);
+        });
+      }
+      if (o.variant === 'raised') l.classList.add('is-raised');
+      sec.append(l);
+      main.append(sec);
+    }
+  });
+</script>
+</body>
+</html>

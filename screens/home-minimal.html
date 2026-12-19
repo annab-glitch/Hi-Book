@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Hi-Book · Home (minimal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../design-system/tokens.css" />
+  <link rel="stylesheet" href="../design-system/components.css" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="home-proposal.css" />
+  <link rel="stylesheet" href="home-minimal.css" />
+</head>
+<!-- Home screen, MINIMAL style (warm monochrome, editorial serif titles, hairlines, one soft accent). Built from the FRESH style (playful pastel + geometric illustrations, original shapes). Built on the PROPOSAL: lending-first order. Current Home stays in home.html. Figma: Design file AUSjI9pwpzaNVth4A8S6A4, node 196:7164 (430 × 932, mobile). -->
+<body class="bloop home-page minimal">
+<div class="app">
+  <!-- Illustration shapes (original, drawn in code) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sh-burst" viewBox="0 0 100 100"><path d="M50 2l8.6 17.9 18.6-7.3-2.6 19.7 19.4 5-13.3 14.8 13.3 14.8-19.4 5 2.6 19.7-18.6-7.3L50 98l-8.6-17.9-18.6 7.3 2.6-19.7-19.4-5L19.3 47.9 6 33.1l19.4-5-2.6-19.7 18.6 7.3z"/></symbol>
+    <symbol id="sh-moon" viewBox="0 0 100 50"><path d="M0 50a50 50 0 0 1 100 0z"/></symbol>
+    <symbol id="sh-tri" viewBox="0 0 100 100"><path d="M50 6 96 92H4z"/></symbol>
+    <symbol id="sh-squiggle" viewBox="0 0 100 24"><path d="M2 12c8-12 16-12 24 0s16 12 24 0 16-12 24 0 16 12 24 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  </svg>
+
+
+  <!-- ================= Heading ================= -->
+  <header class="heading">
+    <div class="stage" aria-hidden="true">
+      <svg class="stage__shape stage__shape--burst"><use href="#sh-burst"/></svg>
+      <span class="stage__shape stage__shape--dot"></span>
+      <svg class="stage__shape stage__shape--tri"><use href="#sh-tri"/></svg>
+      <svg class="stage__shape stage__shape--squiggle"><use href="#sh-squiggle"/></svg>
+      <svg class="stage__shape stage__shape--moon"><use href="#sh-moon"/></svg>
+    </div>
+
+    <!-- iOS status bar (device chrome in the mock) -->
+    <div class="status-bar" aria-hidden="true">
+      <span class="status-bar__time">9:41</span>
+      <img class="status-bar__icons" src="assets/home/status-icons.svg" alt="" width="66.66" height="11.34" />
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar__controls">
+        <button class="location" type="button">
+          <img src="assets/home/marker-pin-01.svg" alt="" width="17" height="17" />
+          <span>Brooklyn, NY</span>
+          <img src="assets/home/chevron-right.svg" alt="" width="17" height="17" />
+        </button>
+        <div class="toolbar__trailing">
+          <button class="glass-btn" type="button" aria-label="Messages">
+            <img src="assets/home/message-dots-circle.svg" alt="" width="20" height="20" />
+          </button>
+          <button class="glass-btn" type="button" aria-label="Notifications, new">
+            <span class="glass-btn__badge" aria-hidden="true"></span>
+            <img src="assets/home/bell-01.svg" alt="" width="20" height="20" />
+          </button>
+        </div>
+        <button class="avatar-btn" type="button" aria-label="Your profile">
+          <img src="assets/home/avatar-anne.png" alt="" />
+        </button>
+      </div>
+      <div class="toolbar__title">
+        <h1 class="greeting">Good morning, Anne</h1>
+        <p class="tagline">Discover. Borrow. Read.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bloop reading: sits over the heading and the top-right of the card -->
+  <div class="mascot" aria-hidden="true">
+    <span class="mascot__part" style="left:18.25px;top:47.49px;width:10.49px;height:19.35px"><img src="assets/home/mascot-arm.svg" alt="" style="rotate:180deg;scale:1 -1" /></span>
+    <span class="mascot__part" style="left:22.97px;top:12.40px;width:60.77px;height:75.50px"><img src="assets/home/mascot-body.svg" alt="" /></span>
+    <span class="mascot__part" style="left:19.57px;top:70.27px;width:21.72px;height:18.33px"><img src="assets/home/mascot-tail.svg" alt="" /></span>
+    <span class="mascot__part" style="left:8px;top:56px;width:72px;height:19px"><img src="assets/home/mascot-shadow.svg" alt="" /></span>
+    <span class="mascot__part" style="left:6px;top:79px;width:13px;height:6px"><img src="assets/home/mascot-foot.svg" alt="" /></span>
+    <span class="mascot__part" style="left:70px;top:79px;width:13px;height:6px"><img src="assets/home/mascot-foot.svg" alt="" /></span>
+    <span class="mascot__part" style="left:30.60px;top:48.14px;width:40.82px;height:32.50px"><img src="assets/home/mascot-book.svg" alt="" /></span>
+    <span class="mascot__part" style="left:79.24px;top:78.68px;width:9.26px;height:12.18px"><img src="assets/home/mascot-leg-r.svg" alt="" style="width:6.01px;height:10.80px;rotate:19.4deg" /></span>
+    <span class="mascot__part" style="left:13.70px;top:78.69px;width:9.58px;height:12.26px"><img src="assets/home/mascot-leg-l.svg" alt="" style="width:6.01px;height:10.80px;rotate:-21.69deg" /></span>
+    <span class="mascot__part" style="left:66.56px;top:62.51px;width:11.42px;height:8.86px"><img src="assets/home/mascot-hand-r.svg" alt="" style="width:10.55px;height:7.77px;rotate:6.21deg;transform:skewX(-0.63deg)" /></span>
+    <span class="mascot__part" style="left:24.13px;top:62.48px;width:11.21px;height:8.59px"><img src="assets/home/mascot-hand-l.svg" alt="" style="width:10.54px;height:7.75px;rotate:175.29deg;scale:1 -1;transform:skewX(0.48deg)" /></span>
+  </div>
+
+  <main class="content">
+
+    <!-- ================= Reading overview ================= -->
+    <section class="overview" aria-label="Your reading">
+
+      <article class="card continue-reading">
+        <div class="continue-reading__book">
+          <img class="continue-reading__cover" src="assets/home/cover-pride.png" alt="Pride and Prejudice cover" />
+          <div class="continue-reading__info">
+            <div class="continue-reading__title">
+              <span class="tag">#novel</span>
+              <h2 class="book-name">Pride and Prejudice</h2>
+              <p class="book-author">By Jane Austen</p>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="350" aria-valuenow="175">
+              <span class="progress__value" style="width:50%"></span>
+            </div>
+          </div>
+        </div>
+        <p class="continue-reading__pages">
+          <img src="assets/home/book-open-02-16.svg" alt="" width="14.53" height="13.59" />
+          <span>175/350</span>
+        </p>
+      </article>
+
+      <ul class="stats">
+        <li class="card stat">
+          <span class="stat__icon"><img src="assets/home/fire.svg" alt="" width="20" height="20" /></span>
+          <span class="stat__value">24</span>
+          <span class="stat__label">Day Streak</span>
+        </li>
+        <li class="card stat">
+          <span class="stat__icon"><img src="assets/home/book-open-02.svg" alt="" width="17.92" height="16.73" /></span>
+          <span class="stat__value"><span class="visually-hidden">5 of 20</span><span aria-hidden="true">5<span class="stat__slash">/</span>20</span></span>
+          <span class="stat__label">Books Read</span>
+        </li>
+        <li class="card stat">
+          <span class="stat__icon"><img src="assets/home/books-02.svg" alt="" width="16.25" height="16.25" /></span>
+          <span class="stat__value">6</span>
+          <span class="stat__label">Shared Books</span>
+        </li>
+      </ul>
+
+    </section>
+
+    <!-- ================= Needs you: only shows when something waits on Anne ================= -->
+    <section class="section" aria-labelledby="inbox-title">
+      <div class="section-title">
+        <div>
+          <h2 class="section-title__title" id="inbox-title">Needs you</h2>
+          <p class="section-title__subtitle">A request and a return waiting on you</p>
+        </div>
+      </div>
+      <ul class="inbox">
+        <li class="inbox-card inbox-card--request">
+          <p class="tag-pill tag-pill--lilac">Borrow request</p>
+          <div class="inbox-card__row">
+            <img class="inbox-card__avatar" src="assets/home/avatar-lena.png" alt="" style="--avatar-bg:#ddd0be" />
+            <div class="inbox-card__text">
+              <p class="inbox-card__line"><b>Lena</b> wants to borrow <b>Pride and Prejudice</b></p>
+              <p class="inbox-card__meta">When you finish · 1.4 km · <span class="person__rating" role="img" aria-label="Rated 4.6 out of 5"><img src="assets/home/star-01.svg" alt="" width="10" height="10" />4.6</span></p>
+            </div>
+            <span class="book-cover book-cover--sm"><img class="book-cover__img" src="assets/home/cover-pride.png" alt="" /></span>
+          </div>
+          <div class="inbox-card__actions">
+            <button class="btn btn--sm inbox-btn" type="button"><span class="btn__label">Decline</span></button>
+            <button class="btn btn--sm inbox-btn inbox-btn--accept" type="button"><span class="btn__label">Accept</span></button>
+          </div>
+        </li>
+        <li class="inbox-card inbox-card--return">
+          <p class="tag-pill tag-pill--yellow">Return</p>
+          <div class="inbox-card__row">
+            <img class="inbox-card__avatar" src="assets/home/avatar-mike.png" alt="" style="--avatar-bg:#c1d3bb" />
+            <div class="inbox-card__text">
+              <p class="inbox-card__line"><b>Mike</b> is returning <b>Sapiens</b></p>
+              <p class="inbox-card__meta">Tomorrow, 6 pm · Café Grumpy</p>
+            </div>
+            <span class="book-cover book-cover--sm" style="--cover-bg:#dfd9ca"><img class="book-cover__img book-cover__img--inset" src="assets/home/cover-sapiens.png" alt="" /></span>
+          </div>
+          <div class="inbox-card__actions">
+            <button class="btn btn--sm inbox-btn" type="button"><span class="btn__label">Change time</span></button>
+            <button class="btn btn--sm inbox-btn inbox-btn--accept" type="button"><span class="btn__label">Confirm</span></button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= Borrow nearby: Bloop's pick first, then what neighbours can lend ================= -->
+    <section class="section" aria-labelledby="nearby-title">
+      <div class="section-title">
+        <div>
+          <h2 class="section-title__title" id="nearby-title">Borrow nearby</h2>
+          <p class="section-title__subtitle">14 books you can borrow within 2 km</p>
+        </div>
+        <button class="btn btn--tertiary btn--sm btn--icon-only" type="button" aria-label="See all books nearby">
+          <img src="assets/home/arrow-right-01.svg" alt="" width="20" height="20" />
+        </button>
+      </div>
+      <ul class="h-scroll">
+        <li class="borrowed-book nearby-book nearby-book--pick">
+          <div class="borrowed-book__main">
+            <div class="illo-tile illo-tile--lilac" aria-hidden="true"><svg class="illo-tile__shape illo-tile__shape--burst"><use href="#sh-burst"/></svg><div class="book-cover book-cover--md" style="--cover-bg:#e1dac9"><img class="book-cover__img book-cover__img--inset" src="assets/home/cover-kafka.png" alt="" /></div></div>
+            <div class="borrowed-book__info">
+              <div>
+                <span class="tag-pill tag-pill--lilac">Bloop’s pick</span>
+                <h3 class="borrowed-book__title">Kafka on the Shore</h3>
+                <p class="borrowed-book__author">By Haruki Murakami</p>
+              </div>
+              <p class="nearby-book__reason">Because you loved <b>Dune</b></p>
+            </div>
+          </div>
+          <div class="borrowed-book__owner">
+            <div class="person">
+              <span class="person__avatar"><img src="assets/home/avatar-james.png" alt="" /></span>
+              <span class="person__text">
+                <span class="person__name-row"><span class="person__name">James Carter</span><span class="person__rating" role="img" aria-label="Rated 5.0 out of 5"><img src="assets/home/star-01.svg" alt="" width="12" height="12" />5.0</span></span>
+                <span class="person__role">0.8 km away</span>
+              </span>
+            </div>
+            <button class="btn btn--link" type="button"><span class="btn__label">Request</span></button>
+          </div>
+        </li>
+        <li class="borrowed-book nearby-book">
+          <div class="borrowed-book__main">
+            <div class="illo-tile illo-tile--butter" aria-hidden="true"><svg class="illo-tile__shape illo-tile__shape--moon"><use href="#sh-moon"/></svg><div class="book-cover book-cover--md" style="--cover-bg:#dfd9ca"><img class="book-cover__img book-cover__img--inset" src="assets/home/cover-sapiens.png" alt="" /></div></div>
+            <div class="borrowed-book__info">
+              <div>
+                <span class="tag-pill">Non-fiction</span>
+                <h3 class="borrowed-book__title">Sapiens</h3>
+                <p class="borrowed-book__author">By Yuval Noah Harari</p>
+              </div>
+              <p class="nearby-book__reason">3 people in your Circle read it</p>
+            </div>
+          </div>
+          <div class="borrowed-book__owner">
+            <div class="person">
+              <span class="person__avatar"><img src="assets/home/avatar-lena.png" alt="" /></span>
+              <span class="person__text">
+                <span class="person__name-row"><span class="person__name">Lena Park</span><span class="person__rating" role="img" aria-label="Rated 4.6 out of 5"><img src="assets/home/star-01.svg" alt="" width="12" height="12" />4.6</span></span>
+                <span class="person__role">1.4 km away</span>
+              </span>
+            </div>
+            <button class="btn btn--link" type="button"><span class="btn__label">Request</span></button>
+          </div>
+        </li>
+        <li>
+          <a class="nearby-more" href="#"><span class="nearby-more__count">+12</span><span>more nearby</span></a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= Your books: Borrowed / Lent out ================= -->
+    <section class="section" aria-labelledby="borrowed-title">
+      <div class="section-title">
+        <div>
+          <h2 class="section-title__title" id="borrowed-title">Your books</h2>
+          <p class="section-title__subtitle">2 borrowed · 1 lent out · Dune is due in 3 days</p>
+        </div>
+        <button class="btn btn--tertiary btn--sm btn--icon-only" type="button" aria-label="See all your books">
+          <img src="assets/home/arrow-right-01.svg" alt="" width="20" height="20" />
+        </button>
+      </div>
+      <div class="segmented" role="tablist" aria-label="Your books">
+        <button class="segmented__item" type="button" role="tab" id="tab-borrowed" aria-controls="panel-borrowed" aria-selected="true">Borrowed <span class="segmented__count">2</span></button>
+        <button class="segmented__item" type="button" role="tab" id="tab-lent" aria-controls="panel-lent" aria-selected="false" tabindex="-1">Lent out <span class="segmented__count">1</span></button>
+      </div>
+      <ul class="h-scroll" id="panel-borrowed" role="tabpanel" aria-labelledby="tab-borrowed">
+        <li class="borrowed-book borrowed-book--due-soon">
+          <div class="borrowed-book__main">
+            <div class="illo-tile illo-tile--mint" aria-hidden="true"><span class="illo-tile__shape illo-tile__shape--dot"></span><div class="book-cover book-cover--md">
+              <img class="book-cover__img" src="assets/home/cover-dune.png" alt="" />
+            </div></div>
+            <div class="borrowed-book__info">
+              <div>
+                <h3 class="borrowed-book__title">Dune</h3>
+                <p class="borrowed-book__author">By Frank Herbert</p>
+              </div>
+              <p class="due-pill">
+                <svg class="hourglass" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                  <g class="hourglass__body">
+                    <path class="hourglass__frame" d="M3.75 2h8.5M3.75 14h8.5M5 2v1.6c0 1.55.85 2.7 2.05 3.55L8 7.85l.95-.7C10.15 6.3 11 5.15 11 3.6V2M5 14v-1.6c0-1.55.85-2.7 2.05-3.55L8 8.15l.95.7c1.2.85 2.05 2 2.05 3.55V14" />
+                    <path class="hourglass__sand hourglass__sand--top" d="M6.1 4.3h3.8c-.25.85-.85 1.5-1.6 2.05L8 6.6l-.3-.25c-.75-.55-1.35-1.2-1.6-2.05z" />
+                    <path class="hourglass__stream" d="M8 7.4v4.6" />
+                    <path class="hourglass__sand hourglass__sand--bottom" d="M5.95 12.9c.3-1.05 1-1.85 2.05-1.85s1.75.8 2.05 1.85c.07.25-.12.45-.37.45h-3.36c-.25 0-.44-.2-.37-.45z" />
+                  </g>
+                </svg>
+                <span><strong>3 days</strong> left <span class="due-pill__muted">· due Dec 22</span></span>
+              </p>
+            </div>
+          </div>
+          <div class="borrowed-book__owner">
+            <div class="person">
+              <span class="person__avatar">
+                <img src="assets/home/avatar-sarah.png" alt="" />
+              </span>
+              <span class="person__text">
+                <span class="person__name-row"><span class="person__name">Sarah Kim</span><span class="person__rating" role="img" aria-label="Rated 4.9 out of 5"><img src="assets/home/star-01.svg" alt="" width="12" height="12" />4.9</span></span>
+                <span class="person__role">Book Owner</span>
+              </span>
+            </div>
+            <button class="btn btn--secondary btn--sm btn--icon-only" type="button" aria-label="Message Sarah Kim">
+              <img src="assets/home/message-dots-circle.svg" alt="" width="20" height="20" />
+            </button>
+          </div>
+        </li>
+        <li class="borrowed-book">
+          <div class="borrowed-book__main">
+            <div class="illo-tile illo-tile--peach" aria-hidden="true"><svg class="illo-tile__shape illo-tile__shape--tri"><use href="#sh-tri"/></svg><div class="book-cover book-cover--md">
+              <img class="book-cover__img" src="assets/home/cover-oligarchy.png" alt="" />
+            </div></div>
+            <div class="borrowed-book__info">
+              <div>
+                <h3 class="borrowed-book__title">Oligarchy</h3>
+                <p class="borrowed-book__author">By Scarlett Thomas</p>
+              </div>
+              <p class="due-pill">
+                <svg class="hourglass" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                  <g class="hourglass__body">
+                    <path class="hourglass__frame" d="M3.75 2h8.5M3.75 14h8.5M5 2v1.6c0 1.55.85 2.7 2.05 3.55L8 7.85l.95-.7C10.15 6.3 11 5.15 11 3.6V2M5 14v-1.6c0-1.55.85-2.7 2.05-3.55L8 8.15l.95.7c1.2.85 2.05 2 2.05 3.55V14" />
+                    <path class="hourglass__sand hourglass__sand--top" d="M6.1 4.3h3.8c-.25.85-.85 1.5-1.6 2.05L8 6.6l-.3-.25c-.75-.55-1.35-1.2-1.6-2.05z" />
+                    <path class="hourglass__stream" d="M8 7.4v4.6" />
+                    <path class="hourglass__sand hourglass__sand--bottom" d="M5.95 12.9c.3-1.05 1-1.85 2.05-1.85s1.75.8 2.05 1.85c.07.25-.12.45-.37.45h-3.36c-.25 0-.44-.2-.37-.45z" />
+                  </g>
+                </svg>
+                <span><strong>12 days</strong> left <span class="due-pill__muted">· due Dec 31</span></span>
+              </p>
+            </div>
+          </div>
+          <div class="borrowed-book__owner">
+            <div class="person">
+              <span class="person__avatar">
+                <img src="assets/home/avatar-max.png" alt="" />
+              </span>
+              <span class="person__text">
+                <span class="person__name-row"><span class="person__name">Max Light</span><span class="person__rating" role="img" aria-label="Rated 4.8 out of 5"><img src="assets/home/star-01.svg" alt="" width="12" height="12" />4.8</span></span>
+                <span class="person__role">Book Owner</span>
+              </span>
+            </div>
+            <button class="btn btn--secondary btn--sm btn--icon-only" type="button" aria-label="Message Max Light">
+              <img src="assets/home/message-dots-circle.svg" alt="" width="20" height="20" />
+            </button>
+          </div>
+        </li>
+      </ul>
+      <ul class="h-scroll" id="panel-lent" role="tabpanel" aria-labelledby="tab-lent" hidden>
+        <li class="borrowed-book">
+          <div class="borrowed-book__main">
+            <div class="illo-tile illo-tile--lilac" aria-hidden="true"><svg class="illo-tile__shape illo-tile__shape--burst"><use href="#sh-burst"/></svg><div class="book-cover book-cover--md" style="--cover-bg:#dfd9ca"><img class="book-cover__img book-cover__img--inset" src="assets/home/cover-sapiens.png" alt="" /></div></div>
+            <div class="borrowed-book__info">
+              <div>
+                <h3 class="borrowed-book__title">Sapiens</h3>
+                <p class="borrowed-book__author">By Yuval Noah Harari</p>
+              </div>
+              <p class="due-pill">
+                <svg class="hourglass" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                  <g class="hourglass__body">
+                    <path class="hourglass__frame" d="M3.75 2h8.5M3.75 14h8.5M5 2v1.6c0 1.55.85 2.7 2.05 3.55L8 7.85l.95-.7C10.15 6.3 11 5.15 11 3.6V2M5 14v-1.6c0-1.55.85-2.7 2.05-3.55L8 8.15l.95.7c1.2.85 2.05 2 2.05 3.55V14" />
+                    <path class="hourglass__sand hourglass__sand--top" d="M6.1 4.3h3.8c-.25.85-.85 1.5-1.6 2.05L8 6.6l-.3-.25c-.75-.55-1.35-1.2-1.6-2.05z" />
+                    <path class="hourglass__stream" d="M8 7.4v4.6" />
+                    <path class="hourglass__sand hourglass__sand--bottom" d="M5.95 12.9c.3-1.05 1-1.85 2.05-1.85s1.75.8 2.05 1.85c.07.25-.12.45-.37.45h-3.36c-.25 0-.44-.2-.37-.45z" />
+                  </g>
+                </svg>
+                <span>Back <strong>tomorrow</strong> <span class="due-pill__muted">· Dec 20</span></span>
+              </p>
+            </div>
+          </div>
+          <div class="borrowed-book__owner">
+            <div class="person">
+              <span class="person__avatar"><img src="assets/home/avatar-mike.png" alt="" /></span>
+              <span class="person__text">
+                <span class="person__name-row"><span class="person__name">Mike Ross</span><span class="person__rating" role="img" aria-label="Rated 4.7 out of 5"><img src="assets/home/star-01.svg" alt="" width="12" height="12" />4.7</span></span>
+                <span class="person__role">Borrower</span>
+              </span>
+            </div>
+            <button class="btn btn--secondary btn--sm btn--icon-only" type="button" aria-label="Message Mike Ross">
+              <img src="assets/home/message-dots-circle.svg" alt="" width="20" height="20" />
+            </button>
+          </div>
+        </li>
+        <li>
+          <a class="nearby-more" href="#"><img src="assets/home/book-upload.svg" alt="" width="20" height="20" /><span>Lend another book</span></a>
+        </li>
+      </ul>
+    </section>
+    <!-- ================= Circle Activity ================= -->
+    <section class="section" aria-labelledby="circle-title">
+      <div class="section-title">
+        <div>
+          <h2 class="section-title__title" id="circle-title">Circle Activity</h2>
+          <p class="section-title__subtitle">Check what your Circle is up to</p>
+        </div>
+        <button class="btn btn--tertiary btn--sm btn--icon-only" type="button" aria-label="See all Circle activity">
+          <img src="assets/home/arrow-right-01.svg" alt="" width="20" height="20" />
+        </button>
+      </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-quote" viewBox="0 0 12 12"><path d="M2.5 7.5c0-2 .8-3.4 2.3-4.2M2.5 7.5a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0M7 7.5c0-2 .8-3.4 2.3-4.2M7 7.5a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0"/></symbol>
+        <symbol id="i-check" viewBox="0 0 12 12"><path d="M2.5 6.2 4.9 8.5 9.5 3.6"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 12 12"><path d="M6 10.6c-1.9-1.9-3.6-3.4-3.6-5.4a3.6 3.6 0 0 1 7.2 0c0 2-1.7 3.5-3.6 5.4Z"/><circle cx="6" cy="5.1" r="1.2"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 12 12"><path d="M6 10.2a4.2 4.2 0 1 0-3.7-2.2L1.8 10.2l2.2-.5c.6.3 1.3.5 2 .5Z"/></symbol>
+      </svg>
+      <ul class="story-list">
+        <li>
+          <a class="story" href="#">
+          <span class="story__avatar"><img src="assets/home/avatar-mike.png" alt="" style="--avatar-bg:#c1d3bb" /><span class="story__badge story__badge--quote" role="img" aria-label="Saved a quote"><svg aria-hidden="true"><use href="#i-quote"/></svg></span></span>
+          <div class="story__text">
+            <p class="story__line"><b>Mike</b> saved a quote from <span class="story__book">Sapiens</span></p>
+            <p class="story__meta">1h ago · <span class="person__rating" role="img" aria-label="Rated 4.7 out of 5"><img src="assets/home/star-01.svg" alt="" width="10" height="10" />4.7</span></p>
+          </div>
+          <span class="story__book-stack" aria-hidden="true">
+            <span class="story__book-back story__book-back--butter"></span>
+            <span class="book-cover book-cover--sm" style="--cover-bg:#dfd9ca"><img class="book-cover__img book-cover__img--inset" src="assets/home/cover-sapiens.png" alt="" /></span>
+          </span>
+          </a>
+        </li>
+        <li>
+          <a class="story" href="#">
+          <span class="story__avatar"><img src="assets/home/avatar-sarah.png" alt="" style="--avatar-bg:#e9dcbb" /><span class="story__badge story__badge--done" role="img" aria-label="Finished a book"><svg aria-hidden="true"><use href="#i-check"/></svg></span></span>
+          <div class="story__text">
+            <p class="story__line"><b>Sarah</b> finished <span class="story__book">Dune</span></p>
+            <p class="story__meta">2h ago · <span class="person__rating" role="img" aria-label="Rated 4.9 out of 5"><img src="assets/home/star-01.svg" alt="" width="10" height="10" />4.9</span></p>
+          </div>
+          <span class="story__book-stack" aria-hidden="true">
+            <span class="story__book-back story__book-back--peach"></span>
+            <span class="book-cover book-cover--sm"><img class="book-cover__img" src="assets/home/cover-dune.png" alt="" /></span>
+          </span>
+          </a>
+        </li>
+        <li>
+          <a class="story" href="#">
+          <span class="story__avatar"><img src="assets/home/avatar-james.png" alt="" style="--avatar-bg:#bcd3dc" /><span class="story__badge story__badge--lend" role="img" aria-label="Can lend a book"><svg aria-hidden="true"><use href="#i-pin"/></svg></span></span>
+          <div class="story__text">
+            <p class="story__line"><b>James</b> can lend <span class="story__book">Kafka on the Shore</span></p>
+            <p class="story__meta">4h ago · 0.8 km away</p>
+          </div>
+          <span class="story__book-stack" aria-hidden="true">
+            <span class="story__book-back story__book-back--mint"></span>
+            <span class="book-cover book-cover--sm" style="--cover-bg:#e1dac9"><img class="book-cover__img book-cover__img--inset" src="assets/home/cover-kafka.png" alt="" /></span>
+          </span>
+          </a>
+        </li>
+        <li>
+          <a class="story" href="#">
+          <span class="story__avatar"><img src="assets/home/avatar-lena.png" alt="" style="--avatar-bg:#ddd0be" /><span class="story__badge story__badge--thought" role="img" aria-label="Shared a thought"><svg aria-hidden="true"><use href="#i-chat"/></svg></span></span>
+          <div class="story__text">
+            <p class="story__line"><b>Lena</b> shared a thought on <span class="story__book">Oligarchy</span></p>
+            <p class="story__meta">5h ago · <span class="person__rating" role="img" aria-label="Rated 4.6 out of 5"><img src="assets/home/star-01.svg" alt="" width="10" height="10" />4.6</span></p>
+          </div>
+          <span class="story__book-stack" aria-hidden="true">
+            <span class="story__book-back story__book-back--lilac"></span>
+            <span class="book-cover book-cover--sm"><img class="book-cover__img" src="assets/home/cover-oligarchy.png" alt="" /></span>
+          </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- ================= My Quotes ================= -->
+    <section class="section" aria-labelledby="quotes-title">
+      <div class="section-title">
+        <div>
+          <h2 class="section-title__title" id="quotes-title">My Quotes</h2>
+          <p class="section-title__subtitle">Passages you highlighted while reading</p>
+        </div>
+        <button class="btn btn--tertiary btn--sm btn--icon-only" type="button" aria-label="See all quotes">
+          <img src="assets/home/arrow-right-01.svg" alt="" width="20" height="20" />
+        </button>
+      </div>
+      <ul class="h-scroll quotes">
+        <li>
+          <a class="quote-card" href="#">
+            <blockquote class="quote-card__quote">
+              <p><span class="quote-card__mark">“It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.”</span></p>
+            </blockquote>
+            <div class="quote-card__source">
+              <img class="quote-card__avatar quote-card__avatar--top" src="assets/home/quote-user-1.png" alt="" />
+              <span class="quote-card__book">
+                <span class="quote-card__title">Pride and Prejudice</span>
+                <span class="quote-card__meta">Jane Austen · p. 1</span>
+              </span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="quote-card" href="#">
+            <blockquote class="quote-card__quote">
+              <p><span class="quote-card__mark">“I took a deep breath and listened to the old brag of my heart: I am, I am, I am.”</span></p>
+            </blockquote>
+            <div class="quote-card__source">
+              <img class="quote-card__avatar" src="assets/home/quote-user-2.png" alt="" />
+              <span class="quote-card__book">
+                <span class="quote-card__title">The Bell Jar</span>
+                <span class="quote-card__meta">Sylvia Plath · p. 243</span>
+              </span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="quote-card" href="#">
+            <blockquote class="quote-card__quote">
+              <p><span class="quote-card__mark">“It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.”</span></p>
+            </blockquote>
+            <div class="quote-card__source">
+              <img class="quote-card__avatar quote-card__avatar--top" src="assets/home/quote-user-1.png" alt="" />
+              <span class="quote-card__book">
+                <span class="quote-card__title">Pride and Prejudice</span>
+                <span class="quote-card__meta">Jane Austen · p. 1</span>
+              </span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- ================= Grow the shelf ================= -->
+    <section class="section" aria-label="Add books to lend">
+      <a class="shelf-nudge" href="#">
+        <span class="shelf-illo" aria-hidden="true">
+          <svg class="shelf-illo__burst"><use href="#sh-burst"/></svg>
+          <span class="shelf-illo__book shelf-illo__book--a"></span>
+          <span class="shelf-illo__book shelf-illo__book--b"></span>
+          <span class="shelf-illo__book shelf-illo__book--c"></span>
+        </span>
+        <span class="shelf-nudge__text">
+          <span class="shelf-nudge__title">Add books you’d lend</span>
+          <span class="shelf-nudge__sub">5 neighbours are looking for books you might have</span>
+        </span>
+        <img src="assets/home/chevron-right.svg" alt="" width="16" height="16" />
+      </a>
+    </section>
+
+
+  </main>
+
+  <!-- ================= Tab bar ================= -->
+  <nav class="tab-bar" aria-label="Main">
+    <div class="tab-bar__inner">
+      <div class="tab-bar__pill">
+        <a class="tab is-active" href="#" aria-current="page"><span class="tab__icon" style="--icon:url(assets/home/home-smile.svg)"></span>Home</a>
+        <a class="tab" href="#"><span class="tab__icon" style="--icon:url(assets/home/compass-03.svg)"></span>Discover</a>
+        <a class="tab tab--bloop" href="#"><span class="tab__icon"></span>Ask Bloop</a>
+        <a class="tab" href="#"><span class="tab__icon" style="--icon:url(assets/home/users-03.svg)"></span>Circle</a>
+        <a class="tab" href="#"><span class="tab__icon" style="--icon:url(assets/home/book-upload.svg)"></span>Library</a>
+      </div>
+      <!-- Bloop, animated. Layers and glance offsets from Figma Bloop-Chat-02 (Yoki → Yoki-4); the blink and timing are code-only. -->
+      <span class="bloop-orb" aria-hidden="true">
+        <span class="bloop-mascot">
+          <img src="assets/home/bloop/tuft.svg" alt="" style="left:14.665px;top:0" />
+          <img src="assets/home/bloop/body.svg" alt="" style="left:0.009px;top:7.243px" />
+          <img src="assets/home/bloop/shade-light.svg" alt="" style="left:0;top:32.323px" />
+          <img src="assets/home/bloop/shade.svg" alt="" style="left:0;top:32.323px" />
+          <img class="bloop-mascot__brow" src="assets/home/bloop/brow-right.svg" alt="" style="left:38.889px;top:14.66px" />
+          <img class="bloop-mascot__brow" src="assets/home/bloop/brow-left.svg" alt="" style="left:16.204px;top:14.367px" />
+          <!-- Eye group: whites, pupils and the shading close together for the blink -->
+          <span class="bloop-mascot__eyes">
+            <img src="assets/home/bloop/eyes.svg" alt="" style="left:13.289px;top:21.416px" />
+            <img class="bloop-mascot__pupil bloop-mascot__pupil--right" src="assets/home/bloop/pupil.svg" alt="" style="left:39.127px;top:30.365px" />
+            <img class="bloop-mascot__pupil bloop-mascot__pupil--left" src="assets/home/bloop/pupil.svg" alt="" style="left:20.256px;top:30.365px" />
+            <img src="assets/home/bloop/eye-shade.svg" alt="" style="left:14.753px;top:21.416px" />
+          </span>
+        </span>
+      </span>
+    </div>
+  </nav>
+</div>
+
+<script>
+  // Tab bar: selecting a tab moves the active state (Figma: Tab Bar-Navigation variants 207:9654–207:9657).
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('.tab').forEach(t => { t.classList.remove('is-active'); t.removeAttribute('aria-current'); });
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-current', 'page');
+    });
+  });
+</script>
+<script>
+  // Quiet scroll-entry: sections fade up once as they come into view
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.content > .section').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }
+  // Borrowed / Lent out switch (prototype)
+  const tabs = document.querySelectorAll('.segmented__item');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(o => {
+      const on = o === t;
+      o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1;
+      document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+    });
+  }));
+</script>
+</body>
+</html>

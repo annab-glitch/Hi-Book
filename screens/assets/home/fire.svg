@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Fire" clip-path="url(#clip0_0_67)">
+<path id="Vector" d="M6.73611 12.0139C7.38073 12.0139 7.99896 11.7578 8.45477 11.302C8.91059 10.8462 9.16667 10.228 9.16667 9.58333C9.16667 8.24167 8.68056 7.63889 8.19444 6.66667C7.15222 4.58319 7.97667 2.72528 10.1389 0.833333C10.625 3.26389 12.0833 5.59722 14.0278 7.15278C15.9722 8.70833 16.9444 10.5556 16.9444 12.5C16.9444 13.3937 16.7684 14.2787 16.4264 15.1044C16.0844 15.9301 15.5831 16.6803 14.9511 17.3123C14.3192 17.9442 13.569 18.4455 12.7433 18.7875C11.9176 19.1295 11.0326 19.3056 10.1389 19.3056C9.24517 19.3056 8.3602 19.1295 7.53452 18.7875C6.70883 18.4455 5.95859 17.9442 5.32663 17.3123C4.69468 16.6803 4.19339 15.9301 3.85138 15.1044C3.50936 14.2787 3.33333 13.3937 3.33333 12.5C3.33333 11.379 3.75431 10.2697 4.30556 9.58333C4.30556 10.228 4.56163 10.8462 5.01745 11.302C5.47327 11.7578 6.09149 12.0139 6.73611 12.0139Z" fill="url(#paint0_linear_0_67)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_0_67)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_67" x1="16.735" y1="1.24269" x2="-0.849418" y2="12.4282" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FDA29B"/>
+<stop offset="1" stop-color="#F97066"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_67" x1="16.735" y1="1.24269" x2="-0.849418" y2="12.4282" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FDA29B"/>
+<stop offset="1" stop-color="#F97066"/>
+</linearGradient>
+<clipPath id="clip0_0_67">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>
