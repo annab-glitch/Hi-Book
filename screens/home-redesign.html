@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-style="cobalt" data-palette="shades" data-banner="final">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="home.css" />
   <link rel="stylesheet" href="home-proposal.css" />
   <link rel="stylesheet" href="home-redesign.css" />
+  <link rel="stylesheet" href="home-naive.css" />
+  <link rel="stylesheet" href="home-theme.css" />
 </head>
 <!-- Home screen, REDESIGN: lending-first, 4px spacing rhythm (20 page / 40 between sections / 16 title-to-content / 16 card padding), calm neutral cards and one violet feature (Bloop's pick). Earlier versions: home.html, home-saved.html, home-proposal.html, home-fresh.html, home-minimal.html. -->
 <body class="bloop home-page redesign">
@@ -69,7 +71,7 @@
           </button>
         </div>
         <button class="avatar-btn" type="button" aria-label="Your profile">
-          <img src="assets/home/avatar-anne.png" alt="" />
+          <img src="assets/home/avatar-anne-initial-final.svg" alt="" />
         </button>
       </div>
       <div class="toolbar__title">
@@ -144,7 +146,7 @@
       <div class="section-title">
         <div>
           <h2 class="section-title__title" id="inbox-title">Needs you</h2>
-          <p class="section-title__subtitle">2 things waiting on you</p>
+          <p class="section-title__subtitle" id="inbox-count">2 things waiting on you</p>
         </div>
       </div>
       <ul class="inbox">
@@ -165,7 +167,7 @@
               <p class="inbox-card__pline">Returning your book</p>
             </div>
             <button class="btn btn--rounded inbox-btn inbox-btn--icon" type="button" aria-label="Change time"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="12.5" rx="3"/><path d="M3 8.5h14M7 2.5v3M13 2.5v3"/></svg></button>
-            <button class="btn btn--rounded inbox-btn inbox-btn--accept" type="button"><span class="btn__label">Confirm</span></button>
+            <button class="btn btn--rounded inbox-btn inbox-btn--accept" type="button" data-answer="Confirmed for tomorrow, 6 pm"><span class="btn__label">Confirm</span></button>
           </div>
         </li>
         <li class="inbox-card inbox-card--request inbox-card--v5">
@@ -173,7 +175,7 @@
             <span class="illo-tile inbox-card__tile" aria-hidden="true"><span class="book-cover book-cover--md" style="--cover-bg:#dfd9ca"><img class="book-cover__img book-cover__img--inset" src="assets/home/cover-sapiens.png" alt="" /></span></span>
             <div class="inbox-card__text">
               <p class="inbox-card__kind">New request</p>
-              <h3 class="inbox-card__title">Sapiens <span class="inbox-card__own">· your copy</span></h3>
+              <h3 class="inbox-card__title">Sapiens</h3>
               <p class="inbox-card__author">By Yuval Noah Harari</p>
               <p class="inbox-card__detail"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1.5"/></svg>After Mike returns it</p>
             </div>
@@ -184,8 +186,8 @@
               <p class="inbox-card__pname">Lena Park <span class="person__rating" role="img" aria-label="Rated 4.6 out of 5"><img src="assets/home/star-01.svg" alt="" width="10" height="10" />4.6</span></p>
               <p class="inbox-card__pline">1.4 km away from you</p>
             </div>
-            <button class="btn btn--rounded inbox-btn inbox-btn--icon" type="button" aria-label="Decline"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
-            <button class="btn btn--rounded inbox-btn inbox-btn--accept" type="button"><span class="btn__label">Accept</span></button>
+            <button class="btn btn--rounded inbox-btn inbox-btn--icon" type="button" aria-label="Decline" data-answer="Request declined" data-no><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+            <button class="btn btn--rounded inbox-btn inbox-btn--accept" type="button" data-answer="Accepted, Lena is next"><span class="btn__label">Accept</span></button>
           </div>
         </li>
       </ul>
@@ -194,23 +196,23 @@
     <!-- ================= Bloop's pick: the one colour moment on Home ================= -->
     <section class="section" aria-labelledby="pick-title">
       <article class="banner banner--blue banner--pick" aria-labelledby="pick-title">
-        <img class="banner__glow" src="assets/banners/ellipse-blue.svg" alt="" />
+        <span class="banner-pattern" aria-hidden="true"></span>
         <div class="pick__book-row">
           <div class="banner__text">
-            <span class="banner__tag">Bloop’s pick</span>
+            <span class="banner__tag"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 1.5l1.3 3.6 3.7 1.3-3.7 1.3L8 11.3 6.7 7.7 3 6.4l3.7-1.3z"/><path d="M12.5 10l.6 1.5 1.4.5-1.4.6-.6 1.4-.5-1.4-1.5-.6 1.5-.5z"/></svg>Bloop’s pick</span>
             <h3 class="banner__title" id="pick-title">Kafka on the Shore</h3>
-            <p class="banner__sub">By Haruki Murakami<span class="pick__mid" aria-hidden="true">·</span><span class="pick__rate" role="img" aria-label="Rated 4.4 out of 5"><img src="assets/home/star-01.svg" alt="" width="12" height="12" />4.4</span></p>
-            <p class="pick__why"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 1.5l1.3 3.6 3.7 1.3-3.7 1.3L8 11.3 6.7 7.7 3 6.4l3.7-1.3z"/><path d="M12.5 10l.6 1.5 1.4.5-1.4.6-.6 1.4-.5-1.4-1.5-.6 1.5-.5z"/></svg><span>For fans of <em>Norwegian Wood</em></span></p>
+            <p class="banner__sub">Haruki Murakami<span class="pick__mid" aria-hidden="true">·</span><span class="pick__rate" role="img" aria-label="Rated 4.4 out of 5"><img src="assets/home/star-01.svg" alt="" width="12" height="12" />4.4</span></p>
+            <p class="pick__why"><span>For fans of <em>Norwegian Wood</em></span></p>
           </div>
           <span class="pick__art"><span class="banner__book book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/home/cover-kafka.png" alt="" /></span></span>
         </div>
         <div class="pick__owner">
           <img class="pick__face" src="assets/home/avatar-james.png" alt="" />
           <div class="pick__who">
-            <p class="pick__name">James Lee <span class="person__rating" role="img" aria-label="Rated 4.9 out of 5"><img src="assets/home/star-01.svg" alt="" width="10" height="10" />4.9</span></p>
-            <p class="pick__where"><span class="pick__avail">Available now</span> · 0.8 km</p>
+            <p class="pick__where"><span class="pick__avail">Available now</span></p>
+            <p class="pick__name">James <span class="person__rating" role="img" aria-label="Rated 4.9 out of 5"><img src="assets/home/star-01.svg" alt="" width="10" height="10" />4.9</span> · 0.8 km</p>
           </div>
-          <button class="btn btn--rounded pick__borrow" type="button">Borrow</button>
+          <button class="btn btn--rounded pick__borrow" type="button" data-answer="Request sent to James">Borrow</button>
         </div>
       </article>
     </section>
@@ -222,7 +224,7 @@
           <h2 class="section-title__title" id="nearby-title">Borrow nearby</h2>
           <p class="section-title__subtitle">14 books within 2 km of you</p>
         </div>
-        <a class="section-title__more" href="#" aria-label="See all books nearby">Show all</a>
+        <a class="section-more" href="#" aria-label="See all books nearby"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg></a>
       </div>
       <ul class="h-scroll mini-row">
         <li>
@@ -267,7 +269,7 @@
           <h2 class="section-title__title" id="borrowed-title">Your books</h2>
           <p class="section-title__subtitle">2 borrowed · 3 lent out · Dune is due in 3 days</p>
         </div>
-        <a class="section-title__more" href="#" aria-label="See all your books">Show all</a>
+        <a class="section-more" href="#" aria-label="See all your books"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg></a>
       </div>
       <div class="segmented" role="tablist" aria-label="Your books">
         <button class="segmented__item" type="button" role="tab" id="tab-borrowed" aria-controls="panel-borrowed" aria-selected="true">Borrowed <span class="segmented__count">2</span></button>
@@ -386,8 +388,89 @@
             </button>
           </div>
         </li>
+        <li class="borrowed-book">
+          <div class="borrowed-book__main">
+            <div class="illo-tile illo-tile--peach" aria-hidden="true"><svg class="illo-tile__shape illo-tile__shape--tri"><use href="#sh-tri"/></svg><div class="book-cover book-cover--md"><img class="book-cover__img" src="assets/home/cover-belljar.svg" alt="" /></div></div>
+            <div class="borrowed-book__info">
+              <div>
+                <h3 class="borrowed-book__title">The Bell Jar</h3>
+                <p class="borrowed-book__author">By Sylvia Plath</p>
+              </div>
+              <p class="due-pill">
+                <svg class="hourglass" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                  <g class="hourglass__body">
+                    <path class="hourglass__frame" d="M3.75 2h8.5M3.75 14h8.5M5 2v1.6c0 1.55.85 2.7 2.05 3.55L8 7.85l.95-.7C10.15 6.3 11 5.15 11 3.6V2M5 14v-1.6c0-1.55.85-2.7 2.05-3.55L8 8.15l.95.7c1.2.85 2.05 2 2.05 3.55V14" />
+                    <path class="hourglass__sand hourglass__sand--top" d="M6.1 4.3h3.8c-.25.85-.85 1.5-1.6 2.05L8 6.6l-.3-.25c-.75-.55-1.35-1.2-1.6-2.05z" />
+                    <path class="hourglass__stream" d="M8 7.4v4.6" />
+                    <path class="hourglass__sand hourglass__sand--bottom" d="M5.95 12.9c.3-1.05 1-1.85 2.05-1.85s1.75.8 2.05 1.85c.07.25-.12.45-.37.45h-3.36c-.25 0-.44-.2-.37-.45z" />
+                  </g>
+                </svg>
+                <span>Back <strong>in 9 days</strong> <span class="due-pill__muted">· Dec 29</span></span>
+              </p>
+            </div>
+          </div>
+          <div class="borrowed-book__owner">
+            <div class="person">
+              <span class="person__avatar"><img src="assets/home/avatar-lena.png" alt="" /></span>
+              <span class="person__text">
+                <span class="person__name-row"><span class="person__name">Lena Park</span><span class="person__rating" role="img" aria-label="Rated 4.6 out of 5"><img src="assets/home/star-01.svg" alt="" width="12" height="12" />4.6</span></span>
+                <span class="person__role">Borrower</span>
+              </span>
+            </div>
+            <button class="btn btn--secondary btn--sm btn--icon-only" type="button" aria-label="Message Lena Park">
+              <img src="assets/home/message-dots-circle.svg" alt="" width="20" height="20" />
+            </button>
+          </div>
+        </li>
+        <li class="borrowed-book">
+          <div class="borrowed-book__main">
+            <div class="illo-tile illo-tile--butter" aria-hidden="true"><svg class="illo-tile__shape illo-tile__shape--moon"><use href="#sh-moon"/></svg><div class="book-cover book-cover--md"><img class="book-cover__img" src="assets/home/cover-pride.png" alt="" /></div></div>
+            <div class="borrowed-book__info">
+              <div>
+                <h3 class="borrowed-book__title">Pride and Prejudice</h3>
+                <p class="borrowed-book__author">By Jane Austen</p>
+              </div>
+              <p class="due-pill">
+                <svg class="hourglass" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                  <g class="hourglass__body">
+                    <path class="hourglass__frame" d="M3.75 2h8.5M3.75 14h8.5M5 2v1.6c0 1.55.85 2.7 2.05 3.55L8 7.85l.95-.7C10.15 6.3 11 5.15 11 3.6V2M5 14v-1.6c0-1.55.85-2.7 2.05-3.55L8 8.15l.95.7c1.2.85 2.05 2 2.05 3.55V14" />
+                    <path class="hourglass__sand hourglass__sand--top" d="M6.1 4.3h3.8c-.25.85-.85 1.5-1.6 2.05L8 6.6l-.3-.25c-.75-.55-1.35-1.2-1.6-2.05z" />
+                    <path class="hourglass__stream" d="M8 7.4v4.6" />
+                    <path class="hourglass__sand hourglass__sand--bottom" d="M5.95 12.9c.3-1.05 1-1.85 2.05-1.85s1.75.8 2.05 1.85c.07.25-.12.45-.37.45h-3.36c-.25 0-.44-.2-.37-.45z" />
+                  </g>
+                </svg>
+                <span>Back <strong>in 2 weeks</strong> <span class="due-pill__muted">· Jan 3</span></span>
+              </p>
+            </div>
+          </div>
+          <div class="borrowed-book__owner">
+            <div class="person">
+              <span class="person__avatar"><img src="assets/home/avatar-james.png" alt="" /></span>
+              <span class="person__text">
+                <span class="person__name-row"><span class="person__name">James Lee</span><span class="person__rating" role="img" aria-label="Rated 4.9 out of 5"><img src="assets/home/star-01.svg" alt="" width="12" height="12" />4.9</span></span>
+                <span class="person__role">Borrower</span>
+              </span>
+            </div>
+            <button class="btn btn--secondary btn--sm btn--icon-only" type="button" aria-label="Message James Lee">
+              <img src="assets/home/message-dots-circle.svg" alt="" width="20" height="20" />
+            </button>
+          </div>
+        </li>
         <li>
-          <a class="nearby-more" href="#"><img src="assets/home/book-upload.svg" alt="" width="20" height="20" /><span>Lend another book</span></a>
+          <a class="lend-tile" href="#" aria-label="Lend a book. 5 neighbours are looking for books">
+            <span class="lend-tile__slot" aria-hidden="true">
+              <span class="lend-tile__ghost"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 5v10M5 10h10" /></svg></span>
+            </span>
+            <span class="lend-tile__title">Lend a book</span>
+            <span class="lend-tile__who" aria-hidden="true">
+              <span class="lend-tile__faces">
+                <img src="assets/home/avatar-sarah.png" alt="" />
+                <img src="assets/home/avatar-max.png" alt="" />
+                <img src="assets/home/avatar-lena.png" alt="" />
+              </span>
+              <span>5 looking</span>
+            </span>
+          </a>
         </li>
       </ul>
     </section>
@@ -399,7 +482,7 @@
           <h2 class="section-title__title" id="circle-title">Circle Activity</h2>
           <p class="section-title__subtitle">Check what your Circle is up to</p>
         </div>
-        <a class="section-title__more" href="#" aria-label="See all Circle activity">Show all</a>
+        <a class="section-more" href="#" aria-label="See all Circle activity"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg></a>
       </div>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="i-quote" viewBox="0 0 12 12"><path d="M2.5 7.5c0-2 .8-3.4 2.3-4.2M2.5 7.5a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0M7 7.5c0-2 .8-3.4 2.3-4.2M7 7.5a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0"/></symbol>
@@ -470,7 +553,7 @@
           <h2 class="section-title__title" id="quotes-title">My Quotes</h2>
           <p class="section-title__subtitle">Passages you highlighted while reading</p>
         </div>
-        <a class="section-title__more" href="#" aria-label="See all quotes">Show all</a>
+        <a class="section-more" href="#" aria-label="See all quotes"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg></a>
       </div>
       <ul class="h-scroll quotes">
         <li>
@@ -520,21 +603,22 @@
 
     <!-- ================= Grow the shelf ================= -->
     <section class="section" aria-label="Add books to lend">
-      <a class="shelf-nudge" href="#">
-        <span class="shelf-illo" aria-hidden="true">
-          <svg class="shelf-illo__burst"><use href="#sh-burst"/></svg>
-          <span class="shelf-illo__book shelf-illo__book--a"></span>
-          <span class="shelf-illo__book shelf-illo__book--b"></span>
-          <span class="shelf-illo__book shelf-illo__book--c"></span>
-        </span>
-        <span class="shelf-nudge__text">
-          <span class="shelf-nudge__title">Add books you’d lend</span>
-          <span class="shelf-nudge__sub">5 neighbours are looking for books you might have</span>
-        </span>
-        <img src="assets/home/chevron-right.svg" alt="" width="16" height="16" />
-      </a>
+      <div class="lend-banner">
+        <span class="banner-pattern" aria-hidden="true"></span>
+        <div class="lend-banner__text">
+          <h3 class="lend-banner__title">Got books gathering dust?</h3>
+          <p class="lend-banner__sub">5 neighbours are looking for their next read.</p>
+          <a class="btn btn--rounded inbox-btn inbox-btn--accept lend-banner__cta" href="#"><span class="btn__label">Add books</span></a>
+        </div>
+        <div class="peek" aria-hidden="true">
+          <img class="peek__body" src="assets/banners/bloop-peek.svg" alt="" />
+          <img class="peek__hand" src="assets/banners/bloop-hand-ok.svg" alt="" />
+        </div>
+      </div>
     </section>
   </main>
+
+  <p class="sr-only" id="status-live" role="status"></p>
 
   <!-- ================= Tab bar ================= -->
   <nav class="tab-bar" aria-label="Main">
@@ -596,14 +680,70 @@
     addEventListener('resize', check);
     setTimeout(() => secs.forEach(el => el.classList.add('is-in')), 2500);
   }
-  // Borrowed / Lent out switch (prototype)
-  const tabs = document.querySelectorAll('.segmented__item');
-  tabs.forEach(t => t.addEventListener('click', () => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // iOS only applies :active on touch-down when a touch listener exists
+  document.addEventListener('touchstart', () => {}, { passive: true });
+  // Placeholder links stay where they are instead of jumping to the top
+  document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+
+  // Borrowed / Lent out: the underline travels, the list follows from the same side
+  const seg = document.querySelector('.segmented');
+  const tabs = [...seg.querySelectorAll('.segmented__item')];
+  const placeLine = () => {
+    const on = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+    seg.style.setProperty('--line-x', on.offsetLeft + 'px');
+    seg.style.setProperty('--line-w', on.offsetWidth / 100);
+  };
+  const selectTab = t => {
+    const from = tabs.findIndex(o => o.getAttribute('aria-selected') === 'true'), to = tabs.indexOf(t);
+    if (from === to) return;
     tabs.forEach(o => {
       const on = o === t;
       o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1;
       document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
     });
+    placeLine();
+    const dx = calm.matches ? 0 : (to > from ? 24 : -24);
+    document.getElementById(t.getAttribute('aria-controls')).animate(
+      [{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: 280, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      selectTab(next); next.focus();
+    });
+  });
+  placeLine();
+  requestAnimationFrame(() => requestAnimationFrame(() => seg.classList.add('is-ready')));
+  document.fonts.ready.then(placeLine);
+  addEventListener('resize', placeLine);
+
+  // Confirm, Accept, Decline and Borrow answer in place, and every answer can be undone
+  const say = document.getElementById('status-live');
+  const countWaiting = () => {
+    const n = document.querySelectorAll('.inbox-card__person:not(.is-answered)').length;
+    document.getElementById('inbox-count').textContent = n ? `${n} thing${n > 1 ? 's' : ''} waiting on you` : 'You’re all caught up';
+  };
+  document.querySelectorAll('[data-answer]').forEach(btn => btn.addEventListener('click', () => {
+    const row = btn.parentElement, line = row.querySelector('.inbox-card__pline, .pick__where'), before = line.innerHTML;
+    const no = 'no' in btn.dataset;
+    const fade = () => [line, row.lastElementChild].forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' }));
+    line.innerHTML = `<span class="answer${no ? ' answer--no' : ''}">${no ? '' : '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'}${btn.dataset.answer}</span>`;
+    row.classList.add('is-answered');
+    const undo = document.createElement('button');
+    undo.type = 'button'; undo.className = 'btn btn--rounded inbox-btn undo-btn'; undo.innerHTML = '<span class="btn__label">Undo</span>';
+    undo.addEventListener('click', () => {
+      undo.remove(); line.innerHTML = before; row.classList.remove('is-answered');
+      countWaiting(); fade(); btn.focus({ preventScroll: true }); say.textContent = 'Undone';
+    });
+    row.append(undo); countWaiting(); fade();
+    undo.focus({ preventScroll: true }); say.textContent = btn.dataset.answer;
   }));
 </script>
 </body>

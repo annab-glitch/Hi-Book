@@ -1,0 +1,9 @@
+/* ==========================================================================
+   Hi-Book Home: naive style, illustrations only (2026-12-20)
+   UI stays clean Bloop. Only drawn illustrations (the shelf in the
+   "Got books gathering dust?" banner) use the hand-drawn naive style.
+   Earlier, wider versions: home-naive-banners.css, home-naive-full-page.css.
+   ========================================================================== */
+
+/* Shelf illustration: flat fills printed a little off the ink lines */
+body.redesign .shelf-art--naive .naive-fill { transform: translate(1.5px, 1.2px); }
