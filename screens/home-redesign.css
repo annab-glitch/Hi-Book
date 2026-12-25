@@ -1001,3 +1001,435 @@
   .redesign .inbox-btn--accept:hover { background: color-mix(in srgb, var(--brand-500) 55%, var(--brand-400)); }
 }
 .redesign .segmented__item::after { background: var(--violet-btn); } /* same brighter brand-400 as the CTAs */
+
+/* ==========================================================================
+   Polish pass (2026-12-20): one radius scale, one padding scale, soft depth
+   - Large cards: radius 20, padding 20
+   - Small cards (stats, activity rows, nudge, book tiles): radius 16
+   - Inner pieces: 12; tags hug the card corner
+   ========================================================================== */
+body.redesign {
+  --card-r-lg: var(--radius-3xl);   /* 20 */
+  --card-r-sm: var(--radius-2xl);   /* 16 */
+  --card-r-in: var(--radius-xl);    /* 12 */
+  --card-pad-lg: var(--spacing-2xl);/* 20 */
+  --card-depth:
+    0 1px 2px rgb(42 37 32 / 0.04),
+    0 10px 24px -14px rgb(42 37 32 / 0.12);
+}
+
+/* Large cards */
+body.redesign .card.continue-reading,
+body.redesign .inbox-card,
+body.redesign .borrowed-book,
+body.redesign .quote-card {
+  border-radius: var(--card-r-lg);
+  padding: var(--card-pad-lg);
+  box-shadow: var(--card-depth);
+}
+body.redesign .banner--pick { border-radius: var(--card-r-lg); }
+
+/* Small cards */
+body.redesign .card.stat4 {
+  border-radius: var(--card-r-sm);
+  padding: var(--spacing-lg);
+  box-shadow: var(--card-depth);
+}
+body.redesign .story,
+body.redesign .shelf-nudge {
+  border-radius: var(--card-r-sm);
+  box-shadow: var(--card-depth);
+}
+body.redesign .mini-book__tile { border-radius: var(--card-r-sm); }
+
+/* Inner pieces */
+body.redesign .pick__owner { border-radius: var(--card-r-in); }
+body.redesign .illo-tile { border-radius: var(--card-r-in); }
+
+/* Corner tag follows the card's own corner */
+body.redesign .inbox-card--v5 .inbox-card__kind { border-radius: 0 var(--card-r-lg) 0 var(--card-r-in); padding: 0 14px 0 12px; }
+
+/* ==========================================================================
+   Type + colour pass (2026-12-20)
+   Scale: Lora 32 / 20 / 18 / 16 for display; Inter 16/24 card titles,
+   14/20 body + names + authors, 12/18 meta, 11/14 tags. No Light (300).
+   Greys: primary for titles and names, tertiary for meta (authors, details,
+   roles), quaternary only for units and counts. One brand text colour.
+   ========================================================================== */
+
+/* Card titles: one size (the reading card was 14, the others 16) */
+body.redesign .continue-reading .book-name { font-size: var(--font-size-md); line-height: var(--line-height-md); }
+
+/* Authors: 14/20 regular, tertiary, everywhere (was 14 Light, 12 regular) */
+body.redesign .inbox-card__author,
+body.redesign .continue-reading .book-author {
+  font-size: var(--font-size-sm); line-height: var(--line-height-sm);
+  font-weight: var(--font-weight-regular); color: var(--text-tertiary);
+}
+body.redesign .banner--pick .banner__sub,
+body.redesign .banner--pick .pick__mid { font-weight: var(--font-weight-regular); }
+
+/* Names: medium, primary (borrowed cards were semibold grey) */
+body.redesign .person__name { font-weight: var(--font-weight-medium); color: var(--text-primary); }
+body.redesign .story__book { font-weight: var(--font-weight-semibold); color: var(--text-primary); }
+
+/* Meta lines: 12/18, tertiary */
+body.redesign .inbox-card__detail,
+body.redesign .inbox-card__pline,
+body.redesign .person__role,
+body.redesign .stat4__label,
+body.redesign .stat4__unit,
+body.redesign .continue-reading .tag { line-height: var(--line-height-xs); }
+body.redesign .inbox-card__detail,
+body.redesign .person__role { color: var(--text-tertiary); }
+
+/* Brand text: one violet for tags and links */
+body.redesign .continue-reading .tag,
+body.redesign .inbox-card--v5:not(.inbox-card--return) .inbox-card__kind { color: var(--text-brand-secondary); }
+body.redesign .inbox-card--v5 .inbox-card__kind { font-weight: var(--font-weight-medium); }
+
+/* Avatar overflow count: 9px was below legible size */
+body.redesign .stat4__viz > span:last-child { font-size: 10px; }
+
+/* ==========================================================================
+   Status chips, refreshed (2026-12-20)
+   The corner tabs and the cream/orange due pill read dated. Now one chip for
+   every status: a white pill with a hairline, dark text, and colour only in
+   a small dot (or the hourglass). Coming back = green, New request = violet,
+   due soon = amber.
+   ========================================================================== */
+body.redesign {
+  --chip-edge: color-mix(in srgb, var(--fg-primary) 12%, transparent);
+}
+body.redesign .inbox-card--request { --kind-dot: var(--brand-400); }
+body.redesign .inbox-card--return  { --kind-dot: var(--success-500); }
+
+/* Card status: a floating pill inside the card, not a tab on its corner */
+body.redesign .inbox-card--v5 .inbox-card__kind,
+body.redesign .inbox-card--v5:not(.inbox-card--return) .inbox-card__kind {
+  top: var(--spacing-2xl); right: var(--spacing-2xl);
+  height: 24px; gap: 6px; padding: 0 10px 0 8px;
+  border-radius: var(--radius-full);
+  background: var(--bg-primary);
+  box-shadow: inset 0 0 0 1px var(--chip-edge);
+  font-size: var(--font-size-xs); line-height: var(--line-height-xs);
+  font-weight: var(--font-weight-medium); letter-spacing: 0;
+  color: var(--text-secondary);
+}
+body.redesign .inbox-card--v5 .inbox-card__kind::before {
+  display: block; width: 6px; height: 6px; opacity: 1;
+  background: var(--kind-dot);
+}
+
+/* Due pill: same chip; amber stays only on the hourglass */
+body.redesign .due-pill,
+body.redesign .borrowed-book--due-soon .due-pill {
+  height: 28px; padding: 0 10px 0 8px;
+  background: var(--bg-primary);
+  box-shadow: inset 0 0 0 1px var(--chip-edge);
+  color: var(--text-tertiary);
+}
+body.redesign .borrowed-book--due-soon .due-pill strong { color: var(--text-primary); font-weight: var(--font-weight-semibold); }
+body.redesign .borrowed-book--due-soon .due-pill__muted { color: var(--text-tertiary); }
+body.redesign .borrowed-book--due-soon .hourglass { color: var(--warning-500); }
+body.redesign .borrowed-book--due-soon .hourglass__sand,
+body.redesign .borrowed-book--due-soon .hourglass__stream { opacity: 0.85; }
+
+/* Card status sits on the card's right edge: rounded on the left, flat on the right */
+body.redesign .inbox-card--v5 .inbox-card__kind,
+body.redesign .inbox-card--v5:not(.inbox-card--return) .inbox-card__kind {
+  right: 0;
+  padding: 0 12px 0 10px;
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+  box-shadow: none;
+  border: 1px solid var(--chip-edge); border-right: 0;
+}
+
+/* Section link: a plain chevron, as in the Figma Home (replaces "Show all" and the round arrow) */
+body.redesign .section-more {
+  display: grid; place-items: center; flex: none; margin-left: auto; align-self: center;
+  width: 32px; height: 32px; margin-right: -6px;
+  border-radius: var(--radius-full); color: var(--fg-tertiary, var(--text-tertiary));
+  transition: background-color 160ms ease, color 160ms ease;
+}
+body.redesign .section-more svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+body.redesign .section-more:focus-visible { outline: none; box-shadow: var(--ring); }
+@media (hover: hover) and (pointer: fine) {
+  body.redesign .section-more:hover { background: color-mix(in srgb, var(--fg-primary) 6%, transparent); color: var(--fg-primary); }
+}
+@media (prefers-reduced-motion: reduce) { body.redesign .section-more { transition: none; } }
+
+/* Your books cards: a bit wider (300 -> 336) so the due pill has room; the next card still peeks in */
+body.redesign .borrowed-book { width: 336px; }
+
+/* Your books: breathing room around the book in its tile (12px each side) */
+body.redesign .borrowed-book .illo-tile { width: 80px; height: 104px; }
+body.redesign .borrowed-book .illo-tile .book-cover { width: 56px; height: 80px; }
+
+/* Lent out: "Lend a book" card. Same frame as the book cards: a tile with an empty,
+   tilted book slot (+), then the title and the neighbours who are looking. */
+.h-scroll > li:has(> .lend-tile) { display: flex; }
+body.redesign .lend-tile {
+  display: flex; flex-direction: column; align-items: flex-start;
+  width: 148px; padding: var(--card-pad-lg); text-decoration: none;
+  border-radius: var(--card-r-lg); background: var(--bg-primary);
+  outline: 1px solid color-mix(in srgb, var(--fg-primary) 7%, transparent); outline-offset: -1px;
+  box-shadow: var(--card-depth);
+  transition: scale 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+body.redesign .lend-tile__slot {
+  display: grid; place-items: center; width: 100%; height: 104px;
+  border-radius: var(--card-r-in); background: var(--bg-brand-primary);
+}
+body.redesign .lend-tile__ghost {
+  display: grid; place-items: center; width: 56px; height: 80px; rotate: -4deg;
+  border-radius: 2px 5px 5px 2px;
+  border: 1.5px dashed color-mix(in srgb, var(--brand-400) 55%, transparent);
+  background: color-mix(in srgb, var(--bg-primary) 55%, transparent);
+  color: var(--violet-btn);
+  transition: rotate 220ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease;
+}
+body.redesign .lend-tile__ghost svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+body.redesign .lend-tile__title {
+  margin-top: var(--spacing-xl);
+  font-size: var(--font-size-sm); line-height: var(--line-height-sm); font-weight: var(--font-weight-semibold); color: var(--text-primary);
+}
+body.redesign .lend-tile__who {
+  display: flex; align-items: center; gap: var(--spacing-sm); margin-top: auto;
+  font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--text-tertiary);
+}
+body.redesign .lend-tile__faces { display: flex; }
+body.redesign .lend-tile__faces img {
+  width: 20px; height: 20px; border-radius: var(--radius-full); object-fit: cover;
+  box-shadow: 0 0 0 1.5px var(--bg-primary); background: var(--bg-secondary);
+}
+body.redesign .lend-tile__faces img + img { margin-left: -6px; }
+body.redesign .lend-tile:active { scale: 0.97; }
+body.redesign .lend-tile:focus-visible { outline: none; box-shadow: var(--ring); }
+@media (hover: hover) and (pointer: fine) {
+  body.redesign .lend-tile:hover .lend-tile__ghost { rotate: 0deg; background: var(--bg-primary); }
+}
+@media (prefers-reduced-motion: reduce) { body.redesign .lend-tile, body.redesign .lend-tile__ghost { transition: none; } }
+
+/* Your books tabs: yellow underline (same yellow as the Borrow button) */
+body.redesign .segmented__item::after { background: var(--pick-yellow); }
+
+/* Circle Activity rows: more air top and bottom (12 -> 16) and bigger avatars (36 -> 44) */
+body.redesign .story { padding: var(--spacing-xl); }
+body.redesign .story__avatar,
+body.redesign .story__avatar > img { width: 44px; height: 44px; }
+body.redesign .story__avatar { flex: none; }
+body.redesign .story__badge { width: 18px; height: 18px; }
+
+/* "Add books you'd lend" banner, v2: real covers fanned on a butter tile, the
+   neighbours who are looking, and a clear violet go-button */
+body.redesign .shelf-nudge--v2 {
+  gap: var(--spacing-xl); padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-xl) var(--spacing-xl);
+  border-radius: var(--card-r-lg); text-decoration: none;
+  transition: scale 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+body.redesign .nudge-art {
+  position: relative; flex: none; width: 72px; height: 72px;
+  border-radius: var(--radius-2xl);
+  background: color-mix(in srgb, var(--pick-yellow) 22%, var(--bg-primary));
+}
+body.redesign .nudge-art__book {
+  position: absolute; bottom: 12px; width: 30px; height: 44px; overflow: hidden;
+  border-radius: 1.5px 3px 3px 1.5px;
+  box-shadow: inset 1px 0 0 rgb(255 255 255 / .25), -2px 4px 8px rgb(42 37 32 / .22);
+  transition: rotate 220ms cubic-bezier(0.23, 1, 0.32, 1), translate 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+body.redesign .nudge-art__book img { width: 100%; height: 100%; object-fit: cover; display: block; }
+body.redesign .nudge-art__book--l { left: 9px;  rotate: -12deg; }
+body.redesign .nudge-art__book--r { right: 9px; rotate: 12deg; }
+body.redesign .nudge-art__book--c { left: 21px; bottom: 15px; z-index: 1; }
+body.redesign .shelf-nudge--v2 .shelf-nudge__text { display: flex; flex-direction: column; gap: var(--spacing-sm); min-width: 0; flex: 1; }
+body.redesign .shelf-nudge--v2 .shelf-nudge__title {
+  font-size: var(--font-size-md); line-height: var(--line-height-md); font-weight: var(--font-weight-semibold); color: var(--text-primary);
+}
+body.redesign .nudge-who {
+  display: flex; align-items: center; gap: var(--spacing-sm);
+  font-size: var(--font-size-xs); line-height: var(--line-height-xs); color: var(--text-tertiary); white-space: nowrap;
+}
+body.redesign .nudge-go {
+  display: grid; place-items: center; flex: none; width: 36px; height: 36px;
+  border-radius: var(--radius-full); background: var(--violet-btn); color: #fff;
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--brand-400) 70%, transparent);
+  transition: translate 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+body.redesign .nudge-go svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body.redesign .shelf-nudge--v2:active { scale: 0.98; }
+@media (hover: hover) and (pointer: fine) {
+  body.redesign .shelf-nudge--v2:hover .nudge-art__book--l { rotate: -16deg; translate: -2px 0; }
+  body.redesign .shelf-nudge--v2:hover .nudge-art__book--r { rotate: 16deg; translate: 2px 0; }
+  body.redesign .shelf-nudge--v2:hover .nudge-go { translate: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.redesign .shelf-nudge--v2, body.redesign .nudge-art__book, body.redesign .nudge-go { transition: none; }
+}
+/* Circle Activity: 12px avatar-to-text gap so the longer lines fit beside the 44px avatars */
+body.redesign .story { gap: var(--spacing-lg); }
+
+/* ==========================================================================
+   "Got books gathering dust?" banner (v3). No book covers: an abstract shelf
+   with one empty, glowing slot where your book goes. Lora title (display),
+   the same violet pill as Confirm for the action.
+   ========================================================================== */
+body.redesign .lend-banner {
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; gap: var(--spacing-lg);
+  padding: var(--spacing-2xl);
+  border-radius: var(--card-r-lg);
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--pick-yellow) 22%, transparent) 0%, transparent 55%),
+    var(--bg-brand-primary);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-400) 12%, transparent);
+}
+body.redesign .lend-banner__text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+body.redesign .lend-banner__title {
+  margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 600;
+  letter-spacing: -0.01em; color: var(--text-primary);
+}
+body.redesign .lend-banner__sub {
+  margin: var(--spacing-sm) 0 0; font-size: var(--font-size-sm); line-height: var(--line-height-sm); color: var(--text-tertiary);
+}
+body.redesign .lend-banner__cta { margin-top: var(--spacing-xl); padding: 0 18px; text-decoration: none; }
+
+/* Shelf illustration */
+body.redesign .shelf-art {
+  position: relative; flex: none; width: 116px; height: 84px;
+  display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding-bottom: 6px;
+}
+body.redesign .shelf-art__board {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 6px; border-radius: 3px;
+  background: color-mix(in srgb, var(--linen-800) 70%, var(--bg-primary));
+}
+body.redesign .shelf-art__spine {
+  width: var(--w); height: var(--h); border-radius: 2px 2px 1px 1px; background: var(--c);
+  box-shadow: inset -2px 0 0 rgb(0 0 0 / .10), inset 0 6px 0 -3px rgb(255 255 255 / .35);
+}
+body.redesign .shelf-art__spine--lean { rotate: 10deg; transform-origin: 0 100%; margin-left: 2px; }
+body.redesign .shelf-art__slot {
+  display: grid; place-items: center; width: 22px; height: 60px; margin: 0 3px;
+  border-radius: 3px; border: 1.5px dashed color-mix(in srgb, var(--brand-400) 60%, transparent);
+  background: color-mix(in srgb, var(--bg-primary) 70%, transparent); color: var(--violet-btn);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-400) 8%, transparent);
+  animation: slot-glow 2.4s ease-in-out infinite;
+}
+body.redesign .shelf-art__slot svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@keyframes slot-glow {
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--brand-400) 4%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { body.redesign .shelf-art__slot { animation: none; } }
+body.redesign .lend-banner__title { text-wrap: balance; }
+body.redesign .shelf-art { scale: 1.2; transform-origin: 100% 100%; }
+
+/* Shelf illustration v2: inline SVG scene (books with bands and labels, a plant,
+   an empty slot, and a violet book gently dropping into it) */
+body.redesign .lend-banner .shelf-art {
+  display: block; flex: none; width: 150px; height: 104px; padding: 0; gap: 0;
+  scale: 1; margin-right: -6px; margin-bottom: -4px; overflow: visible;
+}
+body.redesign .shelf-art__slot { animation: none; box-shadow: none; }
+body.redesign .shelf-art__new { animation: book-drop 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+@keyframes book-drop {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 7px; }
+}
+@media (prefers-reduced-motion: reduce) { body.redesign .shelf-art__new { animation: none; } }
+
+
+body.redesign .shelf-art--naive .naive-fill { transform: translate(1.5px, 1.2px); }
+
+/* ==========================================================================
+   "Got books gathering dust?" banner on aqua with the Bloop mascot
+   (replaces the drawn shelf; aqua is a screen accent, not a Bloop token)
+   ========================================================================== */
+body.redesign { --aqua: #99e1e9; }
+body.redesign .lend-banner {
+  background: var(--aqua);
+  box-shadow: none;
+  align-items: center;
+}
+body.redesign .lend-banner__sub { color: var(--text-secondary); }
+body.redesign .lend-banner .mascot--banner {
+  position: relative; inset: auto; z-index: auto; flex: none;
+  width: 102px; height: 102px; scale: 1.3; transform-origin: 70% 60%;
+  margin: 0 8px 0 0;
+}
+
+/* ==========================================================================
+   Fluid pass (Apple design principles): touch targets, instant press feedback,
+   a translucent tab bar, a tab underline that travels, results with Undo
+   ========================================================================== */
+body.redesign { --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1); --press: 120ms cubic-bezier(0.23, 1, 0.32, 1); }
+body.redesign :is(a, button) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* 44px touch targets: the hit area grows, the drawing doesn't.
+   --hit-x stays inside the gap to the next control so areas never overlap. */
+body.redesign :is(.location, .glass-btn, .inbox-btn, .pick__borrow, .section-more, .btn--icon-only) { position: relative; }
+body.redesign :is(.location, .glass-btn, .inbox-btn, .pick__borrow, .section-more, .btn--icon-only, .segmented__item)::before {
+  content: ""; position: absolute; top: 50%; left: var(--hit-x, -4px); right: var(--hit-x, -4px); height: 44px; translate: 0 -50%;
+}
+body.redesign .section-more { --hit-x: -6px; }
+body.redesign .segmented__item { --hit-x: -12px; }
+
+/* Press feedback on touch-down, on every control */
+body.redesign :is(.glass-btn, .avatar-btn, .section-more, .btn--icon-only, .inbox-btn, .pick__borrow) {
+  transition: scale var(--press), background-color 160ms ease, color 160ms ease;
+}
+body.redesign :is(.glass-btn, .avatar-btn, .section-more, .btn--icon-only):active { scale: 0.93; }
+body.redesign :is(.inbox-btn, .pick__borrow):active { scale: 0.97; }
+body.redesign .tab__icon { transition: scale var(--press); }
+body.redesign .tab:active .tab__icon { scale: 0.88; }
+
+/* Tab bar: a translucent layer, content scrolls underneath */
+body.redesign .tab-bar { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--linen-200, #f7f1ea) 80%, transparent)); }
+body.redesign .tab-bar__pill {
+  background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6), 0 0 0 1px rgb(42 37 32 / 0.05), 0 10px 28px -8px rgb(42 37 32 / 0.22);
+}
+
+/* Rows keep their momentum: settle near a card instead of forcing one */
+body.redesign .h-scroll { scroll-snap-type: x proximity; }
+
+/* Your books: one underline that travels between tabs (and can be redirected mid-way) */
+body.redesign .segmented::before {
+  display: block; content: ""; position: absolute; left: 0; bottom: 0; top: auto; width: 100px; height: 2px;
+  margin: 0; padding: 0; border-radius: 2px; background: var(--pick-yellow); box-shadow: none; pointer-events: none;
+  translate: none; transform-origin: 0 50%;
+  transform: translateX(var(--line-x, 0px)) scaleX(var(--line-w, 0.79)); transition: none;
+}
+body.redesign .segmented.is-ready::before { transition: transform 350ms var(--ease-fluid); }
+body.redesign .segmented__item::after { display: none; }
+
+/* Type: tighter leading on the big line, a little air in the smallest text */
+body.redesign .greeting { line-height: 36px; }
+body.redesign :is(.section-title__subtitle, .inbox-card__pline, .inbox-card__detail, .pick__where, .stat4__label, .stat4__unit, .mini-book__author, .tab) { letter-spacing: 0.005em; }
+
+/* After an answer: result in the row, Undo in the button's place */
+body.redesign .is-answered > .btn:not(.undo-btn) { display: none; }
+body.redesign .undo-btn { padding: 0 14px; flex: none; }
+body.redesign .pick__owner .undo-btn { --btn-h: 40px; height: 40px; }
+body.redesign .answer { display: inline-flex; align-items: center; gap: 4px; color: var(--text-success-primary, var(--success-700)); font-weight: var(--font-weight-medium); }
+body.redesign .answer--no { color: var(--text-tertiary); }
+body.redesign .answer svg { flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.redesign :is(.glass-btn, .avatar-btn, .section-more, .btn--icon-only, .inbox-btn, .pick__borrow):active,
+  body.redesign .tab:active .tab__icon { scale: none; opacity: 0.7; }
+  body.redesign .segmented.is-ready::before { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body.redesign .tab-bar__pill { background: var(--bg-primary); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  body.redesign .tab-bar__pill { background: var(--bg-primary); box-shadow: 0 0 0 1.5px var(--fg-primary); }
+  body.redesign :is(.section-title__subtitle, .inbox-card__pline, .inbox-card__detail, .stat4__unit) { color: var(--text-primary); }
+}
+/* An answered card is no longer "new"; the result line keeps the row's height */
+body.redesign .inbox-card__kind { transition: opacity 200ms ease; }
+body.redesign .inbox-card:has(.is-answered) .inbox-card__kind { opacity: 0; }
+body.redesign .answer { vertical-align: top; line-height: inherit; }
