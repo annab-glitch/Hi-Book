@@ -148,7 +148,7 @@ Weights: Regular 400, Medium 500 (labels), Semibold 600 (buttons, numbers), Bold
 - **Secondary border** uses `--button-secondary-border` (≈ `#e0ddd9`, halfway between Charcoal 100 and 50). It's a little lighter than `--border-primary`, which inputs keep. This is a code-only tweak for now; Figma's secondary button still uses `border-primary`.
 - **Disabled:** use the `disabled` attribute.
 - **Loading:** add `is-loading` and `aria-busy="true"`, then put `<span class="btn__spinner" aria-hidden="true"></span>` before the label.
-- **Focus:** a 4px brand ring on `:focus-visible`.
+- **Focus:** a 4px brand ring on `:focus-visible`. Yellow buttons use a warm ring instead (`--ring-accent`, amber 700), never green.
 
 ### Input field
 

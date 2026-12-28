@@ -359,6 +359,7 @@
 
   /* Focus rings */
   --focus-ring: var(--emerald-600);
+  --focus-ring-accent: var(--amber-700); /* yellow buttons */
   --focus-ring-error: var(--error-500);
 
   /* Component colours */
@@ -399,6 +400,7 @@
 
   /* Focus ring = 2px page-coloured gap + 2px brand ring (4px total) */
   --ring: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--focus-ring);
+  --ring-accent: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--focus-ring-accent);
   --ring-error: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--focus-ring-error);
 
   --blur-sm: 8px;
@@ -604,6 +606,7 @@
   --border-error-subtle: var(--error-500);
 
   --focus-ring: var(--emerald-500);
+  --focus-ring-accent: var(--amber-500);
   --focus-ring-error: var(--error-500);
 
   --button-primary-icon: var(--emerald-300);

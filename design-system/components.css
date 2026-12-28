@@ -86,7 +86,7 @@
 .btn--accent svg { color: var(--fg-on-accent); }
 .btn--accent:hover,
 .btn--accent.is-loading { background-color: var(--bg-accent-solid-hover); }
-.btn--accent:focus-visible { box-shadow: var(--ring); }
+.btn--accent:focus-visible { box-shadow: var(--ring-accent); }
 
 /* Secondary */
 .btn--secondary {
