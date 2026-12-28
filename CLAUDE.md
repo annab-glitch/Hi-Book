@@ -17,7 +17,7 @@ All Hi-Book UI uses the **Bloop Design System**.
 2. Use semantic tokens (`var(--text-secondary)`, `var(--bg-brand-solid)`…), never raw hex or primitive steps.
 3. Use the existing classes for buttons (`.btn`, plus `.btn--rounded` for the pill shape), inputs (`.field` / `.input`) and radios (`.radio`). Don't restyle them per screen, and keep one button shape per screen.
 4. Bricolage Grotesque Bold (`--font-display`) is only for headlines; Inter is for everything else; Lora (`--font-quote`) is only for book quotes. 14/20 is the default UI size.
-5. Emerald (`--bg-brand-solid`) is for the main action and selection. Yellow is for one special action (`.btn--accent`, such as Borrow) and for reading progress (`--bg-progress`). The page background is `--bg-page`.
+5. Emerald (`--bg-brand-solid`) is for the main action and selection. Yellow is for one special action (`.btn--accent`, such as Borrow, always with brown text) and for reading progress (`--bg-progress`). The page background is `--bg-page`.
 6. Keep text at 4.5:1 or better. Put inputs and error text on white, not on Linen.
 7. Scope so far: tokens, Button, Input field and Radio. When a new component is needed, read its spec from the Figma main component first, then add it to `components.css`, the README and `index.html`.
 

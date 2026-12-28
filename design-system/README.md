@@ -87,7 +87,7 @@ New brand scales have 10 steps (50–900); the others have 12 (25–950).
 | `--text-success-primary` | 5.7 | 5.5 | 5.1 |
 | `--text-warning-primary` | 5.4 | 5.2 | 4.8 |
 
-White on `--bg-brand-solid` is 8.2. `--text-on-accent` on the yellow button is 10.5 (7.1 on hover); never put white text on yellow.
+White on `--bg-brand-solid` is 8.2. `--text-on-accent` (brown, amber 900 `#502303`) on the yellow button is 8.0 (5.4 on hover); never put white or black text on yellow buttons.
 
 Placeholder text drops under 4.5:1 on the page colour and on Linen, and error text does on Linen, so **put inputs and error messages on white** (`--bg-primary`), which is what the input component does anyway.
 
@@ -144,7 +144,7 @@ Weights: Regular 400, Medium 500 (labels), Semibold 600 (buttons, numbers), Bold
 - **Shape:** the default has 8px corners. Add `btn--rounded` for a pill with fully round ends. Height, padding, colours and states don't change, and an icon-only rounded button becomes a circle. Use one shape per screen, and don't mix 8px and pill buttons side by side. Link buttons ignore the modifier.
 - **Icon only:** add `btn--icon-only` and an `aria-label`.
 - **Label:** wrap the text in `<span class="btn__label">`. It adds Figma's 2px text padding, so the button is the same width as in Figma and the icon-to-text gap is 6px.
-- **Icons** are 20px and pick up the right colour automatically (emerald 300 on primary, ink on accent, ink 500 on secondary and tertiary).
+- **Icons** are 20px and pick up the right colour automatically (emerald 300 on primary, amber 900 on accent, ink 500 on secondary and tertiary).
 - **Secondary border** uses `--button-secondary-border` (≈ `#e0ddd9`, halfway between Charcoal 100 and 50). It's a little lighter than `--border-primary`, which inputs keep. This is a code-only tweak for now; Figma's secondary button still uses `border-primary`.
 - **Disabled:** use the `disabled` attribute.
 - **Loading:** add `is-loading` and `aria-busy="true"`, then put `<span class="btn__spinner" aria-hidden="true"></span>` before the label.

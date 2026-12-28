@@ -153,13 +153,13 @@ html[data-banner="final"] body.redesign .lend-banner :is(.lend-banner__title, .l
 html[data-banner="final"] body.redesign .pick__borrow { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6); }
 
 /* Bloop's pick: soft black text instead of evergreen (user, 2026-12-25). Smaller lines are a lighter black. The green dot stays. */
-html[data-banner="final"] body.redesign .banner--pick { --b-ink: #1a1a1a; --b-btn-ink: #1a1a1a; --quiet: #3d3f45; }
+html[data-banner="final"] body.redesign .banner--pick { --b-ink: #1a1a1a; --b-btn-ink: var(--text-on-accent, #502303); --quiet: #3d3f45; }
 html[data-banner="final"] body.redesign .banner--pick :is(.banner__tag, .pick__rate) { color: var(--b-ink); }
 
 /* All dark texts are soft black or dark gray, never green or brown (user, 2026-12-25).
    White text on the green top and green buttons stays white. */
 html[data-palette="shades"][data-banner="final"] {
-  --s-ink: #1a1a1a; --s-pick-ink: #1a1a1a; --b-ink: #1a1a1a; --b-btn-ink: #1a1a1a;
+  --s-ink: #1a1a1a; --s-pick-ink: #1a1a1a; --b-ink: #1a1a1a; --b-btn-ink: var(--text-on-accent, #502303);
   --charcoal-900: #1a1a1a; --charcoal-800: #1a1a1a; --charcoal-700: #2e2f33;
   --charcoal-600: #3d3f45; --charcoal-500: #4a4c52; --charcoal-400: #5f6168;
 }
