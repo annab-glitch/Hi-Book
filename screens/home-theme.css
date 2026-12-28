@@ -57,7 +57,7 @@ html[data-banner] body.redesign .pick__owner { background: none; box-shadow: non
 html[data-banner] body.redesign .pick__owner .pick__face { width: 40px; height: 40px; }
 html[data-banner] body.redesign .pick__borrow { --btn-h: 44px; height: 44px; padding: 0 22px; background: var(--b-btn); color: var(--b-btn-ink); font-weight: var(--font-weight-semibold); box-shadow: none; }
 html[data-banner] body.redesign .pick__borrow:hover { background: var(--b-btn-hover); }
-html[data-banner] body.redesign .pick__borrow:focus-visible { outline: 2px solid var(--b-ink); outline-offset: 2px; }
+html[data-banner] body.redesign .pick__borrow:focus-visible { outline: 2px solid var(--focus-ring-accent, #945300); outline-offset: 2px; }
 html[data-banner] body.redesign .lend-banner { background: var(--b-lend); }
 html[data-banner] body.redesign .lend-banner__cta { --btn-h: 44px; height: 44px; padding: 0 22px; background: var(--b-lend-btn); color: var(--b-lend-btn-ink); font-weight: var(--font-weight-semibold); }
 html[data-banner] body.redesign .lend-banner__cta .btn__label { color: inherit; font-weight: inherit; }
