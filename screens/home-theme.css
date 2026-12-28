@@ -165,3 +165,13 @@ html[data-palette="shades"][data-banner="final"] {
 }
 html[data-banner="final"] body.redesign .lend-banner :is(.lend-banner__title, .lend-banner__sub) { color: #1a1a1a; }
 html[data-banner="final"] body.redesign .tag { color: var(--charcoal-500); }
+
+/* Kept as approved when the design system moved to emerald and Bricolage Grotesque (2026-12-28).
+   --font-display is only used by the book quotes on this page; headlines use --s-head. */
+html[data-palette="shades"][data-banner="final"] {
+  --font-display: var(--font-quote, "Lora", ui-serif, Georgia, serif);
+  --text-brand-secondary: var(--p-emerald);
+  --fg-brand-secondary: var(--p-evergreen); --border-brand: var(--p-evergreen); --focus-ring: var(--p-evergreen);
+  --bg-brand-primary: var(--p-lavender); --bg-brand-primary-alt: var(--p-lavender); --bg-brand-secondary: var(--p-lavender);
+  --bg-brand-solid-hover: var(--p-emerald);
+}
