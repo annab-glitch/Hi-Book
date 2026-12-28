@@ -1,7 +1,7 @@
 /* ==========================================================================
    Bloop Design System: components (Button, Input, Radio)
    Needs tokens.css loaded first. Specs come from the Figma main components:
-   Buttons/Button (3287:427074), Input field (85:1269 page),
+   Buttons/Button (3287:427074), Buttons/Button accent (19420:1884), Input field (85:1269 page),
    _Checkbox base Type=Radio and Radio group item (1097:63638, 122:3484).
    ========================================================================== */
 
@@ -18,7 +18,7 @@
 /* --------------------------------------------------------------------------
    Button
    <button class="btn btn--primary btn--md"><span class="btn__label">Label</span></button>
-   Hierarchy: --primary | --secondary | --tertiary | --link | --link-gray
+   Hierarchy: --primary | --accent | --secondary | --tertiary | --link | --link-gray
    Size:      --sm 36 | --md 40 | --lg 44 | --xl 48
    Shape:     default (8px radius) | --rounded (pill)
    Extras:    --icon-only, .is-loading (pair with aria-busy="true")
@@ -77,6 +77,17 @@
 .btn--primary:hover svg { color: var(--button-primary-icon-hover); }
 .btn--primary:focus-visible { box-shadow: var(--shadow-xs-skeuomorphic), var(--ring); }
 
+/* Accent (yellow): one special action on a coloured banner, such as Borrow */
+.btn--accent {
+  background: var(--bg-accent-solid);
+  color: var(--text-on-accent);
+  border-color: var(--button-accent-border);
+}
+.btn--accent svg { color: var(--fg-on-accent); }
+.btn--accent:hover,
+.btn--accent.is-loading { background-color: var(--bg-accent-solid-hover); }
+.btn--accent:focus-visible { box-shadow: var(--ring); }
+
 /* Secondary */
 .btn--secondary {
   background: var(--bg-primary);
@@ -119,7 +130,9 @@
 .btn:disabled svg,
 .btn[aria-disabled="true"] svg { color: var(--fg-disabled-subtle); }
 .btn--primary:disabled,
-.btn--primary[aria-disabled="true"] {
+.btn--primary[aria-disabled="true"],
+.btn--accent:disabled,
+.btn--accent[aria-disabled="true"] {
   background: var(--bg-disabled);
   border-color: var(--border-disabled-subtle);
   box-shadow: var(--shadow-xs);

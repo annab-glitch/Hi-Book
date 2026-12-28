@@ -2,16 +2,16 @@
 
 The design system for **Hi-Book**: a community app where book lovers lend physical books, share what they read, and find new ones through friends and Bloop, the AI helper.
 
-- **Source of truth:** Figma [⭐️Bloop: Design System](https://www.figma.com/design/TQbjFP6x0l9bqOG2QFPGRB/%E2%AD%90%EF%B8%8FBloop--Design-System?node-id=1-1183). This folder is the code version, pulled 2026-12-19. If Figma changes, update this folder to match; don't let the two drift.
+- **Source of truth:** Figma [⭐️Bloop: Design System](https://www.figma.com/design/TQbjFP6x0l9bqOG2QFPGRB/%E2%AD%90%EF%B8%8FBloop--Design-System?node-id=1-1183). This folder is the code version, pulled 2026-12-28. If Figma changes, update this folder to match; don't let the two drift.
 - **Files:**
   - [`tokens.css`](tokens.css): every token as a CSS variable, light and dark.
-  - [`components.css`](components.css): Button, Input field, Radio.
+  - [`components.css`](components.css): Button (with the yellow accent), Input field, Radio.
   - [`index.html`](index.html): a live preview of all of it (open it in a browser and use the dark-mode toggle).
 
 ## Using it
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600;700&family=Lora:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="design-system/tokens.css" />
 <link rel="stylesheet" href="design-system/components.css" />
 
@@ -24,21 +24,30 @@ Dark mode: set `data-theme="dark"` on `<html>` (or on any container).
 
 ## Principles
 
-1. **Warm and calm.** Surfaces are paper-like Linen and white, and text is Charcoal ink, a warm near-black. Hi-Book should feel like a bookshop, not a dashboard.
-2. **One colour means action.** Bloop violet (`--bg-brand-solid`, brand 600 `#453690`) is for the primary action and selected states. Don't use it for decoration.
-3. **Yellow is a supporting accent** (`--secondary`). Use it for highlights and delight, never for primary actions.
-4. **Semantic tokens only.** In UI code use `--text-*`, `--fg-*`, `--bg-*` and `--border-*`. The primitives (`--charcoal-500`, `--brand-600`…) only exist to feed them. Never write raw hex.
+1. **Fresh and calm.** The page is a warm off-white (`--bg-page`), cards are white, and text is near-black ink.
+2. **One colour means action.** Emerald (`--bg-brand-solid`, emerald 700 `#0f5a45`) is for the primary action and selected states.
+3. **Yellow is for one special action** (`btn--accent`, such as Borrow on a banner) and for reading progress (`--bg-progress`). Don't use it for ordinary buttons.
+4. **Semantic tokens only.** In UI code use `--text-*`, `--fg-*`, `--bg-*` and `--border-*`. The primitives (`--ink-600`, `--emerald-700`…) only exist to feed them. Never write raw hex.
 
 ## Colour
 
-### Primitive scales (12 steps: 25–950)
+### Primitive scales
+
+New brand scales have 10 steps (50–900); the others have 12 (25–950).
 
 | Scale | Role | Key step |
 |---|---|---|
-| `brand` | Bloop violet: actions, selection, focus (25–100 are light violet tints) | 600 `#453690` |
-| `charcoal` | Warm ink for text, icons and borders | 800 `#2a2520` |
-| `linen` | Warm paper surfaces | 200 `#f7f1ea` |
-| `yellow` | Secondary accent | 400 `#fbbf24` |
+| `emerald` | Brand: actions, selection, focus | 700 `#0f5a45` |
+| `ink` | Text and icons | 900 `#1a1a1a` |
+| `amber` | Accent button | 400 `#ffbf00` |
+| `bus-yellow` | Progress | 400 `#ffc533` |
+| `floral-white` | Page background | 50 `#fdfbf3` |
+| `pale-blue` | Blue banner | 200 `#d6e3f8` |
+| `jade` | Green banner | 400 `#48c7a6` |
+| `evergreen` / `mint` / `powder` | Supporting shades for illustrations and details | 900 / 400 / 300 |
+| `linen` | Warm surfaces, hover | 200 `#f7f1ea` |
+| `charcoal` | Borders only | 100 `#d4d0cb` |
+| `yellow` | `--secondary` highlights | 400 `#fbbf24` |
 | `error` / `warning` / `success` | Status | 600 |
 | `gray` / `gray-dark` | Cool neutrals: disabled, placeholder, and the whole dark theme | — |
 
@@ -46,12 +55,16 @@ Dark mode: set `data-theme="dark"` on `<html>` (or on any container).
 
 | Need | Token |
 |---|---|
-| Page background | `--bg-primary` (white) |
-| Warm section / app canvas | `--bg-secondary` (linen 200) |
+| Page background | `--bg-page` (floral white) |
+| Cards, inputs | `--bg-primary` (white) |
+| Warm section | `--bg-secondary` (linen 200) |
 | Hover on a light surface | `--bg-primary-hover` (linen 50) |
 | Selected / active row | `--bg-active` (linen 300) |
 | Primary action fill | `--bg-brand-solid`, hover `--bg-brand-solid-hover` |
 | Light brand tint | `--bg-brand-primary` |
+| Accent action fill | `--bg-accent-solid`, hover `--bg-accent-solid-hover`, text `--text-on-accent` |
+| Progress fill | `--bg-progress` |
+| Banners | `--bg-banner-blue`, `--bg-banner-green` |
 | Headings, body | `--text-primary` |
 | Labels, secondary buttons | `--text-secondary` |
 | Hints, supporting text | `--text-tertiary` |
@@ -63,33 +76,37 @@ Dark mode: set `data-theme="dark"` on `<html>` (or on any container).
 
 ### Contrast (WCAG, measured)
 
-| Text token | on white | on linen 200 |
-|---|---|---|
-| `--text-primary` | 15.2 | 13.5 |
-| `--text-secondary` | 12.3 | 11.0 |
-| `--text-tertiary` | 8.2 | 7.3 |
-| `--text-quaternary` | 6.0 | 5.3 |
-| `--text-placeholder` | 4.6 | **4.1** |
-| `--text-error-primary` | 4.8 | **4.3** |
-| `--text-success-primary` (700) | 5.7 | 5.1 |
-| `--text-warning-primary` (700) | 5.4 | 4.8 |
-| white on `--bg-brand-solid` | 9.6 | — |
+| Text token | on white | on page | on linen 200 |
+|---|---|---|---|
+| `--text-primary` | 17.4 | 16.8 | 15.5 |
+| `--text-secondary` | 13.4 | 12.9 | 11.9 |
+| `--text-tertiary` | 8.6 | 8.3 | 7.7 |
+| `--text-quaternary` | 6.2 | 6.0 | 5.5 |
+| `--text-placeholder` | 4.6 | **4.4** | **4.1** |
+| `--text-error-primary` | 4.8 | 4.7 | **4.3** |
+| `--text-success-primary` | 5.7 | 5.5 | 5.1 |
+| `--text-warning-primary` | 5.4 | 5.2 | 4.8 |
 
-Placeholder and error text drop under 4.5:1 on Linen, so **put inputs and error messages on white** (`--bg-primary`), which is what the input component does anyway.
+White on `--bg-brand-solid` is 8.2. `--text-on-accent` on the yellow button is 10.5 (7.1 on hover); never put white text on yellow.
+
+Placeholder text drops under 4.5:1 on the page colour and on Linen, and error text does on Linen, so **put inputs and error messages on white** (`--bg-primary`), which is what the input component does anyway.
 
 ## Typography
 
-- **Lora** (`--font-display`) for display headings only: screen titles, book titles in hero moments, section headings.
+- **Bricolage Grotesque Bold** (`--font-display`, weight 700) for headlines: greeting, screen, section and banner titles.
 - **Inter** (`--font-body`) for everything else. `14/20` (`--font-size-sm`) is the main UI size, and `16/24` is used in inputs and long reading text.
+- **Lora** (`--font-quote`) only for quotes from books.
 
 | Style | Size / line height | Tracking |
 |---|---|---|
-| Display 2xl | 36 / 50 | -2% |
-| Display xl | 34 / 46 | -2% |
-| Display lg | 32 / 42 | -2% |
-| Display md | 28 / 36 | -2% |
-| Display sm | 24 / 32 | 0 |
-| Display xs | 20 / 30 | 0 |
+| Display 2xl (greeting) | 42 / 44 | -3.5% |
+| Display xl | 34 / 36 | -3.5% |
+| Display lg (main banner) | 30 / 31 | -3.5% |
+| Display md (small phones) | 27 / 29 | -3.5% |
+| Display sm (section titles) | 25 / 32, or 25 / 27 tight on two lines | -3.5% |
+| Display xs | 20 / 26 | -3.5% |
+| Number (Inter Semibold) | 24 / 28 | -2% |
+| Quote (Lora Regular) | 16 / 24 | 0 |
 | Text xl | 20 / 30 | 0 |
 | Text lg | 18 / 28 | 0 |
 | Text md | 16 / 24 | 0 |
@@ -97,7 +114,7 @@ Placeholder and error text drop under 4.5:1 on Linen, so **put inputs and error 
 | Text xs | 12 / 18 | 0 |
 | Text xxs | 10 / 14 | 0 |
 
-Weights: Regular 400, Medium 500 (labels), Semibold 600 (buttons, display), Bold 700.
+Weights: Regular 400, Medium 500 (labels), Semibold 600 (buttons, numbers), Bold 700 (display).
 
 ## Spacing, radius, size
 
@@ -117,6 +134,7 @@ Weights: Regular 400, Medium 500 (labels), Semibold 600 (buttons, display), Bold
 | Hierarchy | Class | Use |
 |---|---|---|
 | Primary | `btn--primary` | The one main action on a screen ("Borrow book") |
+| Accent | `btn--accent` | One special action on a coloured banner ("Borrow"), yellow with a soft white edge |
 | Secondary | `btn--secondary` | Alternatives next to a primary ("Save for later") |
 | Tertiary | `btn--tertiary` | Low-emphasis actions in toolbars and cards |
 | Link | `btn--link` | Inline brand-coloured actions |
@@ -126,7 +144,7 @@ Weights: Regular 400, Medium 500 (labels), Semibold 600 (buttons, display), Bold
 - **Shape:** the default has 8px corners. Add `btn--rounded` for a pill with fully round ends. Height, padding, colours and states don't change, and an icon-only rounded button becomes a circle. Use one shape per screen, and don't mix 8px and pill buttons side by side. Link buttons ignore the modifier.
 - **Icon only:** add `btn--icon-only` and an `aria-label`.
 - **Label:** wrap the text in `<span class="btn__label">`. It adds Figma's 2px text padding, so the button is the same width as in Figma and the icon-to-text gap is 6px.
-- **Icons** are 20px and pick up the right colour automatically (brand 300 on primary, charcoal 400 on secondary and tertiary).
+- **Icons** are 20px and pick up the right colour automatically (emerald 300 on primary, ink on accent, ink 500 on secondary and tertiary).
 - **Secondary border** uses `--button-secondary-border` (≈ `#e0ddd9`, halfway between Charcoal 100 and 50). It's a little lighter than `--border-primary`, which inputs keep. This is a code-only tweak for now; Figma's secondary button still uses `border-primary`.
 - **Disabled:** use the `disabled` attribute.
 - **Loading:** add `is-loading` and `aria-busy="true"`, then put `<span class="btn__spinner" aria-hidden="true"></span>` before the label.
@@ -169,5 +187,5 @@ Weights: Regular 400, Medium 500 (labels), Semibold 600 (buttons, display), Bold
 
 ## Differences from the Figma source
 
-- **Brand 25–100 were cool indigo** (`#f5f4ff`, `#eef2ff`, `#e0e7ff`, hue ≈226°) while brand 200–950 are violet (≈249°). **Fixed in Figma and code** (2026-12-19) with violet tints at the same lightness: `#f6f5fe`, `#f0edfd`, `#e3defb`.
-- **Cool gray is mixed with warm Charcoal.** Disabled, placeholder and `bg-primary-solid` still use the cool Gray scale. Moving them onto Charcoal would make the palette consistent.
+- **Older screens** use `screens/tokens-violet.css`, a frozen copy of the violet tokens from before 2026-12-28. Don't use it for new work.
+- **Two grays are in use.** Disabled, placeholder and `bg-primary-solid` still use the cool Gray scale. Moving them onto Ink would make the palette consistent.
