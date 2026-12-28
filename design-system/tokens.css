@@ -280,7 +280,7 @@
   --text-error-primary-hover: var(--error-700);
   --text-warning-primary: var(--warning-700);
   --text-success-primary: var(--success-700);
-  --text-on-accent: var(--ink-900);
+  --text-on-accent: var(--amber-900);
 
   /* Foreground (icons, non-text marks) */
   --fg-primary: var(--ink-900);
@@ -304,7 +304,7 @@
   --fg-warning-secondary: var(--warning-500);
   --fg-success-primary: var(--success-600);
   --fg-success-secondary: var(--success-500);
-  --fg-on-accent: var(--ink-900);
+  --fg-on-accent: var(--amber-900);
 
   /* Background */
   --bg-primary: var(--white);
