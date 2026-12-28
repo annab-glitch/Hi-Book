@@ -300,6 +300,7 @@
   --fg-brand-secondary-hover: var(--emerald-700);
   --fg-error-primary: var(--error-600);
   --fg-error-secondary: var(--error-500);
+  --utility-blue-500: #2e90fa; /* comment icon */
   --fg-warning-primary: var(--warning-600);
   --fg-warning-secondary: var(--warning-500);
   --fg-success-primary: var(--success-600);

@@ -175,3 +175,8 @@ html[data-palette="shades"][data-banner="final"] {
   --bg-brand-primary: var(--p-lavender); --bg-brand-primary-alt: var(--p-lavender); --bg-brand-secondary: var(--p-lavender);
   --bg-brand-solid-hover: var(--p-emerald);
 }
+
+/* Circle Activity badges: filled Hugeicons, same as the Activity card in Bloop (2026-12-28) */
+body.redesign .story__badge--fill svg { width: 12px; height: 12px; fill: currentColor; stroke: none; }
+body.redesign .story__badge--fill.story__badge--lend { color: var(--fg-error-secondary); }
+body.redesign .story__badge--fill.story__badge--thought { color: var(--utility-blue-500); }
