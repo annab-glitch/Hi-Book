@@ -13,9 +13,10 @@ html[data-style] .heading { background: none; }
 html[data-style] .heading > img { display: none; }
 html[data-style] body.redesign :is(.greeting, .section-title__title, .banner__title, .lend-banner__title) { font-family: var(--s-head); font-weight: var(--s-head-w); letter-spacing: var(--s-track); font-stretch: 112%; text-wrap: balance; }
 html[data-style] body.redesign .greeting { font-size: 42px; line-height: 44px; }
-html[data-style] body.redesign .section-title__title { font-size: 25px; line-height: 32px; }
-html[data-style] body.redesign .banner--pick .banner__title { font-size: 27px; line-height: 29px; max-width: 200px; margin-bottom: 4px; }
-html[data-style] body.redesign .lend-banner__title { font-size: 25px; line-height: 27px; }
+html[data-style] body.redesign .section-title__title { font-size: 24px; line-height: 32px; }
+html[data-style] body.redesign .section-title__subtitle { font-weight: 300; }
+html[data-style] body.redesign .banner--pick .banner__title { font-size: 26px; line-height: 28px; max-width: 200px; margin-bottom: 4px; }
+html[data-style] body.redesign .lend-banner__title { font-size: 22px; line-height: 26px; }
 html[data-style] body.redesign .lend-banner__text { max-width: 200px; }
 html[data-style] body.redesign { --card-depth: none; --card-r-lg: 24px; --card-r-sm: 18px; --card-r-in: 16px; }
 html[data-style] body.redesign .banner--pick { background: var(--s-pick); color: var(--s-pick-ink); }
@@ -119,7 +120,7 @@ html[data-banner="final"] body.redesign .banner--pick .pick__avail::before { bac
 html[data-banner="final"] body.redesign .banner--pick .pick__name { margin-top: 1px; font-size: 12px; line-height: 16px; font-weight: var(--font-weight-regular); white-space: nowrap; }
 html[data-banner="final"] body.redesign .banner--pick .pick__name .person__rating { margin-left: 0; font-size: inherit; line-height: inherit; }
 @media (max-width: 410px) {
-  html[data-banner="final"] body.redesign .banner--pick .banner__title { font-size: 27px; line-height: 29px; }
+  html[data-banner="final"] body.redesign .banner--pick .banner__title { font-size: 26px; line-height: 28px; }
   html[data-banner="final"] body.redesign .banner--pick .answer { font-size: 12px; }
 }
 
@@ -180,3 +181,33 @@ html[data-palette="shades"][data-banner="final"] {
 body.redesign .story__badge--fill svg { width: 12px; height: 12px; fill: currentColor; stroke: none; }
 body.redesign .story__badge--fill.story__badge--lend { color: var(--fg-error-secondary); }
 body.redesign .story__badge--fill.story__badge--thought { color: var(--utility-blue-500); }
+
+/* Narrow phones: nothing cut off or covered (2026-12-30). 430px and wider is unchanged. */
+@media (max-width: 429px) {
+  body.redesign .story__line { white-space: normal; text-wrap: pretty; }
+}
+@media (max-width: 380px) {
+  body.redesign .inbox-card--v5 .inbox-btn--accept { padding: 0 var(--spacing-lg); }
+}
+@media (max-width: 374px) {
+  /* Needs you: the two buttons get their own line under the person */
+  body.redesign .inbox-card__person { flex-wrap: wrap; }
+  body.redesign .inbox-card__pwho { flex: 1 0 calc(100% - 60px); }
+  body.redesign .inbox-card--v5 .inbox-btn { --btn-h: 40px; height: 40px; }
+  body.redesign .inbox-card--v5 .inbox-btn--icon { width: 40px; }
+  body.redesign .inbox-card--v5 .inbox-btn--accept { flex: 1; }
+}
+@media (max-width: 350px) {
+  /* the title starts below the status label in the corner */
+  body.redesign .inbox-card--v5 .inbox-card__text { padding-top: 28px; }
+  body.redesign .inbox-card--v5 .inbox-card__title { padding-right: 0; }
+  /* Bloop's pick: rating under the author, smaller face and Borrow padding */
+  html[data-banner="final"] body.redesign .banner--pick .banner__sub { flex-wrap: wrap; max-width: 150px; gap: 0 6px; }
+  html[data-banner="final"] body.redesign .banner--pick .pick__mid { display: none; }
+  html[data-banner="final"] body.redesign .pick__owner .pick__face { width: 32px; height: 32px; }
+  html[data-banner="final"] body.redesign .pick__borrow { padding: 0 14px; }
+  html[data-banner="final"] body.redesign .banner--pick { padding: 20px 16px; }
+  html[data-banner="final"] body.redesign .pick__owner .pick__where:has(.answer), html[data-banner="final"] body.redesign .pick__owner .answer { white-space: normal; }
+  html[data-banner="final"] body.redesign .pick__owner .undo-btn { padding: 0 14px; }
+  body.redesign .tab { flex: 1 1 auto; }
+}
