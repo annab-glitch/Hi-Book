@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 460" width="320" height="460">
+<!-- Original cover drawn for the prototype, not a published edition -->
+<rect width="320" height="460" fill="#5b2333"/>
+<circle cx="160" cy="230" r="104" fill="#74303f"/><path d="M106 320V214a54 54 0 0 1 108 0v106z" fill="#f2c078"/><path d="M160 160v160M106 236h108M106 280h108" stroke="#5b2333" stroke-width="7"/><path d="M92 324h136" stroke="#f2c078" stroke-width="8" stroke-linecap="round"/><path d="M138 320c-2-30 6-44 22-44s24 14 22 44z" fill="#2c1220"/><circle cx="160" cy="262" r="13" fill="#2c1220"/><text x="160" y="86" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="#fbead0" textLength="246" lengthAdjust="spacingAndGlyphs" >Jane Eyre</text><text x="160" y="400" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#f2c078" textLength="220" lengthAdjust="spacingAndGlyphs" >CHARLOTTE BRONTË</text>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 460" width="320" height="460">
+<!-- Original cover drawn for the prototype, not a published edition -->
+<rect width="320" height="460" fill="#e9e2d0"/>
+<path d="M0 300c40-22 70-22 107 0s70 22 106 0 70-22 107 0v160H0z" fill="#1f4e79"/><path d="M0 346c40-20 70-20 107 0s70 20 106 0 70-20 107 0v114H0z" fill="#173a5c"/><path d="M160 208c-10-16-34-22-62-20-30 2-52-6-70-24 2 40 34 66 76 68 26 2 38 14 40 36l-6 54h44l-6-54c2-22 14-34 40-36 42-2 74-28 76-68-18 18-40 26-70 24-28-2-52 4-62 20z" fill="#22303c"/><text x="160" y="82" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="48" fill="#22303c" textLength="256" lengthAdjust="spacingAndGlyphs" font-weight="800">MOBY-DICK</text><text x="160" y="116" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" fill="#22303c" font-style="italic">or, The Whale</text><text x="160" y="420" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="21" fill="#e9e2d0" textLength="210" lengthAdjust="spacingAndGlyphs" >HERMAN MELVILLE</text>
+</svg>
