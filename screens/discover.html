@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" data-style="cobalt" data-palette="shades" data-banner="final">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Hi-Book · Discover</title>
+  <meta name="color-scheme" content="light" />
+  <script>
+    // This screen is designed in light only: keep it light even when the viewer asks for dark.
+    (() => {
+      const root = document.documentElement;
+      const keep = () => { if (root.dataset.theme !== 'light') root.dataset.theme = 'light'; };
+      keep();
+      new MutationObserver(keep).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../design-system/tokens.css" />
+  <link rel="stylesheet" href="../design-system/components.css" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="home-proposal.css" />
+  <link rel="stylesheet" href="home-redesign.css" />
+  <link rel="stylesheet" href="home-naive.css" />
+  <link rel="stylesheet" href="home-theme.css" />
+  <link rel="stylesheet" href="discover.css" />
+</head>
+<!-- Discover: find a book to borrow. Shares Home's header, titles, banner and tab bar; new parts are in discover.css.
+     Icons: Hugeicons free set (stroke rounded). The 14 books match "14 books within 2 km" on Home. -->
+<body class="bloop home-page redesign discover">
+<div class="app">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M17 17L21 21"/><path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.9991 19L5 5.00098"/><path d="M19 5L5.00092 18.999"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8V12L14 14"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z"/><path d="M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22"/></symbol>
+    <symbol id="i-pages" viewBox="0 0 18 18"><g transform="translate(2.35 3.11)" stroke-width="1.286"><path d="M0.642857 0.642857L9.64286 0.642858"/><path d="M12.6429 0.642857H12.6496"/><path d="M12.6429 5.89286H12.6496"/><path d="M12.6429 11.1429H12.6496"/><path d="M0.642857 5.89286L9.64286 5.89286"/><path d="M0.642857 11.1429L9.64286 11.1429"/></g></symbol>
+    <symbol id="i-read" viewBox="0 0 18 18"><g transform="translate(1 1.86)" stroke-width="1"><path d="M8 14.2702C8.33804 13.6617 9.36167 11.5724 11.1377 10.405C11.8861 9.91299 12.2603 9.66701 12.3801 9.44478C12.5 9.22256 12.5 8.90223 12.5 8.26157V2.67164C12.5 1.46409 12.5 0.860317 11.9151 0.593443C11.3302 0.32657 10.9548 0.652307 10.204 1.30378C8.99649 2.3515 8.27363 3.65265 8 4.14518V14.2702Z"/><path d="M8 3.99934C7.48484 3.4582 5.99132 2.17298 3.48542 1.72236C2.21593 1.49408 1.58118 1.37994 1.04059 1.81742C0.500003 2.25491 0.500003 2.96533 0.500003 4.38618V9.49244C0.500003 10.7916 0.500003 11.4412 0.846951 11.8467C1.1939 12.2523 1.95774 12.3896 3.48542 12.6644C4.84725 12.9092 5.91008 13.2994 6.67939 13.6915C7.43629 14.0773 7.81476 14.2702 8 14.2702C8.18525 14.2702 8.56372 14.0773 9.32062 13.6915C10.0899 13.2994 11.1528 12.9092 12.5146 12.6644C14.0423 12.3896 14.8061 12.2523 15.1531 11.8467C15.5 11.4412 15.5 10.7916 15.5 9.49244V4.38618C15.5 2.96533 15.5 2.25491 14.9594 1.81742C14.4188 1.37994 13.25 1.72236 12.5 2.27018"/></g></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4.5 18.212V8.23515C4.5 5.53157 4.5 4.17979 5.32376 3.33989C6.14752 2.5 7.47335 2.5 10.125 2.5H13.875C16.5267 2.5 17.8525 2.5 18.6762 3.33989C19.5 4.17979 19.5 5.53158 19.5 8.23515V18.212C19.5 20.1274 19.5 21.0852 18.8987 21.4076C18.2975 21.7301 17.5234 21.1875 15.9753 20.1024L14.1245 18.805C13.0964 18.0843 12.5824 17.724 12 17.724C11.4176 17.724 10.9036 18.0843 9.87552 18.805L8.02469 20.1024C6.47657 21.1875 5.70252 21.7301 5.10126 21.4076C4.5 21.0852 4.5 20.1274 4.5 18.212Z"/><path d="M10 7H14"/></symbol>
+  </svg>
+
+  <header class="heading">
+    <!-- iOS status bar (device chrome in the mock) -->
+    <div class="status-bar" aria-hidden="true">
+      <span class="status-bar__time">9:41</span>
+      <img class="status-bar__icons" src="assets/home/status-icons.svg" alt="" width="66.66" height="11.34" />
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar__controls">
+        <button class="location" type="button">
+          <img src="assets/home/marker-pin-01.svg" alt="" width="17" height="17" />
+          <span>Brooklyn, NY</span>
+          <img src="assets/home/chevron-right.svg" alt="" width="17" height="17" />
+        </button>
+        <div class="toolbar__trailing">
+          <button class="glass-btn" type="button" aria-label="Messages">
+            <img src="assets/home/message-dots-circle.svg" alt="" width="20" height="20" />
+          </button>
+          <button class="glass-btn" type="button" aria-label="Notifications, new">
+            <span class="glass-btn__badge" aria-hidden="true"></span>
+            <img src="assets/home/bell-01.svg" alt="" width="20" height="20" />
+          </button>
+        </div>
+        <button class="avatar-btn" type="button" aria-label="Your profile">
+          <img src="assets/home/avatar-anne-initial-final.svg" alt="" />
+        </button>
+      </div>
+      <div class="toolbar__title"><h1 class="greeting">Discover</h1></div>
+    </div>
+    <form class="search" role="search">
+      <div class="search__box">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input class="search__input" type="search" placeholder="Title, author or neighbour" aria-label="Search books nearby" autocomplete="off" enterkeyhint="search" />
+        <button class="search__clear search__mic" type="button" aria-label="Search by voice"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
+        <button class="search__clear search__x" type="button" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <button class="search__cancel" type="button" hidden>Cancel</button>
+    </form>
+  </header>
+
+  <main class="results" id="results" hidden></main>
+
+  <main class="content" id="browse">
+    <section class="section section--cats" aria-label="Browse by genre">
+      <ul class="h-scroll cats">
+        <li><button class="cat" type="button" data-search="Classics" aria-label="Classics, 5 nearby"><img src="assets/discover/genres/classics.webp" alt="" width="64" height="64" /><span>Classics</span></button></li>
+        <li><button class="cat" type="button" data-search="Romance" aria-label="Romance, 3 nearby"><img src="assets/discover/genres/romance.webp" alt="" width="64" height="64" /><span>Romance</span></button></li>
+        <li><button class="cat" type="button" data-search="Literary fiction" aria-label="Fiction, 3 nearby"><img src="assets/discover/genres/fiction.webp" alt="" width="64" height="64" /><span>Fiction</span></button></li>
+        <li><button class="cat" type="button" data-search="Fantasy" aria-label="Fantasy, 2 nearby"><img src="assets/discover/genres/fantasy.webp" alt="" width="64" height="64" /><span>Fantasy</span></button></li>
+        <li><button class="cat" type="button" data-search="Sci-fi" aria-label="Sci-fi, 2 nearby"><img src="assets/discover/genres/scifi.webp" alt="" width="64" height="64" /><span>Sci-fi</span></button></li>
+        <li><button class="cat" type="button" data-search="Mystery" aria-label="Mystery, 1 nearby"><img src="assets/discover/genres/mystery.webp" alt="" width="64" height="64" /><span>Mystery</span></button></li>
+        <li><button class="cat" type="button" data-search="Thriller" aria-label="Thriller, 2 nearby"><img src="assets/discover/genres/thriller.webp" alt="" width="64" height="64" /><span>Thriller</span></button></li>
+        <li><button class="cat" type="button" data-search="Adventure" aria-label="Adventure, 3 nearby"><img src="assets/discover/genres/adventure.webp" alt="" width="64" height="64" /><span>Adventure</span></button></li>
+        <li><button class="cat" type="button" data-search="Myths" aria-label="Myths, 1 nearby"><img src="assets/discover/genres/myths.webp" alt="" width="64" height="64" /><span>Myths</span></button></li>
+        <li><button class="cat" type="button" data-search="History" aria-label="History, 2 nearby"><img src="assets/discover/genres/history.webp" alt="" width="64" height="64" /><span>History</span></button></li>
+        <li><button class="cat" type="button" data-search="Humour" aria-label="Humour, 2 nearby"><img src="assets/discover/genres/humour.webp" alt="" width="64" height="64" /><span>Humour</span></button></li>
+        <li><button class="cat" type="button" data-search="Nonfiction" aria-label="Nonfiction, 1 nearby"><img src="assets/discover/genres/nonfiction.webp" alt="" width="64" height="64" /><span>Nonfiction</span></button></li>
+        <li><button class="cat cat--all" type="button" data-genres aria-label="See all genres"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span>All</span></button></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="near-title">
+      <div class="section-title">
+        <div>
+          <h2 class="section-title__title" id="near-title">On a shelf near you</h2>
+          <p class="section-title__subtitle">14 books within 2 km</p>
+        </div>
+      </div>
+      <div class="chips h-scroll" role="group" aria-label="Filter nearby books">
+        <button class="chip" type="button" aria-pressed="true" data-filter="all">All</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter="now">Available now</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter="near">Under 1 km</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter="top">Top rated</button>
+      </div>
+      <article class="finder">
+        <div class="finder__stage"><ul class="finder__row" aria-label="Books near you"></ul>
+          <div class="finder__dots" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="finder__info">
+          <button class="save" type="button" aria-pressed="false" aria-label="Save for later"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 18.212V8.23515C4.5 5.53157 4.5 4.17979 5.32376 3.33989C6.14752 2.5 7.47335 2.5 10.125 2.5H13.875C16.5267 2.5 17.8525 2.5 18.6762 3.33989C19.5 4.17979 19.5 5.53158 19.5 8.23515V18.212C19.5 20.1274 19.5 21.0852 18.8987 21.4076C18.2975 21.7301 17.5234 21.1875 15.9753 20.1024L14.1245 18.805C13.0964 18.0843 12.5824 17.724 12 17.724C11.4176 17.724 10.9036 18.0843 9.87552 18.805L8.02469 20.1024C6.47657 21.1875 5.70252 21.7301 5.10126 21.4076C4.5 21.0852 4.5 20.1274 4.5 18.212Z"/><path d="M10 7H14"/></svg></button>
+          <h3 class="finder__title"></h3>
+          <p class="finder__by"></p>
+          <p class="finder__about"></p>
+          <p class="finder__facts"></p>
+        </div>
+        <div class="finder__owner"></div>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="pick-title">
+      <div class="section-title">
+        <div>
+          <h2 class="section-title__title" id="pick-title">Picked for you</h2>
+          <p class="section-title__subtitle">Because you loved Norwegian Wood</p>
+        </div><a class="section-more" href="#" aria-label="See all picks"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg></a>
+      </div>
+      <ul class="h-scroll">
+        <li class="big">
+          <button class="big__open" type="button" data-open="Kafka on the Shore"><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/home/cover-kafka.png" alt="" /></span><span class="big__tag">#literary fiction</span><span class="big__title">Kafka on the Shore</span><span class="big__by">By Haruki Murakami</span><span class="big__by"><span class="rate" role="img" aria-label="Rated 4.4 out of 5"><img src="assets/home/star-01.svg" alt="" />4.4</span> · James, 0.8 km</span></button>
+          <button class="big__save" type="button" aria-pressed="false" data-save="Kafka on the Shore" aria-label="Save Kafka on the Shore for later"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></button>
+        </li>
+        <li class="big">
+          <button class="big__open" type="button" data-open="The Secret History"><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/discover/cover-secrethistory.svg" alt="" /></span><span class="big__tag">#mystery</span><span class="big__title">The Secret History</span><span class="big__by">By Donna Tartt</span><span class="big__by"><span class="rate" role="img" aria-label="Rated 4.5 out of 5"><img src="assets/home/star-01.svg" alt="" />4.5</span> · Mike, 1.9 km</span></button>
+          <button class="big__save" type="button" aria-pressed="false" data-save="The Secret History" aria-label="Save The Secret History for later"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></button>
+        </li>
+        <li class="big">
+          <button class="big__open" type="button" data-open="The Bell Jar"><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/home/cover-belljar.svg" alt="" /></span><span class="big__tag">#literary fiction</span><span class="big__title">The Bell Jar</span><span class="big__by">By Sylvia Plath</span><span class="big__by"><span class="rate" role="img" aria-label="Rated 4.3 out of 5"><img src="assets/home/star-01.svg" alt="" />4.3</span> · Lena, 1.4 km</span></button>
+          <button class="big__save" type="button" aria-pressed="false" data-save="The Bell Jar" aria-label="Save The Bell Jar for later"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></button>
+        </li>
+        <li class="big">
+          <button class="big__open" type="button" data-open="Circe"><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/discover/cover-circe.svg" alt="" /></span><span class="big__tag">#fantasy</span><span class="big__title">Circe</span><span class="big__by">By Madeline Miller</span><span class="big__by"><span class="rate" role="img" aria-label="Rated 4.7 out of 5"><img src="assets/home/star-01.svg" alt="" />4.7</span> · Lena, 1.4 km</span></button>
+          <button class="big__save" type="button" aria-pressed="false" data-save="Circe" aria-label="Save Circe for later"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="set-title">
+      <div class="section-title">
+        <div>
+          <h2 class="section-title__title" id="set-title">Collections</h2>
+          <p class="section-title__subtitle">Small sets you can borrow nearby</p>
+        </div><a class="section-more" href="#" aria-label="See all collections"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg></a>
+      </div>
+      <ul class="h-scroll">
+        <li><button class="set set--jade" type="button" data-search="Weekend reads"><span class="set__text"><span class="set__title">Weekend reads</span><span class="set__meta">4 books</span></span><span class="set__books"><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/discover/cover-gatsby.svg" alt="" /></span><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/home/cover-oligarchy.png" alt="" /></span><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/discover/cover-mockingbird.svg" alt="" /></span></span></button></li>
+        <li><button class="set set--night" type="button" data-search="Myth and magic"><span class="set__text"><span class="set__title">Myth and magic</span><span class="set__meta">4 books</span></span><span class="set__books"><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/discover/cover-circe.svg" alt="" /></span><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/discover/cover-hobbit.svg" alt="" /></span><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/home/cover-kafka.png" alt="" /></span></span></button></li>
+        <li><button class="set set--powder" type="button" data-search="Classics to reread"><span class="set__text"><span class="set__title">Classics to reread</span><span class="set__meta">4 books</span></span><span class="set__books"><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/home/cover-pride.png" alt="" /></span><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/discover/cover-janeeyre.svg" alt="" /></span><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/discover/cover-mobydick.svg" alt="" /></span></span></button></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="fave-title">
+      <div class="section-title">
+        <div>
+          <h2 class="section-title__title" id="fave-title">Loved by your Circle</h2>
+          <p class="section-title__subtitle">Friends’ favourites you can borrow</p>
+        </div><a class="section-more" href="#" aria-label="See all favourites"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg></a>
+      </div>
+      <ul class="h-scroll">
+        <li><button class="fave" type="button" data-open="To Kill a Mockingbird"><span class="fave__book"><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/discover/cover-mockingbird.svg" alt="" /></span><span class="fave__text"><span class="fave__title">To Kill a Mockingbird</span><span class="fave__meta">By Harper Lee</span><span class="fave__meta"><span class="rate" role="img" aria-label="Rated 4.8 out of 5"><img src="assets/home/star-01.svg" alt="" />4.8</span></span></span></span><span class="fave__say"><img class="face--sarah" src="assets/home/avatar-sarah.png" alt="" /><span><b>Sarah</b> · “I read the last chapters twice.”</span></span></button></li>
+        <li><button class="fave" type="button" data-open="Circe"><span class="fave__book"><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/discover/cover-circe.svg" alt="" /></span><span class="fave__text"><span class="fave__title">Circe</span><span class="fave__meta">By Madeline Miller</span><span class="fave__meta"><span class="rate" role="img" aria-label="Rated 4.7 out of 5"><img src="assets/home/star-01.svg" alt="" />4.7</span></span></span></span><span class="fave__say"><img class="face--lena" src="assets/home/avatar-lena.png" alt="" /><span><b>Lena</b> · “The best myth retelling I own.”</span></span></button></li>
+        <li><button class="fave" type="button" data-open="1984"><span class="fave__book"><span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="assets/discover/cover-1984.svg" alt="" /></span><span class="fave__text"><span class="fave__title">1984</span><span class="fave__meta">By George Orwell</span><span class="fave__meta"><span class="rate" role="img" aria-label="Rated 4.6 out of 5"><img src="assets/home/star-01.svg" alt="" />4.6</span></span></span></span><span class="fave__say"><img class="face--james" src="assets/home/avatar-james.png" alt="" /><span><b>James</b> · “Still scary. Let’s talk after!”</span></span></button></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="shelf-title">
+      <div class="section-title">
+        <div>
+          <h2 class="section-title__title" id="shelf-title">Peek at a shelf</h2>
+          <p class="section-title__subtitle">See everything a neighbour lends</p>
+        </div><a class="section-more" href="#" aria-label="See all shelves"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg></a>
+      </div>
+      <ul class="h-scroll">
+        <li><button class="shelf-card" type="button" data-search="Lena"><span class="shelf-card__shelf" aria-hidden="true"><span class="spine" style="--c:#5b2333;--t:#fbead0;--w:32px;--h:108px"><span>Jane Eyre</span></span><span class="spine" style="--c:#e0d8c6;--t:#7a2f1c;--w:36px;--h:122px"><span>Sapiens</span></span><span class="spine" style="--c:#1f2a52;--t:#f5c678;--w:30px;--h:114px"><span>Circe</span></span><span class="spine" style="--c:#2f4766;--t:#f5ecd9;--w:28px;--h:102px"><span>The Bell Jar</span></span><span class="spine" style="--c:#c9b79c;--t:#fff;--w:18px;--h:110px"><span></span></span><span class="spine spine--lean" style="--c:#7fa694;--t:#fff;--w:22px;--h:98px"><span></span></span></span><span class="shelf-card__who"><img class="face face--lena" src="assets/home/avatar-lena.png" alt="" /><span><span class="shelf-card__name">Lena <span class="rate" role="img" aria-label="Rated 4.6 out of 5"><img src="assets/home/star-01.svg" alt="" />4.6</span></span><span class="shelf-card__meta">4 to lend · 1.4 km</span></span></span></button></li>
+        <li><button class="shelf-card" type="button" data-search="James"><span class="shelf-card__shelf" aria-hidden="true"><span class="spine" style="--c:#f3e9d2;--t:#3f3357;--w:30px;--h:126px"><span>Pride and Prejudice</span></span><span class="spine" style="--c:#c8392b;--t:#fff;--w:34px;--h:104px"><span>1984</span></span><span class="spine" style="--c:#1f6b57;--t:#f8e7b4;--w:38px;--h:118px"><span>The Hobbit</span></span><span class="spine" style="--c:#d9d1bd;--t:#a5321c;--w:30px;--h:124px"><span>Kafka on the Shore</span></span><span class="spine spine--lean" style="--c:#3b4c6b;--t:#fff;--w:20px;--h:100px"><span></span></span></span><span class="shelf-card__who"><img class="face face--james" src="assets/home/avatar-james.png" alt="" /><span><span class="shelf-card__name">James <span class="rate" role="img" aria-label="Rated 4.9 out of 5"><img src="assets/home/star-01.svg" alt="" />4.9</span></span><span class="shelf-card__meta">4 to lend · 0.8 km</span></span></span></button></li>
+        <li><button class="shelf-card" type="button" data-search="Sarah"><span class="shelf-card__shelf" aria-hidden="true"><span class="spine" style="--c:#d9a24a;--t:#33220c;--w:36px;--h:120px"><span>Dune</span></span><span class="spine" style="--c:#12362d;--t:#f6e7bd;--w:32px;--h:124px"><span>The Great Gatsby</span></span><span class="spine" style="--c:#b9c9de;--t:#fff;--w:18px;--h:96px"><span></span></span><span class="spine" style="--c:#f0b7a4;--t:#3a231c;--w:34px;--h:110px"><span>Mockingbird</span></span><span class="spine spine--lean" style="--c:#6a5a7d;--t:#fff;--w:24px;--h:102px"><span></span></span></span><span class="shelf-card__who"><img class="face face--sarah" src="assets/home/avatar-sarah.png" alt="" /><span><span class="shelf-card__name">Sarah <span class="rate" role="img" aria-label="Rated 4.9 out of 5"><img src="assets/home/star-01.svg" alt="" />4.9</span></span><span class="shelf-card__meta">3 to lend · 0.6 km</span></span></span></button></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-label="Ask Bloop for a book">
+      <div class="lend-banner">
+        <span class="banner-pattern" aria-hidden="true"></span>
+        <div class="lend-banner__text">
+          <h3 class="lend-banner__title">Can’t pick your next read?</h3>
+          <p class="lend-banner__sub">Tell Bloop your mood and get a book from nearby.</p>
+          <a class="btn btn--rounded inbox-btn inbox-btn--accept lend-banner__cta" href="#"><span class="btn__label">Ask Bloop</span></a>
+        </div>
+        <div class="peek" aria-hidden="true">
+          <img class="peek__body" src="assets/banners/bloop-peek.svg" alt="" />
+          <img class="peek__hand" src="assets/banners/bloop-hand-ok.svg" alt="" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="sr-only" id="status-live" role="status"></p>
+
+  <!-- ================= Tab bar ================= -->
+  <nav class="tab-bar" aria-label="Main">
+    <div class="tab-bar__inner">
+      <div class="tab-bar__pill">
+        <a class="tab" href="home-redesign.html"><span class="tab__icon" style="--icon:url(assets/home/home-smile.svg)"></span>Home</a>
+        <a class="tab is-active" href="discover.html" aria-current="page"><span class="tab__icon" style="--icon:url(assets/home/compass-03.svg)"></span>Discover</a>
+        <a class="tab tab--bloop" href="#"><span class="tab__icon"></span>Ask Bloop</a>
+        <a class="tab" href="#"><span class="tab__icon" style="--icon:url(assets/home/users-03.svg)"></span>Circle</a>
+        <a class="tab" href="#"><span class="tab__icon" style="--icon:url(assets/home/book-upload.svg)"></span>Library</a>
+      </div>
+      <!-- Bloop, animated. Layers and glance offsets from Figma Bloop-Chat-02 (Yoki → Yoki-4); the blink and timing are code-only. -->
+      <span class="bloop-orb" aria-hidden="true">
+        <span class="bloop-mascot">
+          <img src="assets/home/bloop/tuft.svg" alt="" style="left:14.665px;top:0" />
+          <img src="assets/home/bloop/body.svg" alt="" style="left:0.009px;top:7.243px" />
+          <img src="assets/home/bloop/shade-light.svg" alt="" style="left:0;top:32.323px" />
+          <img src="assets/home/bloop/shade.svg" alt="" style="left:0;top:32.323px" />
+          <img class="bloop-mascot__brow" src="assets/home/bloop/brow-right.svg" alt="" style="left:38.889px;top:14.66px" />
+          <img class="bloop-mascot__brow" src="assets/home/bloop/brow-left.svg" alt="" style="left:16.204px;top:14.367px" />
+          <!-- Eye group: whites, pupils and the shading close together for the blink -->
+          <span class="bloop-mascot__eyes">
+            <img src="assets/home/bloop/eyes.svg" alt="" style="left:13.289px;top:21.416px" />
+            <img class="bloop-mascot__pupil bloop-mascot__pupil--right" src="assets/home/bloop/pupil.svg" alt="" style="left:39.127px;top:30.365px" />
+            <img class="bloop-mascot__pupil bloop-mascot__pupil--left" src="assets/home/bloop/pupil.svg" alt="" style="left:20.256px;top:30.365px" />
+            <img src="assets/home/bloop/eye-shade.svg" alt="" style="left:14.753px;top:21.416px" />
+          </span>
+        </span>
+      </span>
+    </div>
+  </nav>
+</div>
+
+<script>
+  const H = 'assets/home/cover-', D = 'assets/discover/cover-', STAR = 'assets/discover/star.svg';
+  const people = { Sarah: ['4.9', '0.6 km'], James: ['4.9', '0.8 km'], Lena: ['4.6', '1.4 km'], Mike: ['4.8', '1.9 km'] };
+  const tints = ['var(--p-lavender)', 'color-mix(in srgb, var(--p-emerald) 16%, var(--p-floral))', 'var(--linen-300)', 'var(--p-powder)'];
+  // back: when a book that is out now returns
+  const books = [
+    { t: 'The Hobbit', x: 'Adventure', p: 310, k: 'Myth and magic', a: 'J.R.R. Tolkien', g: 'Fantasy', r: 4.8, o: 'James', c: D + 'hobbit.svg', d: 'A quiet homebody leaves his cosy hole to help thirteen dwarves win back a treasure from a dragon.' },
+    { t: 'Moby-Dick', x: 'Adventure', p: 635, k: 'Classics to reread', a: 'Herman Melville', g: 'Classics', r: 4.1, o: 'Mike', c: D + 'mobydick.svg', back: 'Jan 4', d: 'A captain hunts one white whale across the world, whatever it costs him, his ship and his whole crew.' },
+    { t: 'The Great Gatsby', x: 'Romance', p: 180, k: 'Weekend reads', a: 'F. Scott Fitzgerald', g: 'Classics', r: 4.4, o: 'Sarah', c: D + 'gatsby.svg', d: 'Wild parties, big money and a man still in love with the one woman he lost, all in one hot summer.' },
+    { t: 'Circe', x: 'Myths', p: 400, k: 'Myth and magic', a: 'Madeline Miller', g: 'Fantasy', r: 4.7, o: 'Lena', c: D + 'circe.svg', d: 'A banished witch of Greek myth finds her own power on a lonely island of wild animals and lost sailors.' },
+    { t: '1984', x: 'Thriller', p: 328, k: '', a: 'George Orwell', g: 'Sci-fi', r: 4.6, o: 'James', c: D + '1984.svg', d: 'One man starts to doubt a state that watches everyone, all the time, and then dares to fall in love.' },
+    { t: 'To Kill a Mockingbird', x: 'History', p: 281, k: 'Weekend reads, Classics to reread', a: 'Harper Lee', g: 'Classics', r: 4.8, o: 'Sarah', c: D + 'mockingbird.svg', d: 'A small-town trial in the American South, seen through the eyes of the lawyer’s young daughter.' },
+    { t: 'The Secret History', x: 'Thriller', p: 559, k: 'Myth and magic', a: 'Donna Tartt', g: 'Mystery', r: 4.5, o: 'Mike', c: D + 'secrethistory.svg', d: 'Six students at a quiet college share a love of ancient Greek, and then the secret of a terrible murder.' },
+    { t: 'Jane Eyre', x: 'Romance', p: 532, k: 'Classics to reread', a: 'Charlotte Brontë', g: 'Classics', r: 4.5, o: 'Lena', c: D + 'janeeyre.svg', back: 'Dec 30', d: 'A young governess falls in love with the master of a lonely house that is hiding a very dark secret.' },
+    { t: 'Kafka on the Shore', p: 505, k: 'Myth and magic', a: 'Haruki Murakami', g: 'Literary fiction', r: 4.4, o: 'James', c: H + 'kafka.png', d: 'A runaway teenager and an old man who talks to cats follow a strange path where fish fall from the sky.' },
+    { t: 'Dune', x: 'Adventure', p: 688, k: '', a: 'Frank Herbert', g: 'Sci-fi', r: 4.7, o: 'Sarah', c: H + 'dune.png', back: 'Dec 22', d: 'A young heir fights for a desert planet, its people and the precious spice that lies beneath its sand.' },
+    { t: 'Pride and Prejudice', x: 'Romance,Humour', p: 350, k: 'Classics to reread', a: 'Jane Austen', g: 'Classics', r: 4.7, o: 'James', c: H + 'pride.png', d: 'Elizabeth Bennet is sure she can’t stand proud Mr Darcy. Then, bit by bit, she starts to change her mind.' },
+    { t: 'Oligarchy', x: 'Humour', p: 224, k: 'Weekend reads', a: 'Scarlett Thomas', g: 'Literary fiction', r: 3.9, o: 'Mike', c: H + 'oligarchy.png', d: 'A dark, funny story about a Russian girl who is sent to a very strange old boarding school in England.' },
+    { t: 'The Bell Jar', p: 244, k: 'Weekend reads', a: 'Sylvia Plath', g: 'Literary fiction', r: 4.3, o: 'Lena', c: H + 'belljar.svg', d: 'A bright young writer wins a dream summer in 1950s New York, and slowly her whole world falls apart.' },
+    { t: 'Sapiens', x: 'History', p: 443, k: '', a: 'Yuval Noah Harari', g: 'Nonfiction', r: 4.6, o: 'Lena', c: H + 'sapiens.png', d: 'How one kind of ape learned to tell stories, work together and, in the end, run the whole planet.' }
+  ];
+  const $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const browse = $('#browse'), say = $('#status-live'), row = $('.finder__row');
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const face = o => `assets/home/avatar-${o.toLowerCase()}.png`;
+  const cover = b => `<span class="book-cover" aria-hidden="true"><img class="book-cover__img" src="${b.c}" alt="" /></span>`;
+  const rate = (r, star = 'assets/home/star-01.svg') => `<span class="rate" role="img" aria-label="Rated ${r} out of 5"><img src="${star}" alt="" />${r}</span>`;
+  let current;
+
+  /* ----- Near you ----- */
+  const when = b => b.sent ? `<p class="finder__when is-sent">${b.back ? 'Reserved' : 'Request sent'}</p>`
+    : `<p class="finder__when${b.back ? ' is-out' : ''}">${b.back ? 'Back ' + b.back : 'Available now'}</p>`;
+  const drawOwner = () => {
+    const b = current, [r, km] = people[b.o];
+    $('.finder__owner').innerHTML = `<img class="face--${b.o.toLowerCase()}" src="${face(b.o)}" alt="" /><div class="finder__who">${when(b)}<p class="finder__name">${b.o} ${rate(r, STAR)} · ${km}</p></div>`
+      + `<button class="btn btn--rounded ${b.sent || b.back ? 'btn--secondary' : 'btn--accent'}" type="button">${b.sent ? 'Undo' : b.back ? 'Reserve' : 'Borrow'}</button>`;
+  };
+  $('.finder__owner').addEventListener('click', e => {
+    if (!e.target.closest('.btn')) return;
+    current.sent = !current.sent; drawOwner();
+    $('.finder__owner .btn').focus({ preventScroll: true });
+    say.textContent = current.sent ? `${current.back ? 'Reserved with' : 'Request sent to'} ${current.o}` : 'Undone';
+  });
+  const drawSave = () => {
+    if (current) $('.save').setAttribute('aria-pressed', !!current.saved);
+    document.querySelectorAll('[data-save]').forEach(x => x.setAttribute('aria-pressed', !!books.find(b => b.t === x.dataset.save).saved));
+  };
+  document.querySelectorAll('[data-save]').forEach(x => x.addEventListener('click', () => {
+    const b = books.find(y => y.t === x.dataset.save); b.saved = !b.saved; drawSave(); say.textContent = b.saved ? 'Saved' : 'Removed from saved';
+  }));
+  $('.save').addEventListener('click', () => { current.saved = !current.saved; drawSave(); say.textContent = current.saved ? 'Saved' : 'Removed from saved'; });
+  // Dots under the covers: up to 7 show, and the strip slides along for longer lists
+  const strip = $('.finder__dots span');
+  const dots = at => {
+    const n = row.children.length;
+    if (strip.children.length !== n) strip.innerHTML = '<i></i>'.repeat(n);
+    [...strip.children].forEach((d, i) => d.classList.toggle('is-on', i === at));
+    strip.parentElement.hidden = n < 2;
+    strip.parentElement.style.setProperty('--n', Math.min(n, 7));
+    strip.style.transform = `translateX(${-12 * Math.max(0, Math.min(at - 3, n - 7))}px)`;
+  };
+  const choose = b => {
+    if (b === current) return;
+    const first = !current; current = b;
+    row.querySelectorAll('.finder__book').forEach(x => x.setAttribute('aria-current', x.dataset.t === b.t));
+    $('.finder__title').textContent = b.t;
+    $('.finder__by').innerHTML = `<span>By ${b.a}</span><span aria-hidden="true">·</span><span>${b.g}</span>`;
+    $('.finder__about').textContent = b.d;
+    const min = Math.round(b.p * 0.17) * 10, time = `${Math.floor(min / 60)}h${min % 60 ? ` and ${min % 60}m` : ''}`;
+    $('.finder__facts').innerHTML = `${rate(b.r, STAR)}<span class="finder__fact"><svg class="icon" aria-hidden="true"><use href="#i-pages"/></svg>${b.p} pages</span><span class="finder__fact" title="Time to read"><svg class="icon" aria-hidden="true"><use href="#i-read"/></svg>${time}</span>`;
+    $('.finder').style.setProperty('--stage', tints[books.indexOf(b) % tints.length]);
+    drawOwner(); drawSave();
+    if (!first && !calm.matches) [$('.finder__info'), $('.finder__owner')].forEach(el => el.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }));
+  };
+  const centre = (el, smooth) => row.scrollTo({ left: el.offsetLeft - row.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
+  // Every cover's size and place follow the row as it moves: the middle one is full size, the rest get smaller
+  // with the same 14px gap between them. nudge shifts the picture without scrolling (used for the hint).
+  const SIZE = [1, 0.78, 0.66], PLACE = [0, 103, 189];
+  const between = (list, d, step) => d >= 2 ? list[2] + (d - 2) * step : list[Math.floor(d)] + (list[Math.floor(d) + 1] - list[Math.floor(d)]) * (d % 1);
+  const paint = (nudge = 0) => {
+    const pos = row.scrollLeft / 100 + nudge;
+    [...row.children].forEach((li, i) => {
+      const off = i - pos, d = Math.abs(off), x = Math.sign(off) * between(PLACE, d, 80) - (i - row.scrollLeft / 100) * 100;
+      li.firstElementChild.style.transform = `translateX(${x.toFixed(2)}px) scale(${between(SIZE, d, 0).toFixed(4)})`;
+      li.style.zIndex = 10 - Math.min(9, Math.round(d));
+    });
+    if (!nudge) dots(Math.max(0, Math.min(row.children.length - 1, Math.round(pos))));
+  };
+  const show = (b, smooth) => { choose(b); centre([...row.children].find(li => li.firstElementChild.dataset.t === b.t), smooth); if (!smooth) paint(); };
+  const tests = { all: () => true, now: b => !b.back, near: b => parseFloat(people[b.o][1]) < 1, top: b => b.r >= 4.6 };
+  const filter = (key, pick) => {
+    document.querySelectorAll('.chip[data-filter]').forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === key));
+    const list = books.filter(tests[key]);
+    row.innerHTML = list.map(b => `<li><button class="finder__book" type="button" data-t="${b.t}" aria-label="${b.t} by ${b.a}">${cover(b)}</button></li>`).join('');
+    $('#near-title').nextElementSibling.textContent = `${list.length} book${list.length > 1 ? 's' : ''} ${key === 'near' ? 'under 1 km away' : 'within 2 km'}`;
+    current = undefined; show(pick || list[Math.min(2, list.length - 1)]);
+  };
+  row.addEventListener('click', e => { const x = e.target.closest('.finder__book'); if (x) show(books.find(b => b.t === x.dataset.t), true); });
+  // Swiping: the book that settles in the middle opens
+  let settle;
+  const middle = (ahead = 0) => {
+    const mid = row.scrollLeft + ahead + row.clientWidth / 2;
+    const near = [...row.children].reduce((m, li) => { const d = Math.abs(li.offsetLeft - row.offsetLeft + li.offsetWidth / 2 - mid); return d < m[0] ? [d, li] : m; }, [Infinity])[1];
+    return near && books.find(b => b.t === near.firstElementChild.dataset.t);
+  };
+  row.addEventListener('scroll', () => {
+    requestAnimationFrame(() => paint());
+    clearTimeout(settle);
+    settle = setTimeout(() => { const b = middle(); if (b) choose(b); }, 90);
+  }, { passive: true });
+  document.querySelectorAll('.chip[data-filter]').forEach(c => c.addEventListener('click', () => filter(c.dataset.filter)));
+  addEventListener('resize', () => { if (current && !$('#browse').hidden) show(current); });
+  filter('all');
+  // Once, on arrival: the row slides a little towards the next book and back, to show that it moves
+  let hint = 0;
+  if (!calm.matches) setTimeout(() => {
+    if (browse.hidden || row.dataset.used === 'yes') return;
+    const start = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - start) / 1100);
+      paint(t < 1 ? 0.42 * Math.sin(Math.PI * t) ** 2 : 0);
+      if (t < 1) hint = requestAnimationFrame(step);
+    };
+    hint = requestAnimationFrame(step);
+  }, 900);
+  // With a mouse, the row can be dragged like it can be swiped with a finger
+  let grab = null, dragged = false;
+  row.addEventListener('pointerdown', e => { dragged = false; if (e.pointerType === 'mouse' && e.button === 0) grab = { x: e.clientX, left: row.scrollLeft, v: 0, px: e.clientX, pt: e.timeStamp }; });
+  addEventListener('pointermove', e => {
+    if (!grab) return;
+    if (!dragged && Math.abs(e.clientX - grab.x) < 6) return;
+    const dt = e.timeStamp - grab.pt; if (dt > 0) { grab.v = (grab.px - e.clientX) / dt; grab.px = e.clientX; grab.pt = e.timeStamp; }
+    dragged = true; row.classList.add('is-dragging'); row.scrollLeft = grab.left - (e.clientX - grab.x);
+  });
+  const drop = e => {
+    if (!grab) return;
+    const throwBy = e.timeStamp - grab.pt < 80 ? Math.max(-250, Math.min(250, grab.v * 160)) : 0; // a quick flick carries on
+    grab = null;
+    if (dragged) { show(middle(throwBy) || current, true); setTimeout(() => { dragged = false; if (!grab) row.classList.remove('is-dragging'); }, 450); }
+  };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  row.addEventListener('dragstart', e => e.preventDefault());
+  row.addEventListener('click', e => { if (dragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+  $('.finder').addEventListener('pointerdown', () => { row.dataset.used = 'yes'; cancelAnimationFrame(hint); paint(); }, { once: true });
+
+  /* ----- Search ----- */
+  const input = $('.search__input'), results = $('#results');
+  const tags = b => [b.g, ...(b.x ? b.x.split(',') : [])];
+  const genres = [...document.querySelectorAll('.cat[data-search]')].map(c => c.dataset.search), recent = ['Madeline Miller', 'The Hobbit', 'Sci-fi'];
+  let backTo = 0;
+  const drawResults = () => {
+    const q = input.value.trim(), k = q.toLowerCase();
+    $('.search__x').hidden = !input.value; $('.search__mic').hidden = !!input.value;
+    if (!k) {
+      results.innerHTML = `<h2 class="results__head">Recent</h2><ul class="results__list">${recent.map(r => `<li><button class="hit hit--recent" type="button" data-search="${r}"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>${r}</button></li>`).join('')}</ul>
+        <h2 class="results__head">Genres</h2><div class="results__genres">${genres.map(g => `<button class="chip" type="button" data-search="${g}">${g}</button>`).join('')}</div>`;
+      return;
+    }
+    const genre = genres.find(g => g.toLowerCase() === k); // a genre name lists that genre only
+    const hits = books.filter(b => genre ? tags(b).includes(genre) : [...tags(b), b.t, b.a, b.g, b.o, b.k].some(x => x.toLowerCase().includes(k)));
+    say.textContent = hits.length ? `${hits.length} found` : 'Nothing found';
+    results.innerHTML = hits.length
+      ? `<h2 class="results__head">${hits.length} book${hits.length > 1 ? 's' : ''} nearby</h2><ul class="results__list">${hits.map(b => `<li><button class="hit" type="button" data-open="${b.t}">${cover(b)}<span class="hit__text"><span class="hit__title">${b.t}</span><span class="hit__line">By ${b.a} · ${rate(b.r)}</span><span class="hit__line"><span class="finder__when${b.back ? ' is-out' : ''}">${b.back ? 'Back ' + b.back : 'Available now'}</span> · ${b.o}, ${people[b.o][1]}</span></span></button></li>`).join('')}</ul>`
+      : `<div class="empty"><img src="assets/banners/bloop-peek.svg" alt="" /><h2>No “${esc(q)}” nearby</h2><p>Ask your Circle. Someone may have it at home and not listed yet.</p><button class="btn btn--primary btn--rounded btn--lg" type="button" data-ask>Ask your Circle</button></div>`;
+  };
+  const openSearch = q => {
+    if (browse.hidden === false) { backTo = scrollY; document.body.classList.add('is-searching'); browse.hidden = true; results.hidden = false; $('.search__cancel').hidden = false; scrollTo({ top: 0, behavior: 'instant' }); }
+    if (q !== undefined) input.value = q;
+    drawResults();
+  };
+  const closeSearch = () => {
+    input.value = ''; input.blur(); $('.search__x').hidden = true; $('.search__mic').hidden = false; $('.search__cancel').hidden = true;
+    document.body.classList.remove('is-searching'); results.hidden = true; browse.hidden = false;
+    show(current); scrollTo({ top: backTo, behavior: 'instant' });
+  };
+  input.addEventListener('focus', () => openSearch());
+  input.addEventListener('input', () => openSearch());
+  $('.search').addEventListener('submit', e => { e.preventDefault(); input.blur(); });
+  $('.search__x').addEventListener('click', () => { input.value = ''; input.focus(); drawResults(); });
+  $('.search__cancel').addEventListener('click', closeSearch);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && browse.hidden) closeSearch(); });
+  document.addEventListener('click', e => {
+    const s = e.target.closest('[data-search]'), o = e.target.closest('[data-open]'), ask = e.target.closest('[data-ask]');
+    if (s) openSearch(s.dataset.search);
+    if (e.target.closest('[data-genres]')) openSearch('');
+    if (o) { if (browse.hidden) closeSearch(); filter('all', books.find(b => b.t === o.dataset.open)); scrollTo({ top: 0, behavior: calm.matches ? 'instant' : 'smooth' }); }
+    if (ask) { ask.textContent = 'Asked'; ask.disabled = true; say.textContent = 'Your Circle has been asked'; }
+    if (e.target.closest('a[href="#"]')) e.preventDefault();
+  });
+  document.addEventListener('touchstart', () => {}, { passive: true });
+</script>
+</body>
+</html>

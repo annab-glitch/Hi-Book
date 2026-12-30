@@ -626,7 +626,7 @@
     <div class="tab-bar__inner">
       <div class="tab-bar__pill">
         <a class="tab is-active" href="#" aria-current="page"><span class="tab__icon" style="--icon:url(assets/home/home-smile.svg)"></span>Home</a>
-        <a class="tab" href="#"><span class="tab__icon" style="--icon:url(assets/home/compass-03.svg)"></span>Discover</a>
+        <a class="tab" href="discover.html"><span class="tab__icon" style="--icon:url(assets/home/compass-03.svg)"></span>Discover</a>
         <a class="tab tab--bloop" href="#"><span class="tab__icon"></span>Ask Bloop</a>
         <a class="tab" href="#"><span class="tab__icon" style="--icon:url(assets/home/users-03.svg)"></span>Circle</a>
         <a class="tab" href="#"><span class="tab__icon" style="--icon:url(assets/home/book-upload.svg)"></span>Library</a>
@@ -657,6 +657,7 @@
   // Tab bar: selecting a tab moves the active state (Figma: Tab Bar-Navigation variants 207:9654–207:9657).
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', e => {
+      if (tab.getAttribute('href') !== '#') return;   // a real page: let the link open it
       e.preventDefault();
       document.querySelectorAll('.tab').forEach(t => { t.classList.remove('is-active'); t.removeAttribute('aria-current'); });
       tab.classList.add('is-active');
